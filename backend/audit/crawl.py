@@ -2,7 +2,7 @@ import hashlib
 import json
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 import requests
 from bs4 import BeautifulSoup
 
@@ -14,10 +14,10 @@ def normalize(url):
         url = 'https://' + url
     return url
 
-def get_company_folder_name(url){
+def get_company_folder_name(url):
     domain = urlparse(url).netloc
     return domain.replace("www.", "")
-}
+
 
 def fetch_html(url):
     response = requests.get(url)
@@ -33,10 +33,10 @@ def extract_passages(soup, page_id):
         text = element.get_text(" ", strip=True)
         if text:
             passages.append({
-                "id":  f"{page.id}_p{len(passages)}",
+                "id":  f"{page_id}_p{len(passages)}",
                 "text": text
             })
-        return passages
+    return passages
 
 def extract_links(soup, base_url):
     links=[]
@@ -47,7 +47,7 @@ def extract_links(soup, base_url):
         full_url=urljoin(base_url, href)
         anchor=a.get_text(" ", strip=True)
         links.append({
-            "to_url": full_url
+            "to_url": full_url,
             "anchor": anchor
         })
     return links

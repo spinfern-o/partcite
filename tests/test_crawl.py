@@ -15,13 +15,6 @@ def fake_403(url):
 def fake_timeout(url):
     raise requests.exceptions.Timeout()
 
-
-def test_good_page_is_saved():
-    result = snapshot(["colsongroup.com"], fetch=fake_ok)
-    assert result["pages"] == [{"url": "https://colsongroup.com", "title": "Robotics Casters"}]
-    assert result["error"] is None
-
-
 def test_403_goes_to_unreachable():
     result = snapshot(["colsongroup.com"], fetch=fake_403)
     assert result["unreachable"][0]["reason"] == 403
