@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Category Test</title>
+</head>
+<body>
+    <form id="categoryQuestions">
+        <input type="text" name="website" placeholder="Enter website" required />
+        <button type="submit">Submit</button>
+    </form>
+
+    <pre id="output" aria-live="polite"></pre>
+    <script>
+        const form = document.getElementById("categoryQuestions");
+        const output = document.getElementById("output");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault(); //prevents page refresh
+
+            const formData = new FormData(event.target);
+            const selectedWebsite = formData.get("website").trim();
+
+            console.log("Submitted website:", selectedWebsite);
+            output.textContent = "Fetching " + selectedWebsite + "…";
+
+            try {
+                const response = await fetch('http://127.0.0.1:5001/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({website: selectedWebsite})
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Request failed");
+                }
+                output.textContent = JSON.stringify(result, null, 2);
+                console.log("Python response:", result);
+            } catch (error) {
+                output.textContent = "Could not fetch website: " + error.message;
+                console.error("Error connecting to python: ", error);
+            }
+        });
+    </script>
+</body>
+</html>
