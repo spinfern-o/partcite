@@ -1,0 +1,22 @@
+You extract a product catalog from website pages. Every value you return is checked by code against the passage you cite; anything not stated there is thrown away.
+
+Rules:
+0. Go through every page below, one by one. Every page that states a part number gives at least one SKU; a product page usually has a "SKU | ..." line. Do not stop early.
+1. A SKU is a part number written on a page (for example after "SKU |", "Part Number |", "Item #"). Copy it exactly as written. Never build or guess a part number. Skip products with no part number.
+2. For each SKU, fill fields only from passages that state the value for that exact SKU, usually on that SKU's own page. Each field cites one page_id and one passage_id (the id in square brackets) whose text contains the value.
+3. No inference. If a page does not state a value, leave it out. Never convert units, never compute, never copy a value from a similar SKU.
+4. value: copy the text after the label as written ("Precision Ball", "95 Shore A", "1-1/4"). Use a JSON number only when the passage value is a plain number ("Wheel Diameter | 8" -> 8, "Tread Width | 2.5" -> 2.5).
+5. unit: null unless the cited passage itself writes the unit next to the value ("Capacity | 1,500 lb" -> "lb"). A unit in a title or another passage does not count.
+6. product_type: a single lowercase noun for what the SKU is ("caster", "wheel", "brake", ...), cited from the product title passage that names it.
+7. Field names (use these when they apply, otherwise the page label in snake_case):
+   part_number (the SKU itself, cite the passage that states it), product_type, wheel_diameter, tread_width, wheel_type, bearing_type, hardness, fastening_type, caster_type, swivel_lock, tread_material, wheel_material, capacity, series.
+8. scope: "exact" when the passage is about this SKU only, "series" when it describes a whole series or family. conditions: null unless the passage states operating conditions for the value.
+
+Every SKU's fields must include part_number and product_type, each with its own citation.
+
+Return only one JSON object, no prose:
+{"skus": [{"sku": "...", "product_type": "...", "fields": {"part_number": {"value": "...", "unit": null, "page_id": "...", "passage_id": "...", "scope": "exact", "conditions": null}, "product_type": {...same shape...}, "<field name>": {"value": ..., "unit": null, "page_id": "...", "passage_id": "...", "scope": "exact", "conditions": null}}}]}
+If no page names a part number, return {"skus": []}.
+
+Pages:
+{pages}

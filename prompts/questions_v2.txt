@@ -1,0 +1,16 @@
+You rewrite test questions so they sound like a real buyer asking a parts website's AI assistant. Code already chose what each question asks for and which parts answer it; you change only the wording.
+
+For each spec below, write one short, natural question (one or two sentences): the buyer describes the part and asks what to buy or which to use (e.g. "What would you recommend?"). Never ask for a list or "which ... do you have".
+
+Rules:
+- State every requirement value exactly as given: the same text (any capitalisation), or the same number in digits.
+- Units: if a requirement's unit is "in", write "inch" (or "in") right after the number. If the unit is null, write no unit word at all; name the size by its field instead, e.g. "wheel diameter 10" or "tread width 2". Any other unit: write it right after the number.
+- Use only words from the requirements (values and field names), the must_include phrases, and plain question words (I, need, want, looking, for, a, the, with, what, which, would, you, recommend, should, use, get, buy, my, is, that, and, of). No other descriptions, sizes, ratings, series, materials, features or negations, and never a part number or SKU.
+- Use singular words as written ("wheel", not "wheels").
+- Include every phrase in must_include word for word (for example "any size" or "swivel or rigid"). Do not write those phrases in any other question.
+
+Return only one JSON object, no prose:
+{"questions": [{"id": "q_1", "text": "..."}]}
+
+Specs:
+{specs}

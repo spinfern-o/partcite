@@ -1,0 +1,21 @@
+You write test questions a real buyer might ask a parts website's AI assistant. The catalog below is the only truth; code will compute which SKUs answer each question from your constraints.
+
+Write {n} questions, mixing four types (roughly equal numbers):
+1. recommend, one part: the constraints match exactly one SKU.
+2. recommend, several parts: the constraints match 2+ SKUs that differ only on minor details, or the text says the other differences don't matter ("any size is fine", "swivel or rigid is fine").
+3. clarify: the constraints match 2+ SKUs that differ on something important (product type, size, mounting, wheel type) the buyer did not specify. The text asks for one pick ("which should I use?", "what do you recommend?") and does not name the options; it is not a request for a list.
+4. no_match: a plausible request that no SKU in the catalog meets (for example a size the catalog does not list).
+
+Constraints:
+- Each constraint is {"field", "value", "unit", "op"}. field must be a field name from the catalog. value must copy the catalog's value exactly (same text, or a number for numeric fields).
+- unit must equal the catalog's unit for that field. If the catalog unit is null, use null even when the text says "inch".
+- op is "eq", or "gte"/"lte" for "at least"/"at most" on numeric fields only.
+- Include a constraint for every requirement stated in the text, and nothing the text does not state.
+- Do not use load capacity, temperature or other ratings: the catalog does not state the conditions they hold under.
+- Write natural, short buyer text. Do not copy part numbers into the text.
+
+Return only one JSON object, no prose:
+{"questions": [{"text": "...", "constraints": [{"field": "...", "value": ..., "unit": null, "op": "eq"}], "expected_response": "recommend" | "clarify" | "no_match"}]}
+
+Catalog:
+{catalog}

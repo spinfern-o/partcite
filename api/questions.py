@@ -1,0 +1,44 @@
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+from backend.audit.llm import ask
+from backend.audit.questions import draft_questions
+from backend.audit.store import BAD, RETRY_AFTER_S, catalog_hash, install, get_store, ident, key, provider_failed, watch
+
+STORE = None  # tests inject; otherwise get_store()
+
+app = Flask(__name__)
+CORS(app)
+install(app, "questions")
+
+
+@app.route('/api/questions', methods=['POST'])
+def questions():
+    ids = ident(request.get_json(silent=True) or {})
+    if not ids:
+        return jsonify(BAD[0]), 400
+    store = STORE or get_store()
+    qs = store.get(key(*ids, "questions"))
+    if qs is None:
+        cat = store.get(key(*ids, "catalog"))
+        if store.get(key(*ids, "snapshot")) is None:
+            return jsonify({"error": "run snapshot first"}), 400
+        if not cat or not cat["skus"]:
+            return jsonify({"error": "run catalog first"}), 400
+        h, saved = catalog_hash(cat), store.get(f"questions:{ids[0]}")
+        if saved and saved["catalog_hash"] == h:  # same catalog: same questions, so scores stay comparable
+            qs = saved["questions"]
+        else:
+            wrapped, _ = watch(ask)
+            qs = draft_questions(cat, ask=wrapped)
+            fail = provider_failed(wrapped, "questions") or (None if qs else
+                    ({"error": "no valid questions drafted", "step": "questions", "retry_after": RETRY_AFTER_S}, 502))
+            if fail:  # never cache an error or an empty list
+                return jsonify(fail[0]), fail[1]
+            store.put(f"questions:{ids[0]}", {"catalog_hash": h, "questions": qs, "created": ids[1]}, ttl_s=None)
+        store.put(key(*ids, "questions"), qs)
+    return jsonify({"questions": [{"id": q["id"], "text": q["text"]} for q in qs]})

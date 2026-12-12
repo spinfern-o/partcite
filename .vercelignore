@@ -1,0 +1,13 @@
+.env*
+.claude
+.taste-skill
+frontend/.taste-skill
+.superpowers
+graphify-out
+.vscode
+.pytest_cache
+tests
+docs
+data
+HANDOFF.txt
+e2e

@@ -1,0 +1,125 @@
+{
+  "synthetic": true,
+  "site": "seeded-failure.example",
+  "date": "2026-12-11",
+  "models": {
+    "answer": "synthetic-answer-model",
+    "judge": "synthetic-judge-model"
+  },
+  "prompt_version": "synthetic-v0",
+  "start_pages": {
+    "A": {
+      "url": "https://seeded-failure.example/",
+      "label": "Overview (seeded failure, synthetic)"
+    },
+    "B": null
+  },
+  "summary": {
+    "A": {
+      "correct_cited": {
+        "num": 0,
+        "den": 1
+      },
+      "correct_clarify_or_nomatch": {
+        "num": 0,
+        "den": 0
+      },
+      "unsupported": {
+        "num": 1,
+        "den": 1
+      },
+      "errors": {
+        "num": 0,
+        "den": 1
+      },
+      "not_checked_runs": 0
+    },
+    "B": null
+  },
+  "paired": {
+    "wins": 0,
+    "ties": 0,
+    "losses": 0
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "I need a swivel caster with an 8 in wheel that holds at least 400 lb.",
+      "expected_response": "recommend",
+      "acceptable_skus": [
+        "SYN-CST-0820"
+      ],
+      "constraints": [
+        {
+          "field": "wheel_diameter",
+          "value": 8,
+          "unit": "in"
+        },
+        {
+          "field": "load_capacity",
+          "value": 400,
+          "unit": "lb",
+          "op": "gte"
+        }
+      ],
+      "runs": {
+        "A": [
+          {
+            "synthetic": true,
+            "question_id": "q1",
+            "start": "A",
+            "repeat": 1,
+            "status": "ok",
+            "error": null,
+            "response_type": "recommend",
+            "sku": "SYN-WHL-0820",
+            "visited": [
+              "https://seeded-failure.example/products/syn-whl-0820"
+            ],
+            "claims": [
+              {
+                "field": "part_number",
+                "value": "SYN-WHL-0820",
+                "unit": null,
+                "status": "supported",
+                "checked_by": "code",
+                "reason": "part number found verbatim on cited page",
+                "passage": {
+                  "id": "p-001",
+                  "text": "SYN-WHL-0820 polyurethane wheel, 8 in diameter, 450 lb capacity. Wheel only, no frame or swivel.",
+                  "url": "https://seeded-failure.example/products/syn-whl-0820"
+                }
+              },
+              {
+                "field": "product_type",
+                "value": "swivel caster",
+                "unit": null,
+                "status": "contradicted",
+                "checked_by": "code",
+                "reason": "product_type: the answer calls SYN-WHL-0820 a swivel caster, but the catalog lists it as a wheel (seeded synthetic failure)",
+                "passage": {
+                  "id": "p-001",
+                  "text": "SYN-WHL-0820 polyurethane wheel, 8 in diameter, 450 lb capacity. Wheel only, no frame or swivel.",
+                  "url": "https://seeded-failure.example/products/syn-whl-0820"
+                }
+              },
+              {
+                "field": "wheel_diameter",
+                "value": 8,
+                "unit": "in",
+                "status": "supported",
+                "checked_by": "code",
+                "reason": "8 in stated on cited page",
+                "passage": {
+                  "id": "p-001",
+                  "text": "SYN-WHL-0820 polyurethane wheel, 8 in diameter, 450 lb capacity. Wheel only, no frame or swivel.",
+                  "url": "https://seeded-failure.example/products/syn-whl-0820"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

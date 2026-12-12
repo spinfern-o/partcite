@@ -1,0 +1,9 @@
+Decide whether the passage supports the claim. Use only the passage.
+
+Claim: the {field} is {value}{unit}.
+
+Passage:
+{passage}
+
+Answer "supported" if the passage states this value for this field, "contradicted" if the passage states a different value, "insufficient" if the passage does not say.
+Return only one JSON object, no prose: {"verdict": "supported" | "contradicted" | "insufficient"}

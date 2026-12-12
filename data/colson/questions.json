@@ -1,0 +1,388 @@
+{
+  "questions": [
+    {
+      "id": "q_dev_1",
+      "text": "Our delivery robot needs a bigger drive wheel. Which 12 inch wheel do you have?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "wheel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 12,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "7.00012.459.2"
+      ],
+      "expected_response": "recommend",
+      "split": "dev"
+    },
+    {
+      "id": "q_dev_2",
+      "text": "I'm building an AMR and want an 8 x 2 top plate swivel caster with the PM round polyurethane wheel on an aluminum core. Which part numbers fit?",
+      "constraints": [
+        {
+          "field": "fastening_type",
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 8,
+          "unit": "in",
+          "op": "eq"
+        },
+        {
+          "field": "tread_width",
+          "value": 2,
+          "unit": "in",
+          "op": "eq"
+        },
+        {
+          "field": "wheel_type",
+          "value": "PM - Round Polyurethane (Aluminum Core)",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "38PM08228S80A",
+        "38PM08228SLTO",
+        "38PM08228STO"
+      ],
+      "expected_response": "recommend",
+      "split": "dev"
+    },
+    {
+      "id": "q_dev_3",
+      "text": "What 8 inch caster should I put on my warehouse robot?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "caster",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 8,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "clarify",
+      "split": "dev"
+    },
+    {
+      "id": "q_dev_4",
+      "text": "Do you make a 7 inch caster for a small cleaning robot?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "caster",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 7,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "no_match",
+      "split": "dev"
+    },
+    {
+      "id": "q_ho_1",
+      "text": "I need a 10 inch wheel with a 2.5 inch tread for a robot drive module. What's the part number?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "wheel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 10,
+          "unit": "in",
+          "op": "eq"
+        },
+        {
+          "field": "tread_width",
+          "value": 2.5,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "7.00010.459.2"
+      ],
+      "expected_response": "recommend",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_2",
+      "text": "Looking for a 6 inch top plate swivel caster for the front of a compact AMR.",
+      "constraints": [
+        {
+          "field": "fastening_type",
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 6,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "141XS06228SL"
+      ],
+      "expected_response": "recommend",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_3",
+      "text": "Our robot chassis needs a rigid top plate caster, 8 inch wheel, 2 inch tread. Which one?",
+      "constraints": [
+        {
+          "field": "fastening_type",
+          "value": "Top Plate Rigid",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 8,
+          "unit": "in",
+          "op": "eq"
+        },
+        {
+          "field": "tread_width",
+          "value": 2,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "141XS08228R"
+      ],
+      "expected_response": "recommend",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_4",
+      "text": "I need an 8 inch caster with the XS Performa X-tra Soft Rubber wheel for a robot. Swivel or rigid is fine. Which part numbers work?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "caster",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 8,
+          "unit": "in",
+          "op": "eq"
+        },
+        {
+          "field": "wheel_type",
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "141XS08228R",
+        "141XS08228S",
+        "28XS08201STO"
+      ],
+      "expected_response": "recommend",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_5",
+      "text": "For a hospital delivery robot I want top plate swivel casters with the XS Performa X-tra Soft Rubber antimicrobial wheel. Any size is fine, which parts qualify?",
+      "constraints": [
+        {
+          "field": "fastening_type",
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_type",
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "141XS06228SL",
+        "141XS08228S",
+        "28XS08201STO"
+      ],
+      "expected_response": "recommend",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_6",
+      "text": "Which loose Performa Rubber wheels do you sell for robot drive units? Any size is fine.",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "wheel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_type",
+          "value": "Performa Rubber",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [
+        "5.00008.5P5",
+        "7.00010.459.2",
+        "7.00012.459.2"
+      ],
+      "expected_response": "recommend",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_7",
+      "text": "Which wheel should I use on my robot?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "wheel",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "clarify",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_8",
+      "text": "I need a top plate swivel caster for an AMR. What do you recommend?",
+      "constraints": [
+        {
+          "field": "fastening_type",
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "clarify",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_9",
+      "text": "We've standardized on the XS Performa X-tra Soft Rubber wheel for our robots. Which caster should we order?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "caster",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_type",
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "clarify",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_10",
+      "text": "I need an 11 inch wheel by itself, not a caster, for my robot.",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "wheel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 11,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "no_match",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_11",
+      "text": "Is there a 10 inch top plate swivel caster for an AMR?",
+      "constraints": [
+        {
+          "field": "fastening_type",
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 10,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "no_match",
+      "split": "heldout"
+    },
+    {
+      "id": "q_ho_12",
+      "text": "Do you have an 8 inch wheel with a 3 inch wide tread for a robot?",
+      "constraints": [
+        {
+          "field": "product_type",
+          "value": "wheel",
+          "unit": null,
+          "op": "eq"
+        },
+        {
+          "field": "wheel_diameter",
+          "value": 8,
+          "unit": "in",
+          "op": "eq"
+        },
+        {
+          "field": "tread_width",
+          "value": 3,
+          "unit": "in",
+          "op": "eq"
+        }
+      ],
+      "acceptable_skus": [],
+      "expected_response": "no_match",
+      "split": "heldout"
+    }
+  ]
+}

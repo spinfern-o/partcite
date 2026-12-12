@@ -1,0 +1,2886 @@
+{
+ "skus": [
+  {
+   "sku": "38PM08228STO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228STO",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_003",
+     "passage_id": "page_003_p31",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AN0822808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AN0822808MAX",
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Orange",
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85A",
+     "unit": null,
+     "page_id": "page_005",
+     "passage_id": "page_005_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228SLTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228SLTO",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_006",
+     "passage_id": "page_006_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01L",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01L",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_007",
+     "passage_id": "page_007_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228SLFBKTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228SLFBKTO",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p35",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p30",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_008",
+     "passage_id": "page_008_p33",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01LTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01LTO",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_009",
+     "passage_id": "page_009_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228SLFBK",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228SLFBK",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p30",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_010",
+     "passage_id": "page_010_p33",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01TO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01TO",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_011",
+     "passage_id": "page_011_p31",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228SL",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228SL",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p32",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "caster_type": {
+     "value": "swivel",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_012",
+     "passage_id": "page_012_p17",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p32",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p31",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "caster_type": {
+     "value": "swivel",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_013",
+     "passage_id": "page_013_p17",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228SFBKTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228SFBKTO",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p32",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "caster_type": {
+     "value": "swivel",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_014",
+     "passage_id": "page_014_p17",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AN0622808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AN0622808MAX",
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 6,
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85A",
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Orange",
+     "unit": null,
+     "page_id": "page_015",
+     "passage_id": "page_015_p17",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228SFBK",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228SFBK",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p32",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "caster_type": {
+     "value": "swivel",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_016",
+     "passage_id": "page_016_p17",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AN0522808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AN0522808MAX",
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Orange",
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 5,
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85A",
+     "unit": null,
+     "page_id": "page_017",
+     "passage_id": "page_017_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S80ATO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S80ATO",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_018",
+     "passage_id": "page_018_p31",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AN0422808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AN0422808MAX",
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Orange",
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 4,
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85A",
+     "unit": null,
+     "page_id": "page_019",
+     "passage_id": "page_019_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p32",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_020",
+     "passage_id": "page_020_p31",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AN1022808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AN1022808MAX",
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Orange",
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 10,
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85A",
+     "unit": null,
+     "page_id": "page_021",
+     "passage_id": "page_021_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01FBKTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01FBKTO",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_022",
+     "passage_id": "page_022_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX0822808",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX0822808",
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p27",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_023",
+     "passage_id": "page_023_p26",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01FBK",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01FBK",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_024",
+     "passage_id": "page_024_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX0622808",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX0622808",
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p27",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 6,
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1250,
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_025",
+     "passage_id": "page_025_p26",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S01LFBK",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S01LFBK",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p30",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "95 Shore A",
+     "unit": null,
+     "page_id": "page_026",
+     "passage_id": "page_026_p33",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX0522808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX0522808MAX",
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 5,
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1000,
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_027",
+     "passage_id": "page_027_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S0180ALTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S0180ALTO",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_028",
+     "passage_id": "page_028_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX0422808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX0422808MAX",
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 4,
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 800,
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_029",
+     "passage_id": "page_029_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S80AL",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S80AL",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_030",
+     "passage_id": "page_030_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX1022808",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX1022808",
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p27",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 10,
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 2000,
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_031",
+     "passage_id": "page_031_p26",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S80A",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S80A",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p32",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_032",
+     "passage_id": "page_032_p31",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX0822808MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX0822808MAX",
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_033",
+     "passage_id": "page_033_p25",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S80ALTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S80ALTO",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p35",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_034",
+     "passage_id": "page_034_p32",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AX0852812MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AX0852812MAX",
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p28",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p27",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 3,
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 2500,
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_035",
+     "passage_id": "page_035_p21",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S0180ATO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S0180ATO",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p33",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p34",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p17",
+     "scope": "series",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p22",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p25",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_036",
+     "passage_id": "page_036_p31",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "AK0852812MAX",
+   "product_type": "wheel",
+   "fields": {
+    "part_number": {
+     "value": "AK0852812MAX",
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p29",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "wheel",
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p18",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 3100,
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "85 Shore A",
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 3,
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p27",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "CG-MAX Maroon",
+     "unit": null,
+     "page_id": "page_037",
+     "passage_id": "page_037_p28",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  },
+  {
+   "sku": "38PM08228S80ALFBKTO",
+   "product_type": "caster",
+   "fields": {
+    "part_number": {
+     "value": "38PM08228S80ALFBKTO",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p35",
+     "scope": "exact",
+     "conditions": null
+    },
+    "product_type": {
+     "value": "caster",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p16",
+     "scope": "exact",
+     "conditions": null
+    },
+    "series": {
+     "value": "38 Series Maintenance Free",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p17",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_diameter": {
+     "value": 8,
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p19",
+     "scope": "exact",
+     "conditions": null
+    },
+    "tread_width": {
+     "value": 2,
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p20",
+     "scope": "exact",
+     "conditions": null
+    },
+    "wheel_type": {
+     "value": "PM - Round Polyurethane (Aluminum Core)",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p21",
+     "scope": "exact",
+     "conditions": null
+    },
+    "bearing_type": {
+     "value": "Precision Ball",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p23",
+     "scope": "exact",
+     "conditions": null
+    },
+    "fastening_type": {
+     "value": "Top Plate Swivel",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p24",
+     "scope": "exact",
+     "conditions": null
+    },
+    "capacity": {
+     "value": 1500,
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p26",
+     "scope": "exact",
+     "conditions": null
+    },
+    "swivel_lock": {
+     "value": "Hand Operated Swivel Lock (L)",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p30",
+     "scope": "exact",
+     "conditions": null
+    },
+    "hardness": {
+     "value": "80 Shore A",
+     "unit": null,
+     "page_id": "page_040",
+     "passage_id": "page_040_p33",
+     "scope": "exact",
+     "conditions": null
+    }
+   }
+  }
+ ]
+}

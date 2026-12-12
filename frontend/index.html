@@ -1,48 +1,203 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <title>Category Test</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partcite: AI answer audits for industrial parts makers</title>
+<meta name="description" content="Enter your website and see whether an AI recommends the right part from your catalog, with every spec traced to a quoted passage on your own pages.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partcite: AI answer audits for industrial parts makers">
+<meta property="og:description" content="See whether an AI recommends the right part from your catalog, every spec traced to your own pages.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<!-- <link rel="canonical" href="https://<the site's domain>/"> once the domain is known -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- fonts are self-hosted (assets/fonts, OFL); @font-face in style.css. The hero headline's face loads first. -->
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.02em;
+}
+</style>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 </head>
 <body>
-    <form id="categoryQuestions">
-        <input type="text" name="website" placeholder="Enter website" required />
-        <button type="submit">Submit</button>
-    </form>
+<!-- type: software (site-kind software)
+     deal: hero triptych, nav nav-centre, close close-word, footer footer-dark, rhythm space, buttons tonal, mark dots,
+           palette cool-grey-cobalt (cool grey of machined steel and spec sheets; one cobalt accent for links and state),
+           type familjen (Familjen Grotesk + IBM Plex Mono for part numbers and URLs)
+     moments: line-carries-colour on #faq (the one section on the surface ground)
+     app views (#audit, #report, #evidence) are rendered by script.js from the contract (docs/results-schema.md) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Partcite</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#how">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="#report">Report</a></div>
+      <div class="nav__item"><a class="nav__link" href="#evidence">Evidence</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#audit-form">Run an audit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <pre id="output" aria-live="polite"></pre>
-    <script>
-        const form = document.getElementById("categoryQuestions");
-        const output = document.getElementById("output");
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">AI answer audits for parts makers</h1>
+        <p class="hero__lead">Correctness and evidence for industrial parts. An AI answers 12 buyer questions from your site, and every spec it gives is checked against your own pages.</p>
+      </div>
+      <div class="ly-collage span-6 start-4">
+        <div class="ly-collage__set is-on" role="img" aria-label="Pieces of an audit: a buyer question, the part an AI recommended, a load rating checked against a quoted passage, and two starting pages scored side by side">
+          <div class="ly-piece pc-q" style="left: 4%; top: 6%; width: 58%"><span class="pc-lbl">Buyer question</span><p>I need a swivel caster with an 8 in wheel that holds at least 400 lb.</p></div>
+          <div class="ly-piece pc-ans" style="left: 40%; top: 34%; width: 56%"><span class="pc-lbl">AI answer</span><b class="mono">SYN-CST-0820</b><span>Swivel caster, 8 in wheel, 450 lb</span></div>
+          <div class="ly-piece pc-claim" style="left: 4%; top: 60%; width: 62%"><div class="pc-row"><span>Load capacity 450 lb</span><i class="pc-ok">Supported</i></div><q>SYN-CST-0820 swivel caster, 8 in wheel, 450 lb capacity per caster.</q><span class="mono pc-url">colson.example/casters/syn-cst-0820</span></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-score" style="left: 4%; top: 8%; width: 44%"><span class="pc-lbl">Starting page A · Overview</span><b>2 / 4</b><span>correct and cited</span></div>
+          <div class="ly-piece pc-score" style="left: 52%; top: 8%; width: 44%"><span class="pc-lbl">Starting page B · Casters guide</span><b>1 / 3</b><span>correct and cited</span></div>
+          <div class="ly-piece pc-claim" style="left: 4%; top: 50%; width: 70%"><div class="pc-row"><span>Wheel diameter 6 in</span><i class="pc-bad">Contradicted</i></div><q>Question asks for an 8 in wheel; SYN-CST-0610 has a 6 in wheel.</q><span class="pc-by">Checked by code</span></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-steps" style="left: 4%; top: 6%; width: 52%"><span class="pc-lbl">Step 4 of 5</span><ol><li class="d">Read the site</li><li class="d">Find part numbers</li><li class="d">Write questions</li><li class="n">Ask the AI</li><li>Check every claim</li></ol></div>
+          <div class="ly-piece pc-pages" style="left: 46%; top: 50%; width: 50%"><span class="pc-lbl">31 pages read · 3 not read</span><div class="pc-row"><span class="mono">specs.pdf</span><span>pdf (not read yet)</span></div><div class="pc-row"><span class="mono">/private</span><span>robots.txt</span></div><div class="pc-row"><span class="mono">/old</span><span>403</span></div></div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta">
+        <form class="form audit-form" id="audit-form" action="/api/snapshot" method="post" novalidate>
+          <div class="field field--full"><label for="site">Your website</label>
+            <input id="site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="colson.com" required aria-describedby="site-err">
+            <p class="field__error" id="site-err" hidden>Write a web address, like colson.com.</p></div>
+          <details class="field--full second">
+            <summary>Add a second starting page</summary>
+            <div class="field"><label for="second">Second starting page, optional</label>
+              <input id="second" name="second" type="text" inputmode="url" spellcheck="false" placeholder="colson.com/casters" aria-describedby="second-err">
+              <p class="field__error" id="second-err" hidden>Write a web address for the second page, or leave it empty.</p></div>
+          </details>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Run an audit</button></div>
+        </form>
+      </div>
+    </div></div>
+  </section>
 
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault(); //prevents page refresh
+  <section class="section audit" id="audit" aria-labelledby="audit-h" hidden>
+    <div class="wrap" id="audit-body"></div>
+  </section>
 
-            const formData = new FormData(event.target);
-            const selectedWebsite = formData.get("website").trim();
+  <section class="section" id="how" aria-labelledby="how-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">How an audit works. <span class="muted">Four steps, each one you can check.</span></h2></div>
+      <ol class="grid how fill">
+        <li class="card span-3"><span class="step-num mono">1</span><h3>Reads your site</h3><p>Up to 40 pages, three links deep, in 60 seconds. PDFs are listed as not read yet.</p>
+          <div class="ui how__ui" role="img" aria-label="Pages read from colson.example, and one PDF listed as not read yet"><span class="how__k">31 pages read</span><span class="mono">/casters/</span><span class="mono">/casters/syn-cst-0610</span><span class="mono">/casters/syn-cst-0820</span><span class="mono how__extra">/casters/syn-cst-1030</span><span class="mono how__extra">/casters/syn-cst-1245</span><span class="mono how__dim">specs.pdf · pdf (not read yet)</span></div></li>
+        <li class="card span-3"><span class="step-num mono">2</span><h3>Asks an AI 12 questions</h3><p>Buyer questions built from your catalog, asked once from each of two starting pages.</p>
+          <div class="ui how__ui" role="img" aria-label="Three buyer questions about casters"><span class="how__k">Questions</span><span class="how__q">I need a rigid caster rated for 1000 lb.</span><span class="how__q how__extra">I need a caster for my cart.</span><span class="how__q">Do you sell a 24 in pneumatic caster rated for 5000 lb?</span></div></li>
+        <li class="card span-3"><span class="step-num mono">3</span><h3>Checks every claim</h3><p>Code compares part numbers and specs across units. A judge model sees only what code can’t settle.</p>
+          <div class="ui how__ui" role="img" aria-label="Units compared: 8 inch equals 203.2 millimetres; three claims with their verdicts"><span class="how__k">Same value, three spellings</span><span class="mono">8"  =  8 in  =  203.2 mm</span><span class="how__v"><span>Load 450 lb</span><span class="tag tag--supported">Supported</span></span><span class="how__v"><span>Wheel 6 in</span><span class="tag tag--contradicted">Contradicted</span></span><span class="how__v how__extra"><span>Type</span><span class="tag tag--insufficient">Not enough evidence</span></span></div></li>
+        <li class="card span-3"><span class="step-num mono">4</span><h3>Shows the evidence</h3><p>Each verdict keeps a quoted passage and a link to the page it came from.</p>
+          <div class="ui how__ui" role="img" aria-label="A quoted passage with its page address, judged by the AI judge"><span class="how__k">Max temperature 150 F · AI-judged</span><span class="how__quote">“SYN-CST-0820 operating range -20 to 180 F.”</span><span class="mono how__dim">colson.example/casters/syn-cst-0820</span></div></li>
+      </ol>
+    </div>
+  </section>
 
-            console.log("Submitted website:", selectedWebsite);
-            output.textContent = "Fetching " + selectedWebsite + "…";
+  <section class="section g2" id="report" aria-labelledby="report-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head"><h2 id="report-h">Sample report.</h2><p class="muted">An audit is one snapshot: each run drafts new questions and the AI is not fully consistent, so scores vary between runs.</p></div>
+        <div class="ui app" id="overview" aria-live="polite"></div>
+      </div>
+      <div class="ui app app__rows">
+        <p class="t-label">Questions</p>
+        <ol class="qrows" id="rows"></ol>
+      </div>
+    </div>
+  </section>
 
-            try {
-                const response = await fetch('http://127.0.0.1:5001/submit', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({website: selectedWebsite})
-                });
-                const result = await response.json();
-                if (!response.ok) {
-                    throw new Error(result.error || "Request failed");
-                }
-                output.textContent = JSON.stringify(result, null, 2);
-                console.log("Python response:", result);
-            } catch (error) {
-                output.textContent = "Could not fetch website: " + error.message;
-                console.error("Error connecting to python: ", error);
-            }
-        });
-    </script>
+  <section class="section" id="evidence" aria-labelledby="evidence-h" style="--h: 2">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="evidence-h">Evidence for each answer. <span class="muted">Both starting pages side by side.</span></h2></div>
+        <div class="field q-field"><label for="q-pick" id="q-label">Question</label><button class="q-btn" id="q-pick" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="q-list"></button><ul class="q-list" id="q-list" role="listbox" aria-labelledby="q-label" tabindex="-1" hidden></ul></div>
+      </div>
+      <div id="evidence-body" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="faq" aria-labelledby="faq-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-h">Questions about the audit</h2></div>
+      <div class="grid fill">
+        <div class="faq span-6">
+          <div class="faq__item"><h3>What the audit measures</h3><p>Whether an AI, reading only your site, recommends a part that meets the buyer’s specs and cites a passage that says so. Each starting page gets its own score.</p></div>
+          <div class="faq__item"><h3>What the audit doesn’t measure</h3><p>Live rankings in ChatGPT or other assistants, traffic and sales. This is a controlled test on a snapshot of your public pages.</p></div>
+          <div class="faq__item"><h3>Why an audit takes about 5 minutes</h3><p>Free AI tiers allow about 15 requests a minute, and one audit makes 24 answer calls before the checking starts.</p></div>
+          <div class="faq__item"><h3>Why audit scores change between runs</h3><p>An audit is one snapshot of AI behavior. The AI is not fully consistent, so scores vary between runs.</p></div>
+        </div>
+        <div class="faq span-6">
+          <div class="faq__item"><h3>How many audits you can run</h3><p>One a day per visitor, and 10 a day across the site, because it runs on free AI tiers. An audit’s full results are cached for 7 days, and a small score summary is kept so later audits can be compared.</p></div>
+          <div class="faq__item"><h3>What Partcite keeps about an audit</h3><p>We keep the site address, its questions and its scores so later audits can be compared. Your IP address is kept two days, only to limit audits. We publish only quoted excerpts. Free-tier AI providers may use the text we send them.</p></div>
+          <div class="faq__item"><h3>What “not checked” means in an audit</h3><p>The judge model was unavailable. Those runs are left out of the scores and counted on their own.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Audit your own catalog</h2><p class="t-lead">About 5 minutes, free, no account.</p></div>
+        <a class="btn btn--primary" href="#audit-form">Run an audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Partcite</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Partcite</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Audit</h3><ul><li><a href="#how">Method</a></li><li><a href="#report">Report</a></li><li><a href="#evidence">Evidence</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Partcite</span>
+        <span class="mono" id="footer-models">Answer model synthetic-answer-model · judge synthetic-judge-model · prompt synthetic-v0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

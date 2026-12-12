@@ -1,0 +1,967 @@
+{
+  "skus": [
+    {
+      "sku": "38PM08228STO",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "38PM08228STO",
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p33",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 38PM08228STO"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Swivel Caster"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "PM - Round Polyurethane (Aluminum Core)",
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | PM - Round Polyurethane (Aluminum Core)"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p22",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "hardness": {
+          "value": "95 Shore A",
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p31",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 95 Shore A"
+        },
+        "fastening_type": {
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "page_id": "page_033",
+          "passage_id": "page_033_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Swivel"
+        }
+      }
+    },
+    {
+      "sku": "AN0822808MAX",
+      "product_type": "wheel",
+      "fields": {
+        "part_number": {
+          "value": "AN0822808MAX",
+          "unit": null,
+          "page_id": "page_037",
+          "passage_id": "page_037_p26",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | AN0822808MAX"
+        },
+        "product_type": {
+          "value": "wheel",
+          "unit": null,
+          "page_id": "page_037",
+          "passage_id": "page_037_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "CG-MAX Orange 8 x 2 Wheel"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_037",
+          "passage_id": "page_037_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_037",
+          "passage_id": "page_037_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_037",
+          "passage_id": "page_037_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "hardness": {
+          "value": "85A",
+          "unit": null,
+          "page_id": "page_037",
+          "passage_id": "page_037_p25",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 85A"
+        },
+        "tread_material": {
+          "value": "polyurethane",
+          "unit": null,
+          "page_id": "page_001",
+          "passage_id": "page_001_p20",
+          "scope": "series",
+          "conditions": null,
+          "quote": "The CG-MAX Orange 8 × 2 in. wheel pairs a polyurethane tread with a precision ball bearing."
+        }
+      }
+    },
+    {
+      "sku": "2.00004.4P8",
+      "product_type": "wheel",
+      "fields": {
+        "part_number": {
+          "value": "2.00004.4P8",
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p35",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 2.00004.4P8"
+        },
+        "product_type": {
+          "value": "wheel",
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "4 x 1-1/4 Wheel"
+        },
+        "wheel_diameter": {
+          "value": 4,
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 4"
+        },
+        "tread_width": {
+          "value": "1-1/4",
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 1-1/4"
+        },
+        "tread_material": {
+          "value": "TPE/TPR",
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p21",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Detail | TPE/TPR"
+        },
+        "bearing_type": {
+          "value": "Precision",
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p25",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision"
+        },
+        "hardness": {
+          "value": "65A",
+          "unit": null,
+          "page_id": "page_036",
+          "passage_id": "page_036_p34",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65A"
+        }
+      }
+    },
+    {
+      "sku": "38PM08228SLTO",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "38PM08228SLTO",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p34",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 38PM08228SLTO"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Swivel Caster"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "PM - Round Polyurethane (Aluminum Core)",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | PM - Round Polyurethane (Aluminum Core)"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p22",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "fastening_type": {
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Swivel"
+        },
+        "swivel_lock": {
+          "value": "Hand Operated Swivel Lock (L)",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p29",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Swivel Lock | Hand Operated Swivel Lock (L)"
+        },
+        "hardness": {
+          "value": "95 Shore A",
+          "unit": null,
+          "page_id": "page_041",
+          "passage_id": "page_041_p32",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 95 Shore A"
+        }
+      }
+    },
+    {
+      "sku": "38PM08228S80A",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "38PM08228S80A",
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p32",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 38PM08228S80A"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Swivel Caster"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "PM - Round Polyurethane (Aluminum Core)",
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | PM - Round Polyurethane (Aluminum Core)"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p22",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "fastening_type": {
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Swivel"
+        },
+        "hardness": {
+          "value": "80 Shore A",
+          "unit": null,
+          "page_id": "page_042",
+          "passage_id": "page_042_p31",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 80 Shore A"
+        }
+      }
+    },
+    {
+      "sku": "28XS08201STO",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "28XS08201STO",
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p33",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 28XS08201STO"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Swivel Caster"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial"
+        },
+        "bearing_type": {
+          "value": "Roller Bearing",
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p22",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Roller Bearing"
+        },
+        "fastening_type": {
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Swivel"
+        },
+        "hardness": {
+          "value": "65-75 Shore A",
+          "unit": null,
+          "page_id": "page_043",
+          "passage_id": "page_043_p31",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65-75 Shore A"
+        }
+      }
+    },
+    {
+      "sku": "141XS08228S",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "141XS08228S",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p35",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 141XS08228S"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Swivel Caster"
+        },
+        "caster_type": {
+          "value": "Swivel",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Caster Type | Swivel"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p21",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "fastening_type": {
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p24",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Swivel"
+        },
+        "hardness": {
+          "value": "65-75 Shore A",
+          "unit": null,
+          "page_id": "page_044",
+          "passage_id": "page_044_p32",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65-75 Shore A"
+        }
+      }
+    },
+    {
+      "sku": "141XS08228R",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "141XS08228R",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p35",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 141XS08228R"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Rigid Caster"
+        },
+        "caster_type": {
+          "value": "Rigid",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Caster Type | Rigid"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p21",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "fastening_type": {
+          "value": "Top Plate Rigid",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p24",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Rigid"
+        },
+        "hardness": {
+          "value": "65-75 Shore A",
+          "unit": null,
+          "page_id": "page_045",
+          "passage_id": "page_045_p32",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65-75 Shore A"
+        }
+      }
+    },
+    {
+      "sku": "141XS06228SL",
+      "product_type": "caster",
+      "fields": {
+        "part_number": {
+          "value": "141XS06228SL",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p36",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 141XS06228SL"
+        },
+        "product_type": {
+          "value": "caster",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Top Plate Swivel Caster"
+        },
+        "caster_type": {
+          "value": "Swivel",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Caster Type | Swivel"
+        },
+        "wheel_diameter": {
+          "value": 6,
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 6"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p21",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | XS - Performa X-tra Soft Rubber (Flat) - Prevenz Antimicrobial"
+        },
+        "bearing_type": {
+          "value": "Precision Ball",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p23",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Ball"
+        },
+        "fastening_type": {
+          "value": "Top Plate Swivel",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p24",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Fastening Type | Top Plate Swivel"
+        },
+        "swivel_lock": {
+          "value": "Swivel Lock (L)",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p30",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Swivel Lock | Swivel Lock (L)"
+        },
+        "hardness": {
+          "value": "65-75 Shore A",
+          "unit": null,
+          "page_id": "page_046",
+          "passage_id": "page_046_p33",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65-75 Shore A"
+        }
+      }
+    },
+    {
+      "sku": "7.00012.459.2",
+      "product_type": "wheel",
+      "fields": {
+        "part_number": {
+          "value": "7.00012.459.2",
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p38",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 7.00012.459.2"
+        },
+        "product_type": {
+          "value": "wheel",
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "12 x 3 Wheel"
+        },
+        "wheel_diameter": {
+          "value": 12,
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 12"
+        },
+        "tread_width": {
+          "value": 3,
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 3"
+        },
+        "wheel_type": {
+          "value": "Performa Rubber",
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | Performa Rubber"
+        },
+        "wheel_material": {
+          "value": "High-Performance Rubber",
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p36",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Material | High-Performance Rubber"
+        },
+        "bearing_type": {
+          "value": "Roller",
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p25",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Roller"
+        },
+        "hardness": {
+          "value": "65(+/-5) Shore A",
+          "unit": null,
+          "page_id": "page_047",
+          "passage_id": "page_047_p33",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65(+/-5) Shore A"
+        }
+      }
+    },
+    {
+      "sku": "5.00008.5P5",
+      "product_type": "wheel",
+      "fields": {
+        "part_number": {
+          "value": "5.00008.5P5",
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p38",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 5.00008.5P5"
+        },
+        "product_type": {
+          "value": "wheel",
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "8 x 2 Wheel"
+        },
+        "wheel_diameter": {
+          "value": 8,
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 8"
+        },
+        "tread_width": {
+          "value": 2,
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2"
+        },
+        "wheel_type": {
+          "value": "Performa Rubber",
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | Performa Rubber"
+        },
+        "wheel_material": {
+          "value": "High-Performance Rubber",
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p36",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Material | High-Performance Rubber"
+        },
+        "bearing_type": {
+          "value": "Precision Sealed Ball",
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p25",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Precision Sealed Ball"
+        },
+        "hardness": {
+          "value": "65(+/-5) Shore A",
+          "unit": null,
+          "page_id": "page_049",
+          "passage_id": "page_049_p33",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65(+/-5) Shore A"
+        }
+      }
+    },
+    {
+      "sku": "7.00010.459.2",
+      "product_type": "wheel",
+      "fields": {
+        "part_number": {
+          "value": "7.00010.459.2",
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p38",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "SKU | 7.00010.459.2"
+        },
+        "product_type": {
+          "value": "wheel",
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p16",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "10 x 2.5 Wheel"
+        },
+        "wheel_diameter": {
+          "value": 10,
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p18",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Diameter | 10"
+        },
+        "tread_width": {
+          "value": 2.5,
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p19",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Tread Width | 2.5"
+        },
+        "wheel_type": {
+          "value": "Performa Rubber",
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p20",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Type | Performa Rubber"
+        },
+        "wheel_material": {
+          "value": "High-Performance Rubber",
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p36",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Wheel Material | High-Performance Rubber"
+        },
+        "bearing_type": {
+          "value": "Roller",
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p25",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Bearing Type | Roller"
+        },
+        "hardness": {
+          "value": "65(+/-5) Shore A",
+          "unit": null,
+          "page_id": "page_048",
+          "passage_id": "page_048_p33",
+          "scope": "exact",
+          "conditions": null,
+          "quote": "Hardness | 65(+/-5) Shore A"
+        }
+      }
+    }
+  ]
+}

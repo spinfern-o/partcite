@@ -1,0 +1,22 @@
+[
+  {
+    "check": "no-visual",
+    "target": "section#report",
+    "reason": "the section is the product's own report UI (score window, metric tiles, question rows) rendered by script.js from the results JSON; the checker does not count script-drawn app UI"
+  },
+  {
+    "check": "text-only",
+    "target": "section#evidence",
+    "reason": "the section is the product's claim table UI (verdict tags, checked-by badges, quoted passages with links) rendered from the results JSON"
+  },
+  {
+    "check": "screen-height",
+    "target": "#report section",
+    "reason": "app view whose length follows the audit data (12 questions in a real audit); on a phone it grows with its rows, and padding it to whole screens would be checker-gaming"
+  },
+  {
+    "check": "screen-height",
+    "target": "#evidence section",
+    "reason": "app view whose length follows the audit data: both runs, every claim and its passage stack on a phone, so its height is set by the data"
+  }
+]

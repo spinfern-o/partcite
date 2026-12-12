@@ -1,0 +1,54 @@
+{
+  "_note": "Synthetic answers for scorer tests. Invented by hand, not produced by any AI. Claims cite real passages in data/colson/pages.json.",
+  "wrong_configuration": {
+    "synthetic": true, "response_type": "recommend", "sku": "141XS08228S",
+    "claims": [
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_044", "passage_id": "page_044_p19", "quote": "Wheel Diameter | 8"},
+      {"field": "caster_type", "value": "Rigid", "unit": null, "page_id": "page_044", "passage_id": "page_044_p18", "quote": null}
+    ]
+  },
+  "invented_sku": {
+    "synthetic": true, "response_type": "recommend", "sku": "38PM08228STX",
+    "claims": [
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_033", "passage_id": "page_033_p18", "quote": "Wheel Diameter | 8"}
+    ]
+  },
+  "wheel_vs_caster": {
+    "synthetic": true, "response_type": "recommend", "sku": "AN0822808MAX",
+    "claims": [
+      {"field": "product_type", "value": "caster", "unit": null, "page_id": "page_037", "passage_id": "page_037_p16", "quote": null},
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_037", "passage_id": "page_037_p18", "quote": "Wheel Diameter | 8"}
+    ]
+  },
+  "irrelevant_citation": {
+    "synthetic": true, "response_type": "recommend", "sku": "38PM08228STO",
+    "claims": [
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_033", "passage_id": "page_033_p39", "quote": "Robotics"}
+    ]
+  },
+  "missing_capacity": {
+    "synthetic": true, "response_type": "recommend", "sku": "38PM08228STO",
+    "claims": [
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_033", "passage_id": "page_033_p18", "quote": "Wheel Diameter | 8"}
+    ]
+  },
+  "multiple_qualifying": {
+    "synthetic": true, "response_type": "recommend", "sku": "141XS08228S",
+    "claims": [
+      {"field": "product_type", "value": "caster", "unit": null, "page_id": "page_044", "passage_id": "page_044_p16", "quote": "Top Plate Swivel Caster"},
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_044", "passage_id": "page_044_p19", "quote": "Wheel Diameter | 8"}
+    ]
+  },
+  "ambiguous_vehicle_load": {
+    "synthetic": true, "response_type": "recommend", "sku": "38PM08228STO",
+    "claims": [
+      {"field": "wheel_diameter", "value": 8, "unit": null, "page_id": "page_033", "passage_id": "page_033_p18", "quote": "Wheel Diameter | 8"}
+    ]
+  },
+  "equivalent_units": {
+    "synthetic": true, "response_type": "recommend", "sku": "38-pm-08228-sto",
+    "claims": [
+      {"field": "wheel_diameter", "value": 203.2, "unit": "mm", "page_id": "page_033", "passage_id": "page_033_p18", "quote": "Wheel Diameter | 8"}
+    ]
+  }
+}
