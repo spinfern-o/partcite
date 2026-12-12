@@ -9,6 +9,10 @@ A portfolio piece: a public website where a manufacturer enters **their own webs
 
 Colson Robotics is the first site and reference example.
 
+**Pitch (owner's decision, 2026-12-11):** *correctness and evidence for industrial parts.* Presence/SKU-tracking tools (Peec AI, Profound, AthenaHQ, etc.) already report whether products are mentioned; this project checks whether the recommended part meets the buyer's constraints and whether the cited source proves it. README and site copy lead with that, not with "Nevisible for SKUs." See `docs/superpowers/plans/2026-12-11-plan-audit.md`.
+
+**Build mode (owner's decision, 2026-12-11):** implemented by coding agents from `docs/superpowers/plans/2026-12-11-sku-visibility-agents.md`. The finished site should feel like an AI-visibility SaaS such as Nevisible (landing page with URL box → live progress → scored dashboard → evidence drill-down) with its own name, copy and styling, never Nevisible's branding.
+
 ## Scope: what "any site" means (owner's decision)
 
 Industrial parts catalogs, or any manufacturing site listing multiple SKUs with factual spec sources. Catalog schema stays close to the Colson model: exact part number, product type, measurable attributes with units and rating conditions. A site with no SKUs (e.g. a restaurant site) returns "no SKUs found" with a score of 0. *Claude's suggestion, owner may override: label it "0 SKUs found, not auditable" so it doesn't read as the AI failing.*

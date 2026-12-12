@@ -112,8 +112,9 @@ The things the design implies but no feature test naturally hits. Each has a tes
 - Test: `tests/test_crawl.py`, plus saved HTML files in `tests/fixtures/html/`
 
 **Interfaces:**
-- Produces: `normalize_url(raw: str) -> str`.
-- Produces: `snapshot(start_urls: list[str], max_pages: int = 40, max_hops: int = 3, fetch=None) -> dict` returning `{pages, unreachable, error}`. `fetch` lets tests pass a fake fetcher that reads from `tests/fixtures/html/` instead of the internet.
+- Produces: `normalize(url: str) -> str` (built as `normalize`, not `normalize_url`).
+- Produces: `snapshot(start_urls: list[str], max_pages: int = 40, max_hops: int = 3, fetch=fetch_html) -> dict` returning `{pages, unreachable, error}`. `fetch` lets tests pass a fake fetcher instead of the internet. `snapshot()` only returns data; it does not write files.
+- Produces: `save_pages(site: str, pages: list[dict], base_dir: Path) -> Path`, called by the route/script, not by `snapshot()`.
 
 - [ ] Failing tests:
   - `colsongroup.com` → `https://colsongroup.com/`; links to other domains are never followed; a redirect to another domain is recorded in `unreachable`. *(Review focus 5.)*
@@ -124,6 +125,16 @@ The things the design implies but no feature test naturally hits. Each has a tes
 - [ ] Implement until green. Save two real Colson pages as fixtures once, by hand.
 - [ ] Commit.
 - **Search:** `python requests get timeout`, `beautifulsoup get text`, `breadth first search`, `urllib.parse urljoin`, `hashlib sha256`, `robots.txt`.
+
+**Audit fixes (2026-12-11; BFS, hops, passages, links and hash are built and tested):**
+- [ ] **Spec tables:** passages must include table rows (`tr`), one passage per row, cells joined with ` | `. Test: a page with a `<table>` row "Load capacity | 600 lb" produces that passage. SKU specs usually live in tables; without this, extraction in Task 7 has nothing to read.
+- [ ] **Menu noise:** remove `nav`, `header`, `footer` before collecting passages. Test: a page whose only `li` items sit inside `<nav>` produces no passages from them.
+- [ ] **No file writes in `snapshot()`:** move the JSON save into `save_pages()`; Vercel's filesystem is read-only outside `/tmp`. Tests then no longer need `monkeypatch` on `BASE_DIR`.
+- [ ] **Time budget:** stop crawling after `max_seconds: float = 60` total and record the rest as not visited. 40 pages × a 10 s timeout could otherwise reach 400 s, past Vercel's 300 s limit. Test with a fake fetcher plus a fake clock.
+- [ ] **Politeness:** send a `User-Agent` naming the tool, honour `robots.txt` (`urllib.robotparser`), and skip disallowed URLs with reason `"robots.txt"`. Test: a disallowed path lands in `unreachable`.
+- [ ] **PDF spec sheets:** for now keep them in `unreachable` with reason `"pdf (not read yet)"` and count them in the report, because missing evidence must be distinguishable from a wrong answer. Reading PDFs (with page numbers, per the Colson plan) is a stretch task after Week 6.
+- [ ] **Repo hygiene:** add `__pycache__/`, `.pytest_cache/`, `.DS_Store`, `.env`, `.venv/` and `backend/data/` to `.gitignore`, and untrack the committed `.pyc` and `.DS_Store` files with `git rm --cached`.
+- **Search:** `beautifulsoup table rows`, `urllib.robotparser`, `requests user agent header`, `time.monotonic`, `git rm --cached`.
 
 ### Task 5: `retrieve()`
 
