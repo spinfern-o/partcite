@@ -49,6 +49,22 @@ test.describe('review states (?state=...)', () => {
     });
   }
 
+  test('unreadable PDFs are counted with their reasons (D47)', async ({ page }) => {
+    const { mockApi, ok, startAudit } = require('./helpers');
+    await mockApi(page, {
+      snapshot: () => ok({ date: '2030-01-02', site: 'mock.example', pages_count: 5,
+        start_pages: { A: { url: 'https://mock.example/', label: 'Overview' }, B: null },
+        unreachable: [{ url: 'https://mock.example/a.pdf', reason: 'pdf (no text)' },
+          { url: 'https://mock.example/b.pdf', reason: 'pdf (too large)' },
+          { url: 'https://mock.example/c.pdf', reason: 'pdf (unreadable)' },
+          { url: 'https://mock.example/private', reason: 'robots.txt' }], error: null }),
+      catalog: () => ok({ skus_count: 0, message: '0 SKUs found, not auditable' }),
+    });
+    await startAudit(page);
+    await expect(view(page, 'no-skus')).toBeVisible();
+    await expect(page.locator('#audit')).toContainText('3 PDFs were skipped (scanned, over 2 MB or damaged)');
+  });
+
   test('limit view shows the sample report below it', async ({ page }) => {
     await page.goto('/index.html?state=limit');
     await expect(view(page, 'limit')).toBeVisible();

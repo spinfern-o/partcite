@@ -38,6 +38,13 @@ test.describe('landing', () => {
       await expect(h3.filter({ hasText: t })).toHaveCount(1);
   });
 
+  test('sitemap sentence in step 1 and FAQ (D57)', async ({ page }) => {
+    await page.goto('/index.html');
+    await expect(page.locator('body')).toContainText('links deep or listed in your sitemap');
+    await expect(page.locator('#faq .faq__item').filter({ has: page.locator('h3', { hasText: 'What the audit measures' }) }))
+      .toContainText('Product pages listed in your sitemap are read for the answer key too');
+  });
+
   test('seeded-failure demo: synthetic tag, wheel-vs-caster claim contradicted by code', async ({ page }) => {
     await page.goto('/index.html?demo=seeded-failure');
     await expect(page.locator('#overview .tag--synthetic')).toHaveText('Synthetic data');
@@ -102,6 +109,15 @@ for (const [w, h] of SHORT) {
     expect(m.items).toBeLessThanOrEqual(m.footer);
   });
 }
+
+// a phone: the four method cards fit #how's two screens (--hm: 2); the design gate's screen-height rule, tol 1.5 (D62)
+test('method section is at most two phone screens at 390x844 (D62)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/index.html');
+  await page.waitForTimeout(900);
+  const h = await page.evaluate(() => document.querySelector('#how').getBoundingClientRect().height);
+  expect(h).toBeLessThanOrEqual(2 * 844 + 1.5);
+});
 
 for (const [w, h] of [[900, 700], [1024, 700], [1200, 700], [1288, 700], [1280, 720], [1440, 900], [390, 844]]) {
   test(`hero content stays inside the hero at ${w}x${h}`, async ({ page }) => {

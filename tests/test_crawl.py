@@ -423,3 +423,287 @@ def test_pick_start_pages_skips_news_and_counts_caster_words():  # Hamilton home
     newark = [{**p, "links": [{"to_url": "https://x.com/newark", "anchor": "Newark casters"}]} if p["id"] == "page_001" else p
               for p in pages[:1]] + [{"id": "page_002", "url": "https://x.com/newark", "title": "Newark", "links": []}]
     assert pick_start_pages("x.com", newark) == ["https://x.com/", "https://x.com/newark"]  # "new" only as a whole word
+
+
+from tests.pdf_maker import make_pdf
+
+SHEET = make_pdf([["Series 20 Caster", "SKU | 20-500 | 5 in"]], title="E Series")
+
+
+def _serve(monkeypatch, body, ctype):
+    def get(url, timeout, **k):
+        r = requests.Response()
+        r.status_code, r._content, r.encoding, r.url = 200, body, "utf-8", url
+        r.headers["Content-Type"] = ctype
+        return r
+    monkeypatch.setattr(_crawl, "safe_get", get)
+
+
+def test_pdf_becomes_a_page():
+    def f(u):
+        if u == "https://x.com/e.pdf":
+            return {"pdf": {"title": "E Series", "lines": ["SKU | 20-500 | 5 in"]}}
+        return '<p>home</p><a href="/e.pdf">E Series sheet</a><a href="/more">more</a>'
+    pages = snapshot(["x.com"], fetch=f, max_pages=2)["pages"]
+    assert len(pages) == 2
+    pdf = pages[1]
+    assert pdf["url"] == "https://x.com/e.pdf" and pdf["title"] == "E Series" and pdf["links"] == []
+    assert pdf["hop"] == 1 and pdf["passages"] == [{"id": f"{pdf['id']}_p0", "text": "SKU | 20-500 | 5 in"}]
+    assert set(pdf) == {"id", "url", "title", "fetched_on", "hop", "passages", "links", "hash"}
+
+
+def test_fetch_reads_pdf_by_content_type(monkeypatch):
+    _serve(monkeypatch, SHEET, "application/pdf")
+    assert _crawl.fetch_html("https://x.com/download?id=7") == {
+        "pdf": {"title": "E Series", "lines": ["Series 20 Caster", "SKU | 20-500 | 5 in"]}}
+
+
+def test_pdf_url_serving_html_is_html(monkeypatch):
+    _serve(monkeypatch, b"<p>Page not found</p>", "text/html; charset=utf-8")
+    assert _crawl.fetch_html("https://x.com/old.pdf") == "<p>Page not found</p>"
+
+
+def test_big_pdf_is_too_large(monkeypatch):
+    def get(url, timeout, **k):
+        raise ValueError("page too large")
+    monkeypatch.setattr(_crawl, "safe_get", get)
+    with pytest.raises(ValueError, match=r"^pdf \(too large\)$"):
+        _crawl.fetch_html("https://x.com/cat.pdf")
+    with pytest.raises(ValueError, match="^page too large$"):
+        _crawl.fetch_html("https://x.com/catalog")
+
+
+def test_octet_stream_pdf_is_read(monkeypatch):
+    _serve(monkeypatch, SHEET, "application/octet-stream")
+    assert _crawl.fetch_html("https://x.com/file?id=7")["pdf"]["title"] == "E Series"
+
+
+def test_pdf_content_type_with_html_body_is_unreadable(monkeypatch):
+    _serve(monkeypatch, b"<html><p>Download moved</p></html>", "application/pdf")
+    with pytest.raises(ValueError, match=r"^pdf \(unreadable\)$"):
+        _crawl.fetch_html("https://x.com/e.pdf")
+
+
+def test_pdf_parse_shares_the_fetch_deadline(monkeypatch):
+    _serve(monkeypatch, SHEET, "application/pdf")
+    monkeypatch.setattr(_crawl, "FETCH_S", -1)
+    with pytest.raises(ValueError, match=r"^pdf \(unreadable\)$"):
+        _crawl.fetch_html("https://x.com/e.pdf")
+
+
+# Sitemap reading (D53-D55): snapshot gets a fake `sitemap` callable; sitemap_urls gets a fake safe_get
+def _order(pages):
+    order = []
+    def f(u):
+        order.append(u)
+        return pages.get(u, "<p>leaf</p>")
+    return order, f
+
+
+def test_sitemap_entry_ranks_after_product_links_before_ordinary_ones():  # D55
+    pages = {"https://x.com/": '<p>h</p><a href="/plain">Plain</a><a href="/about">About</a>'
+                               '<a href="/products/wheels">Wheels</a><a href="/p/ab1234">AB1234</a>'}
+    order, f = _order(pages)
+    snapshot(["x.com"], fetch=f, sitemap=lambda u: ["https://x.com/listed"])
+    assert order == ["https://x.com/", "https://x.com/p/ab1234", "https://x.com/products/wheels",
+                     "https://x.com/listed", "https://x.com/plain", "https://x.com/about"]
+
+
+def test_sitemap_picks_best_half_of_max_pages_same_site_no_seed_no_dupes():  # D55
+    listed = ["https://other.com/p/ab0001", "https://x.com/", "https://x.com/s/1", "https://x.com/s/1#top",
+              "https://x.com/about/1", "https://x.com/products/1", "https://x.com/s/2", "https://x.com/p/ab0002",
+              "https://x.com/products/2", "https://x.com/s/3", "https://x.com/s/4"]
+    asked = []
+    order, f = _order({"https://x.com/": "<p>h</p>"})
+    snapshot(["x.com"], max_pages=10, fetch=f, sitemap=lambda u: asked.append(u) or listed)
+    assert asked == ["https://x.com/"]
+    assert order == ["https://x.com/", "https://x.com/p/ab0002", "https://x.com/products/1",
+                     "https://x.com/products/2", "https://x.com/s/1", "https://x.com/s/2"]
+
+
+def test_unreadable_seed_gets_no_sitemap_entries():  # backup home still waits (D36)
+    order = []
+    def f(u):
+        order.append(u)
+        if u == "https://x.com/a":
+            raise ValueError("not an html page")
+        return "<p>page</p>"
+    snapshot(["x.com", "x.com/a"], fetch=f, backup=True, sitemap=lambda u: ["https://x.com/s/1"])
+    assert order == ["https://x.com/a", "https://x.com/", "https://x.com/s/1"]
+
+
+def test_sitemap_url_fetched_once_across_seeds_and_links():
+    pages = {"https://x.com/a": '<p>a</p><a href="/s/1">one</a>', "https://x.com/b": "<p>b</p>"}
+    order, f = _order(pages)
+    snapshot(["x.com/a", "x.com/b"], fetch=f, sitemap=lambda u: ["https://x.com/s/1", "https://x.com/s/2"])
+    assert order.count("https://x.com/s/1") == 1 and order.count("https://x.com/s/2") == 1
+
+
+def test_sitemap_read_inside_crawl_budget():  # D54: its time counts, the first page still starts
+    now, fetched = [0], []
+    def slow_sitemap(u):
+        now[0] += 20  # worst case 2 * ROBOTS_S + FETCH_S
+        return ["https://x.com/s/1"]
+    def f(u):
+        fetched.append(u)
+        now[0] += 11
+        return "<p>x</p>"
+    snapshot(["x.com"], max_seconds=45, fetch=f, clock=lambda: now[0], sitemap=slow_sitemap)
+    assert fetched == ["https://x.com/"]
+
+
+def _sitemaps(monkeypatch, files, now=None, step=0):
+    """Serve {url: (status, body)} through a fake safe_get (404 otherwise); returns [(url, timeout)] of non-robots fetches."""
+    monkeypatch.setattr(_crawl, "_robots_cache", {})
+    got = []
+    def get(url, timeout, **k):
+        status, body = files.get(url, (404, b""))
+        if not url.endswith("/robots.txt"):
+            got.append((url, timeout))
+            if now:
+                now[0] += step
+        if isinstance(body, Exception):
+            raise body
+        r = requests.Response()
+        r.status_code, r._content, r.encoding, r.url = status, body, "utf-8", url
+        return r
+    monkeypatch.setattr(_crawl, "safe_get", get)
+    return got
+
+
+def _urlset(*locs):
+    return ("<?xml version='1.0'?><urlset>" + "".join(f"<url><loc>{l}</loc></url>" for l in locs) + "</urlset>").encode()
+
+
+def _index(*locs):
+    return ("<sitemapindex>" + "".join(f"<sitemap><loc>{l}</loc></sitemap>" for l in locs) + "</sitemapindex>").encode()
+
+
+def test_sitemap_robots_line_with_product_preferred(monkeypatch):
+    got = _sitemaps(monkeypatch, {
+        "https://x.test/robots.txt": (200, b"User-agent: *\nAllow: /\nSitemap: /sitemap-pages.xml\nSitemap: https://x.test/sitemap-products.xml\n"),
+        "https://x.test/sitemap-pages.xml": (200, _urlset("https://x.test/about")),
+        "https://x.test/sitemap-products.xml": (200, _urlset("https://x.test/products/a", "https://x.test/products/b"))})
+    assert _crawl.sitemap_urls("https://x.test/some/page") == ["https://x.test/products/a", "https://x.test/products/b"]
+    assert [u for u, _ in got] == ["https://x.test/sitemap-products.xml"]
+
+
+def test_sitemap_index_gets_one_product_child_and_no_line_means_sitemap_xml(monkeypatch):
+    got = _sitemaps(monkeypatch, {
+        "https://x.test/sitemap.xml": (200, _index("https://x.test/sitemap-pages.xml", "https://x.test/sitemap-products.xml")),
+        "https://x.test/sitemap-products.xml": (200, _urlset("https://x.test/products/a"))})
+    assert _crawl.sitemap_urls("https://x.test/") == ["https://x.test/products/a"]
+    assert [u for u, _ in got] == ["https://x.test/sitemap.xml", "https://x.test/sitemap-products.xml"]
+
+
+def test_sitemap_nested_index_is_empty_after_two_fetches(monkeypatch):
+    got = _sitemaps(monkeypatch, {
+        "https://x.test/sitemap.xml": (200, _index("https://x.test/a.xml")),
+        "https://x.test/a.xml": (200, _index("https://x.test/b.xml")),
+        "https://x.test/b.xml": (200, _urlset("https://x.test/products/a"))})
+    assert _crawl.sitemap_urls("https://x.test/") == []
+    assert len(got) == 2
+
+
+def test_sitemap_non_200_is_empty(monkeypatch):
+    got = _sitemaps(monkeypatch, {})
+    assert _crawl.sitemap_urls("https://x.test/") == [] and [u for u, _ in got] == ["https://x.test/sitemap.xml"]
+
+
+def test_sitemap_off_site_and_robots_disallowed_skipped(monkeypatch):
+    got = _sitemaps(monkeypatch, {
+        "https://x.test/robots.txt": (200, b"User-agent: *\nDisallow: /private\nSitemap: https://other.test/products.xml\n"
+                                           b"Sitemap: /private/products.xml\nSitemap: /sitemap-b.xml\n"),
+        "https://x.test/sitemap-b.xml": (200, _index("https://other.test/products.xml", "https://x.test/private/products.xml",
+                                                    "https://x.test/c.xml")),
+        "https://x.test/c.xml": (200, _urlset("https://x.test/c"))})
+    assert _crawl.sitemap_urls("https://x.test/") == ["https://x.test/c"]
+    assert [u for u, _ in got] == ["https://x.test/sitemap-b.xml", "https://x.test/c.xml"]
+
+
+def test_sitemap_loc_unescaped_and_image_loc_ignored(monkeypatch):
+    body = (b"<urlset><url><loc> https://x.test/p?a=1&amp;b=2 </loc><image:image><image:loc>https://x.test/i.jpg"
+            b"</image:loc></image:image></url></urlset>")
+    _sitemaps(monkeypatch, {"https://x.test/sitemap.xml": (200, body)})
+    assert _crawl.sitemap_urls("https://x.test/") == ["https://x.test/p?a=1&b=2"]
+
+
+def test_sitemap_second_fetch_gets_rest_of_shared_deadline(monkeypatch):  # D54
+    now = [0]
+    got = _sitemaps(monkeypatch, {
+        "https://x.test/sitemap.xml": (200, _index("https://x.test/products.xml")),
+        "https://x.test/products.xml": (200, _urlset("https://x.test/products/a"))}, now=now, step=3)
+    assert _crawl.sitemap_urls("https://x.test/", clock=lambda: now[0]) == ["https://x.test/products/a"]
+    assert [t for _, t in got] == [10, 7]
+
+
+@pytest.mark.parametrize("body", [ValueError("page too large"), ValueError("timeout"), requests.exceptions.Timeout(),
+                                  b"\xff\xfe not a sitemap \x00"])
+def test_sitemap_failure_or_garbage_is_empty(monkeypatch, body):
+    _sitemaps(monkeypatch, {"https://x.test/sitemap.xml": (200, body)})
+    assert _crawl.sitemap_urls("https://x.test/") == []
+
+
+def test_sitemap_bad_loc_dropped_bad_robots_line_empty(monkeypatch):  # D60
+    _sitemaps(monkeypatch, {"https://x.test/sitemap.xml": (200, _urlset("http://[", "http://[abc]/", "https://x.test/products/a"))})
+    assert _crawl.sitemap_urls("https://x.test/") == ["https://x.test/products/a"]
+    _sitemaps(monkeypatch, {"https://x.test/robots.txt": (200, b"User-agent: *\nAllow: /\nSitemap: http://[\n")})
+    assert _crawl.sitemap_urls("https://x.test/") == []
+
+
+def test_sitemap_only_off_site_lines_fall_back_to_sitemap_xml(monkeypatch):  # D61
+    got = _sitemaps(monkeypatch, {
+        "https://x.test/robots.txt": (200, b"User-agent: *\nAllow: /\nSitemap: https://other.test/products.xml\n"),
+        "https://x.test/sitemap.xml": (200, _urlset("https://x.test/products/a"))})
+    assert _crawl.sitemap_urls("https://x.test/") == ["https://x.test/products/a"]
+    assert [u for u, _ in got] == ["https://x.test/sitemap.xml"]
+
+
+def _passages(html):  # D58
+    from bs4 import BeautifulSoup
+    return [p["text"] for p in _crawl.extract_passages(BeautifulSoup(html, "html.parser"), "pg")]
+
+
+def test_dt_dd_pair_is_one_passage():  # D58
+    assert _passages('<div><dt>Wheel Diameter</dt><dd>8"</dd></div>') == ['Wheel Diameter | 8"']
+
+
+def test_dt_without_dd_is_dt_alone():  # D58
+    assert _passages('<dl><dt>Wheel Diameter</dt></dl>') == ['Wheel Diameter']
+
+
+def test_dt_followed_by_dt_is_dt_alone():  # D58
+    assert _passages('<dl><dt>A</dt><dt>B</dt><dd>b</dd></dl>') == ['A', 'B | b']
+
+
+def test_p_inside_dd_not_repeated():  # D58
+    assert _passages('<dl><dt>Load</dt><dd><p>300 lb</p><ul><li>max</li></ul></dd></dl>') == ['Load | 300 lb max']
+
+
+def test_empty_dt_gives_dd_alone():  # D63: empty parts dropped, like empty table cells
+    assert _passages('<dl><dt></dt><dd>8"</dd></dl>') == ['8"']
+
+
+def test_table_row_inside_dd_stays_its_own_passage():  # D64: like a row nested in a row
+    assert _passages('<dl><dt>X</dt><dd><table><tr><td>a</td></tr></table></dd></dl>') == ['X | a', 'a']
+
+
+def test_every_dd_after_a_dt_joins_its_passage():  # D65: several values for one label
+    assert _passages('<dl><dt>C</dt><dd>red</dd><dd><p>blue</p></dd></dl>') == ['C | red | blue']
+
+
+def test_dd_run_ends_at_next_dt_and_drops_empty_dd():  # D65, D63
+    assert _passages('<dl>\n<dt>C</dt>\n<dd>red</dd>\n<dd></dd>\n<dd>blue</dd>\n<dt>D</dt>\n<dd>d</dd>\n</dl>') == ['C | red | blue', 'D | d']
+
+
+def test_dd_without_dt_is_read_as_before():  # D65: only a dd joined to a dt is skipped
+    assert _passages('<dl><dd><p>x</p></dd></dl>') == ['x']
+
+
+def test_bad_href_is_skipped():  # D60
+    from bs4 import BeautifulSoup
+    html = '<html><body><p>home</p><a href="http://[">x</a><a href="/products/a">y</a></body></html>'
+    links = _crawl.extract_links(BeautifulSoup(html, "html.parser"), "https://x.test/")
+    assert links == [{"to_url": "https://x.test/products/a", "anchor": "y"}]
+    result = snapshot(["x.test"], fetch=lambda url: html)
+    assert result["pages"][0]["url"] == "https://x.test/"

@@ -11,7 +11,7 @@ Presence trackers such as Peec AI and Profound measure whether and how often a b
 
 ## How an audit works
 
-1. **Crawl** at most 40 pages. Two start pages (A and B, for example a selection guide and an industry hub) take turns, so neither crowds out the other. Code in `backend/audit/crawl.py`.
+1. **Crawl** at most 40 pages. Two start pages (A and B, for example a selection guide and an industry hub) take turns, so neither crowds out the other. Code in `backend/audit/crawl.py`. When no product-looking link is left to follow, up to 20 product pages listed in the site's sitemap are read (the robots.txt Sitemap line, else /sitemap.xml; one sitemap file).
 2. **Extract the catalog.** One AI pass reads spec-table passages and lists SKUs with fields. Code then verifies every field against its quoted passage and drops what it cannot find (`backend/audit/extract.py`). A SKU with no verified spec field is dropped. The cited page must name the SKU.
 3. **Build the questions in code.** Code picks each question target and computes its answer key from the verified catalog, in four types: one qualifying part, several acceptable parts, incomplete requirements (the right answer is to ask), and no match. The AI only rephrases the wording, and code checks each rewrite with a strict word check (every value stated, no part number, no extra number or catalog value). A rewrite that fails falls back to a template sentence. The AI cannot change an answer key (`backend/audit/questions.py`).
 4. **Answer** each question from each start page. The assistant may read up to 4 extra pages and follow at most 3 link hops (`backend/audit/retrieve.py`).
@@ -30,7 +30,7 @@ Presence trackers such as Peec AI and Profound measure whether and how often a b
 
 ## Why site structure matters (GEO)
 
-A part the AI cannot reach within 4 pages and 3 hops is reported as a site-structure finding, not an AI failure. Live assistants mostly search, then open a few result URLs; a controlled study measured a median of 1 request per question for ChatGPT-User and Claude-User, and most AI fetchers do not run JavaScript. The budget is therefore a generous upper bound on what a live assistant will do, not a measured crawler limit. Details and sources are in [docs/research/ai-crawl-depth.md](docs/research/ai-crawl-depth.md). Its sources were not independently re-verified.
+A part the AI cannot reach within 4 pages and 3 hops is reported as a site-structure finding, not an AI failure. Live assistants mostly search, then open a few result URLs; a controlled study measured a median of 1 request per question for ChatGPT-User and Claude-User, and most AI fetchers do not run JavaScript. The budget is therefore a generous upper bound on what a live assistant will do, not a measured crawler limit. Details and sources are in [docs/research/ai-crawl-depth.md](docs/research/ai-crawl-depth.md). Its sources were not independently re-verified. Pages found through the sitemap are read for the answer key, but the answering AI moves between pages only by links, so a part listed only in the sitemap is a site-structure finding too.
 
 ## Results so far
 
@@ -60,7 +60,7 @@ Treat these as one snapshot. The AI is not fully consistent: the same question c
 
 - Live search rankings, traffic or sales.
 - JavaScript-rendered content: pages are read as served, with no browser.
-- PDFs: they are listed as "not read yet".
+- Scanned, damaged or over-2 MB PDFs: they are listed as skipped, with the reason. Other PDFs are read up to their first 10 pages (about 5,000 characters).
 - Whether a live assistant such as ChatGPT or Perplexity would give the same answer. Answers come from the Gemini model working from the retrieved pages.
 
 ## Data kept
@@ -121,7 +121,7 @@ The audit endpoints are the Flask functions in `api/`; the static server shows t
 ## Future work
 
 - Live-assistant tracking (ask real assistants, not only a Gemini model on retrieved pages).
-- PDF reading.
+- Full PDF catalogs, not only spec sheets.
 - Look-ahead link ranking, so the retrieval budget is spent on the likelier pages.
 - A question-refresh policy (for example every 90 days) so questions follow site changes.
 - A paid tier with parallel calls for speed.

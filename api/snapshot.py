@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from backend.audit.crawl import CRAWL_SECONDS, allowed_by_robots, normalize, pick_start_pages, snapshot
+from backend.audit.crawl import CRAWL_SECONDS, allowed_by_robots, normalize, pick_start_pages, sitemap_urls, snapshot
 from backend.audit.store import BAD, MAX_LEN, check_quota, client_ip, get_store, install, key, refund_quota, site_of, slim_pages, today
 
 GLOBAL_CAP = 10  # audits per day (docs/limits.md)
@@ -34,7 +34,7 @@ def receive_website():
         return jsonify({"error": "daily free limit reached, try tomorrow", "scope": q.split("_")[0]}), 429
     given = [normalize(u) for u in given]
     try:
-        result = snapshot([website] + given, max_seconds=CRAWL_SECONDS, robots=allowed_by_robots, backup=bool(given) and normalize(website) not in given)  # D36: home crawls only if the given pages run dry (keeps D28); no page starts with less than PAGE_S left, so the crawl ends within CRAWL_SECONDS
+        result = snapshot([website] + given, max_seconds=CRAWL_SECONDS, robots=allowed_by_robots, backup=bool(given) and normalize(website) not in given, sitemap=sitemap_urls)  # D36: home crawls only if the given pages run dry (keeps D28); no page starts with less than PAGE_S left, so the crawl ends within CRAWL_SECONDS
     except Exception:
         refund_quota(store, client_ip(request), date)  # the reservation must not outlive a crash; the JSON 500 handler answers
         raise

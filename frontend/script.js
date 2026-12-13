@@ -3,7 +3,7 @@
 // api() calls /api/<step>; demoApi serves ?state=... review states. ?demo=seeded-failure shows the labelled synthetic failure report.
 
 // Limits shown in the copy. tests/test_limits.py checks each against the backend; index.html spans with data-limit are filled from here.
-const LIMITS = { questions: 12, answerCalls: 24, minutes: 5, perMinute: 15, dailyGlobal: 10, perVisitor: 1, cacheDays: 7, ipDays: 2, pages: 40, hops: 3, crawlSeconds: 45 };
+const LIMITS = { questions: 12, answerCalls: 24, minutes: 5, perMinute: 15, dailyGlobal: 10, perVisitor: 1, cacheDays: 7, ipDays: 2, pages: 40, hops: 3, crawlSeconds: 45, pdfMB: 2, pdfPages: 10 };
 document.querySelectorAll('[data-limit]').forEach(el => { el.textContent = LIMITS[el.dataset.limit]; });
 
 const MSG = {
@@ -78,7 +78,7 @@ async function demoApi(step, body) {
     if (scenario === 'limit') return { status: 429, body: { error: MSG.limit, scope: 'visitor' } };
     // pages_count and unreachable: the contract's example response (docs/results-schema.md)
     return { status: 200, body: { pages_count: 31, start_pages: d.start_pages, error: null, unreachable: [
-      { url: 'https://colson.example/specs.pdf', reason: 'pdf (not read yet)' },
+      { url: 'https://colson.example/specs.pdf', reason: 'pdf (no text)' },
       { url: 'https://colson.example/private', reason: 'robots.txt' },
       { url: 'https://colson.example/old', reason: '403' }] } };
   }
@@ -251,8 +251,8 @@ function showAudit(view, info = {}) {
 
 // D40: a site-structure note, not a measured finding; we don't render JavaScript, so we can't tell whether specs hide there
 function siteNote() {
-  const pdfs = (run.snapshot?.unreachable || []).filter(u => u.reason === 'pdf (not read yet)').length;
-  return ` We don't run JavaScript, so specs a page shows only through scripts were not read.${pdfs ? ` ${pdfs} PDF${pdfs === 1 ? ' was' : 's were'} skipped (PDFs are not read yet).` : ''}`;
+  const pdfs = (run.snapshot?.unreachable || []).filter(u => String(u.reason).startsWith('pdf (')).length;
+  return ` We don't run JavaScript, so specs a page shows only through scripts were not read.${pdfs ? ` ${pdfs} PDF${pdfs === 1 ? ' was' : 's were'} skipped (scanned, over ${LIMITS.pdfMB} MB or damaged).` : ''}`;
 }
 
 function ticksHtml() {

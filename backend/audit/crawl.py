@@ -6,11 +6,13 @@ import json
 import re
 import time
 from datetime import date
+from html import unescape
 from pathlib import Path
 from urllib.robotparser import RobotFileParser
 from urllib.parse import urlparse, urljoin, urldefrag
 import requests
 from bs4 import BeautifulSoup
+from backend.audit.pdf import read_pdf
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SITE_URL = "https://getpartcite.vercel.app"  # the one place the host lives (frontend canonical/og:url must match; tested)
@@ -24,7 +26,7 @@ JUNK_WORDS = {"about", "contact", "careers", "news", "blog", "login", "cart", "s
               "privacy", "terms"}
 START_JUNK = {"new", "press"}  # never a start page ("New Products" is a news list); whole words only, not "Newark"
 _robots_cache = {}
-FETCH_S, ROBOTS_S, DNS_S = 10, 5, 3  # total deadline per page fetch (all redirect hops), per robots fetch, per DNS lookup
+FETCH_S, ROBOTS_S, DNS_S = 10, 5, 3  # total deadline per page fetch (all redirect hops, and a PDF's parse), per robots fetch, per DNS lookup
 PAGE_S = FETCH_S + ROBOTS_S  # worst case for one page: the crawl starts no page with less budget left
 PAGE_BYTES, ROBOTS_BYTES = 2_000_000, 512_000  # body caps (decoded bytes)
 
@@ -125,10 +127,18 @@ def safe_get(url, timeout, max_redirects=5, clock=time.monotonic, max_bytes=PAGE
 
 
 def fetch_html(url):
-    response = safe_get(url, FETCH_S)
+    """HTML text as a str, or {"pdf": {"title", "lines"}} for a PDF (D47)."""
+    end = time.monotonic() + FETCH_S  # a PDF's parse shares the fetch deadline, so PAGE_S still bounds one page (D48)
+    try:
+        response = safe_get(url, FETCH_S)
+    except ValueError as e:
+        if str(e) == "page too large" and urlparse(url).path.lower().endswith(".pdf"):
+            # shortcut: size known only from the URL suffix; a PDF without .pdf over 2 MB reads "page too large"
+            raise ValueError("pdf (too large)")
+        raise
     response.raise_for_status()
-    if "application/pdf" in response.headers.get("Content-Type", ""):
-        raise ValueError("pdf (not read yet)")
+    if "application/pdf" in response.headers.get("Content-Type", "") or response.content.startswith(b"%PDF-"):
+        return {"pdf": read_pdf(response.content, url, end)}
     if "text/html" not in response.headers.get("Content-Type", ""):
         raise ValueError("not an html page")
     return response.text
@@ -148,18 +158,67 @@ def allowed_by_robots(url):
     parser = _robots_cache[domain]
     return parser is None or parser.can_fetch(USER_AGENT, url)
 
+def _parses(u):
+    try:
+        normalize(u)  # the parse snapshot() applies to every sitemap URL
+        return True
+    except ValueError:
+        return False
+
+
+def sitemap_urls(url, seconds=FETCH_S, clock=time.monotonic):
+    """Page URLs listed in the site's sitemap, product sitemap preferred; any failure -> [] (D53). Both fetches share one deadline (D54).
+    shortcut: .xml.gz sitemaps are not read; add zlib.decompressobj(31).decompress(body, PAGE_BYTES) if a site needs it.
+    shortcut: only /sitemap.xml is guessed when robots.txt has no Sitemap line; add other paths if a site needs it."""
+    p = urlparse(url)
+    root, site = f"{p.scheme}://{p.netloc}", get_company_folder_name(url)
+    allowed_by_robots(root + "/")  # loads robots.txt into the cache
+    parser = _robots_cache.get(p.netloc)
+    try:
+        listed = [urljoin(root + "/", s) for s in ((parser and parser.site_maps()) or [])]
+        candidates = [c for c in listed if get_company_folder_name(c) == site] or [root + "/sitemap.xml"]
+        end = clock() + seconds
+        for _ in range(2):
+            ok = [c for c in candidates if get_company_folder_name(c) == site and allowed_by_robots(c)]
+            if not ok:
+                return []
+            pick = next((c for c in ok if "product" in (urlparse(c).path + urlparse(c).query).lower()), ok[0])
+            r = safe_get(pick, end - clock(), max_bytes=PAGE_BYTES)
+            if r.status_code != 200:
+                return []
+            text = r.content.decode("utf-8", "replace")
+            locs = [u for u in (unescape(m) for m in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)) if _parses(u)]  # a bad <loc> drops only itself (D60)
+            if "<sitemapindex" not in text:
+                return locs
+            candidates = locs
+    except (ValueError, requests.RequestException):
+        return []
+    return []  # an index inside an index
+
+
+def _after_dt(dd):  # in the dd run right after a dt, so its text is already in that dt's passage (D65)
+    prev = dd.find_previous_sibling(lambda t: t.name != 'dd')
+    return prev is not None and prev.name == 'dt'
+
 def extract_passages(soup, page_id):
     for tag in soup(['script', 'style', 'noscript', 'nav', 'header', 'footer']):
         if tag.name != 'header' or not tag.find_parent(['article', 'main']):  # an article's header holds the product title
             tag.decompose()
     passages=[]
 
-    for element in soup.find_all(['tr', 'p', 'h1', 'h2', 'h3', 'li']):
-        if element.name == 'tr':  # one passage per table row, cells joined
+    for element in soup.find_all(['tr', 'p', 'h1', 'h2', 'h3', 'li', 'dt']):
+        if element.name == 'tr':  # one passage per table row, cells joined; first, so a row inside a dd stays its own (D64)
             cells = (c.get_text(" ", strip=True) for c in element.find_all(['td', 'th']))
             text = " | ".join(c for c in cells if c)
-        elif element.find_parent('tr'):  # already part of its row
+        elif element.find_parent('tr') or any(_after_dt(d) for d in element.find_parents('dd')):  # already part of its row / its dt's passage (D58, D65)
             continue
+        elif element.name == 'dt':  # D58/D65: "dt | dd | dd ..." over the dd run right after it
+            parts = [element.get_text(" ", strip=True)]
+            for sib in element.find_next_siblings():  # element siblings only; the run ends at the first non-dd
+                if sib.name != 'dd':
+                    break
+                parts.append(sib.get_text(" ", strip=True))
+            text = " | ".join(t for t in parts if t)  # empty parts dropped, like empty cells (D63)
         else:
             text = element.get_text(" ", strip=True)
         if text:
@@ -175,7 +234,11 @@ def extract_links(soup, base_url):
         href = a['href'].strip()
         if not href or href.startswith(('#', 'javascript:', 'mailto:', 'tel:')):
             continue
-        full_url=urljoin(base_url, href)
+        try:
+            full_url=urljoin(base_url, href)
+            normalize(full_url)  # snapshot normalizes every link; a bad one is dropped here, not a crash (D60)
+        except ValueError:
+            continue
         anchor=a.get_text(" ", strip=True)
         links.append({
             "to_url": full_url,
@@ -188,7 +251,7 @@ def compute_hash(passages):
     return hashlib.sha256(combined_text.encode('utf-8')).hexdigest()
 
 def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
-             fetch=fetch_html, robots=None, clock=time.monotonic, backup=False):
+             fetch=fetch_html, robots=None, clock=time.monotonic, backup=False, sitemap=None):
     start = clock()
     pages = []
     unreachable = []
@@ -203,13 +266,20 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
     done = set()
     tries = [0] * len(start_urls)
     seen_on = {}
+    picks = []  # sitemap URLs, queued behind each read seed's own links (D55)
+    if sitemap and start_urls:
+        listed = dict.fromkeys(normalize(u) for u in sitemap(start_urls[0]))  # inside the budget: start was taken first (D54)
+        listed = [u for u in listed if get_company_folder_name(u) == site and u not in start_urls]
+        picks = sorted(listed, key=lambda u: link_score(u, "", 0))[:max_pages // 2]
 
     while queue and len(pages) < max_pages:
         if clock() - start > max_seconds - PAGE_S:  # not enough budget left for one more page (fetch + robots)
             break
         turn = min({q[3] for q in queue}, key=lambda r: (backup and r == 0, tries[r], r))  # fewest attempts goes next; a backup first seed only when the others have nothing queued (D36)
         best = min((i for i in range(len(queue)) if queue[i][3] == turn),
-                   key=lambda i: (queue[i][1] > 0, link_score(queue[i][0], queue[i][2], seen_on.get(queue[i][0], 0)), i))
+                   key=lambda i: (queue[i][1] > 0,
+                                  # sitemap entry ranks after product-looking links, before ordinary ones (D55)
+                                  1.5 if queue[i][2] is None else link_score(queue[i][0], queue[i][2], seen_on.get(queue[i][0], 0)), i))
         url, hop, _, root = queue[best]
         queue = [q for q in queue if q[0] != url]  # fetched once, whichever seed got there first
         done.add(url)
@@ -229,12 +299,15 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
             unreachable.append({"url": url, "reason": str(e)})
             continue
 
-        soup = BeautifulSoup(html, 'html.parser')
-
         page_id = f"page_{len(pages) + 1:03d}"
-        title = soup.title.get_text(strip=True) if soup.title else ""
-        links = extract_links(soup, url)  # before passages: those drop nav/header/footer in place
-        passages = extract_passages(soup, page_id)
+        if isinstance(html, dict):  # a PDF: one passage per line, links not followed (D47)
+            title, links = html["pdf"]["title"], []
+            passages = [{"id": f"{page_id}_p{n}", "text": t} for n, t in enumerate(html["pdf"]["lines"])]
+        else:
+            soup = BeautifulSoup(html, 'html.parser')
+            title = soup.title.get_text(strip=True) if soup.title else ""
+            links = extract_links(soup, url)  # before passages: those drop nav/header/footer in place
+            passages = extract_passages(soup, page_id)
         if not passages:
             unreachable.append({"url": url, "reason": "no text"})
             continue
@@ -261,6 +334,10 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
                     if next_url not in done and (root, next_url) not in seen:
                         seen.add((root, next_url))
                         queue.append((next_url, hop + 1, link["anchor"], root))
+            for u in picks if hop == 0 else []:
+                if u not in done and (root, u) not in seen:
+                    seen.add((root, u))
+                    queue.append((u, 1, None, root))
 
     error = None if pages else "couldn't read this site"
     return {"pages": pages, "unreachable": unreachable, "error": error}

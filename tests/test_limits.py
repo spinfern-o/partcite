@@ -51,3 +51,13 @@ def test_site_url_single_source():
 
 def test_request_budget_includes_counter_write():  # D45: the last AI call's counter write runs inside the request
     assert store.CALL_BUDGET_S + llm.PROVIDER_TIMEOUT_S + store.COUNTER_TIMEOUT_S < llm.REQUEST_BUDGET_S
+
+
+def test_pdf_limits_match_backend():
+    from backend.audit.pdf import PDF_PAGES
+    L = _limits()
+    assert L["pdfPages"] == PDF_PAGES and L["pdfMB"] * 1_000_000 == crawl.PAGE_BYTES
+
+
+def test_sitemap_read_fits_before_first_page():  # D54: robots twice + one shared sitemap deadline still leave one page's worst case
+    assert crawl.CRAWL_SECONDS - crawl.PAGE_S >= 2 * crawl.ROBOTS_S + crawl.FETCH_S

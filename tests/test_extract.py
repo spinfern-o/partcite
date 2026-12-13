@@ -201,3 +201,25 @@ def test_verify_drops_sku_not_starting_with_letter_or_digit():  # D39: Hamilton 
 def test_draft_merge_drops_sku_not_starting_with_letter_or_digit():  # D39
     out = draft_catalog(OPTION_PAGES, ask=fake_ask({"skus": [sku("★-4SL-SEC"), sku("-4SL"), sku()]}))
     assert [s["sku"] for s in out["skus"]] == ["38PM08228STO"]
+
+
+PDF_PAGE = {"id": "page_002", "url": "https://x.test/e.pdf", "title": "E Series", "hop": 1, "links": [], "passages": [
+    {"id": "page_002_p0", "text": "SKU | 20-500 | 5 in"}, {"id": "page_002_p1", "text": "Wheel width 21/2 in"}]}
+
+
+def test_pdf_fraction_misread_is_not_verified():  # pypdf renders "2 1/2" as "21/2"
+    s = {"sku": "20-500", "product_type": None, "fields": {
+        "part_number": f("20-500", "page_002_p0", page="page_002"),
+        "wheel_diameter": f(5, "page_002_p0", unit="in", page="page_002"),
+        "wheel_width": f(21, "page_002_p1", unit="in", page="page_002")}}
+    out = verify_catalog({"skus": [s]}, [PDF_PAGE])
+    assert "wheel_width" not in out["skus"][0]["fields"]
+
+
+def test_sku_cited_from_pdf_passage_verifies():
+    s = {"sku": "20-500", "product_type": None, "fields": {
+        "part_number": f("20-500", "page_002_p0", page="page_002"),
+        "wheel_diameter": f(5, "page_002_p0", unit="in", page="page_002")}}
+    out = verify_catalog({"skus": [s]}, PAGES + [PDF_PAGE])
+    assert [x["sku"] for x in out["skus"]] == ["20-500"]
+    assert out["skus"][0]["fields"]["wheel_diameter"]["value"] == 5

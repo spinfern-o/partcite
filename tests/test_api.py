@@ -190,9 +190,9 @@ def test_catalog_batches_resume_across_requests(st, monkeypatch):
 
 def test_unreadable_refunded_zero_sku_not(st, monkeypatch):
     c = SN.app.test_client()
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": [], "unreachable": [], "error": "couldn't read this site"})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": [], "unreachable": [], "error": "couldn't read this site"})
     assert snap(c, "https://bad.test/", "7.7.7.7").status_code == 422
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": PAGES, "unreachable": [], "error": None})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": PAGES, "unreachable": [], "error": None})
     r = snap(c, "https://x.test/", "7.7.7.7")
     assert r.status_code == 200 and r.json["date"] == DATE and r.json["site"] == "x.test"  # refund: same IP, same day, now allowed
     seed(st); st.d.pop(key(SITE, DATE, "catalog"))
@@ -202,7 +202,7 @@ def test_unreadable_refunded_zero_sku_not(st, monkeypatch):
 
 
 def test_given_start_urls_unreadable_fall_back(st, monkeypatch):
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": PAGES, "unreachable": [], "error": None})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": PAGES, "unreachable": [], "error": None})
     monkeypatch.setattr(SN, "pick_start_pages", lambda w, p: ["https://x.test/"])
     r = snap(SN.app.test_client(), "https://x.test/", "8.8.8.8", start_urls=["https://x.test/missing"])
     assert r.status_code == 200 and r.json["start_pages"]["A"]["url"] == "https://x.test/"
@@ -211,7 +211,7 @@ def test_given_start_urls_unreadable_fall_back(st, monkeypatch):
 def test_home_unreadable_falls_back_to_first_read_page(st, monkeypatch):
     read = [{**PAGES[1], "links": [{"to_url": "https://x.test/d", "anchor": "Product catalog"}]},
             {"id": "page_003", "url": "https://x.test/d", "title": "Catalog", "passages": [{"id": "pc", "text": "d"}], "links": []}]
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {
         "pages": read, "unreachable": [{"url": "https://x.test/", "reason": 403}], "error": None})
     r = snap(SN.app.test_client(), "https://x.test/", "6.6.6.6")
     assert r.status_code == 200
@@ -231,7 +231,7 @@ def snap(client, website, ip, **extra):
 def test_snapshot_cache_quota_and_shape(st, monkeypatch):
     calls = []
 
-    def fake_snapshot(urls, robots=None, max_seconds=None, backup=False):
+    def fake_snapshot(urls, robots=None, max_seconds=None, backup=False, sitemap=None):
         calls.append((urls, max_seconds))
         return {"pages": PAGES, "unreachable": [{"url": "https://x.test/old", "reason": 403}], "error": None}
     monkeypatch.setattr(SN, "snapshot", fake_snapshot)
@@ -250,7 +250,7 @@ def test_snapshot_cache_quota_and_shape(st, monkeypatch):
 
 
 def test_quota_not_bypassed_by_body_date_or_site(st, monkeypatch):
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": PAGES, "unreachable": [], "error": None})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": PAGES, "unreachable": [], "error": None})
     c = SN.app.test_client()
     assert snap(c, "https://x.test/", "1.1.1.1", date="2020-01-01", site="spoof1").status_code == 200
     assert st.get(key("x.test", DATE, "snapshot"))  # keyed by server date and host, not body values
@@ -261,7 +261,7 @@ def test_quota_not_bypassed_by_body_date_or_site(st, monkeypatch):
 
 def test_snapshot_global_cap_start_urls_unreadable_and_foreign(st, monkeypatch):
     monkeypatch.setattr(SN, "GLOBAL_CAP", 1)
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": PAGES, "unreachable": [], "error": None})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": PAGES, "unreachable": [], "error": None})
     c = SN.app.test_client()
     r = snap(c, "https://x.test/", "1.1.1.1", start_urls=["https://x.test/c"])
     assert r.json["start_pages"] == {"A": {"url": "https://x.test/c", "label": "Casters"}, "B": None}
@@ -270,7 +270,7 @@ def test_snapshot_global_cap_start_urls_unreadable_and_foreign(st, monkeypatch):
     monkeypatch.setattr(SN, "GLOBAL_CAP", 10)
     assert snap(c, "https://x.test/", "3.3.3.3", start_urls=["https://evil.test/"]).status_code == 400  # other host
     assert snap(c, "x" * 300, "3.3.3.3").status_code == 400
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": [], "unreachable": [], "error": "couldn't read this site"})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": [], "unreachable": [], "error": "couldn't read this site"})
     r = snap(c, "https://c.test/", "4.4.4.4")
     assert (r.status_code, r.json) == (422, {"error": "couldn't read this site"})
 
@@ -304,7 +304,7 @@ def test_crawl_crash_refunds_quota_and_returns_json_500(st, monkeypatch):
     c = SN.app.test_client()
     r = snap(c, "https://x.test/", "6.6.6.6")
     assert (r.status_code, r.json) == (500, {"error": "server error", "step": "snapshot"})
-    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False: {"pages": PAGES, "unreachable": [], "error": None})
+    monkeypatch.setattr(SN, "snapshot", lambda urls, robots=None, max_seconds=None, backup=False, sitemap=None: {"pages": PAGES, "unreachable": [], "error": None})
     assert snap(c, "https://x.test/", "6.6.6.6").status_code == 200  # refunded
 
 
@@ -347,7 +347,7 @@ def test_grade_judge_failure_is_final_not_checked(st, monkeypatch):
 
 def test_home_seed_is_backup_only_when_not_a_start_url(st, monkeypatch):
     seen = []
-    def fake(urls, robots=None, max_seconds=None, backup=False):
+    def fake(urls, robots=None, max_seconds=None, backup=False, sitemap=None):
         seen.append(backup)
         return {"pages": PAGES, "unreachable": [], "error": None}
     monkeypatch.setattr(SN, "snapshot", fake)
@@ -494,3 +494,13 @@ def test_grade_calls_are_counted(st, monkeypatch):  # judge 503 stays not_checke
     monkeypatch.setattr(G, "ask", counting(None, "api_error", "503"))
     post(G)
     assert st.get("calls:2026-12-12T07:judge_v1:503") == 1
+
+
+def test_snapshot_reads_the_sitemap(st, monkeypatch):  # D53, D59
+    seen = []
+    def fake(urls, robots=None, max_seconds=None, backup=False, sitemap=None):
+        seen.append(sitemap)
+        return {"pages": PAGES, "unreachable": [], "error": None}
+    monkeypatch.setattr(SN, "snapshot", fake)
+    snap(SN.app.test_client(), "https://x.test/", "1.1.1.1")
+    assert seen == [SN.sitemap_urls]

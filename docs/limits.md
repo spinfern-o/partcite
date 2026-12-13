@@ -55,6 +55,7 @@ Rows marked **UNOFFICIAL** come from forum or third-party posts and must be conf
 
 Assumptions (ours, not sourced):
 - `extract_calls = 8`: ASSUMPTION, one Gemini call per batch of about 15,000 characters of catalog text (`BATCH_CHARS` in extract.py), 40-page snapshot cap; 8 is a rough guess.
+- A PDF page costs at most one page of extraction text: `PDF_CHARS = 5000` from its first `PDF_PAGES = 10` pages (pdf.py, D47), so this math is unchanged.
 - `question_calls = 12`: ASSUMPTION, one Gemini call per held-out question.
 - `est_judge_calls = 10` (given), Groq only.
 - `gemini_RPD = 500` (CONFIRMED by probe 2026-12-11). `groq_RPD = 100` (planning figure for the announced 2026-12-14 cut; measured today: 1,000, rolling).

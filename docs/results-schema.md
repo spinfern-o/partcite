@@ -22,14 +22,14 @@ Shared by backend and frontend. Field names, statuses and error strings are exac
 `start_urls` is optional, 1 to 2 URLs. When given it overrides automatic picking of starting pages. Response 200:
 
 ```json
-{"date": "2026-12-11", "site": "colson.example", "pages_count": 31, "start_pages": {"A": {"url": "https://colson.example/", "label": "Overview"}, "B": {"url": "https://colson.example/casters/", "label": "Casters guide"}}, "unreachable": [{"url": "https://colson.example/specs.pdf", "reason": "pdf (not read yet)"}, {"url": "https://colson.example/private", "reason": "robots.txt"}, {"url": "https://colson.example/old", "reason": "403"}], "error": null}
+{"date": "2026-12-11", "site": "colson.example", "pages_count": 31, "start_pages": {"A": {"url": "https://colson.example/", "label": "Overview"}, "B": {"url": "https://colson.example/casters/", "label": "Casters guide"}}, "unreachable": [{"url": "https://colson.example/specs.pdf", "reason": "pdf (no text)"}, {"url": "https://colson.example/private", "reason": "robots.txt"}, {"url": "https://colson.example/old", "reason": "403"}], "error": null}
 ```
 
 `cached` (boolean, not shown above) is `true` when the response is the site's same-day snapshot served from the cache, whose start pages may differ from the `start_urls` sent; `false` for a fresh crawl.
 
 `start_pages` is `{A:{url,label}, B:{url,label}|null}`. When no second starting page is found, `B` is `null`; only A is audited and scored (no B runs, `summary.B` is `null`, `paired` is all zeros).
 
-`unreachable` is `[{url, reason}]`. `reason` is `"pdf (not read yet)"` for a PDF, `"robots.txt"` for a robots-disallowed page, or the HTTP status as a string such as `"403"`.
+`unreachable` is `[{url, reason}]`. `reason` is `"pdf (too large)"` (over 2 MB), `"pdf (no text)"` (scanned, no text layer) or `"pdf (unreadable)"` (damaged or encrypted) for a PDF the crawl could not read (D47; readable PDFs are pages), `"robots.txt"` for a robots-disallowed page, or the HTTP status as a string such as `"403"`.
 
 A `start_urls` entry the crawl could not read is dropped and listed in `unreachable`; the rest keep their order, so a readable second entry becomes `A`. If none can be read, starting pages are picked automatically.
 
