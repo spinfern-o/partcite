@@ -190,6 +190,26 @@ h2 .muted { font-style: italic; }
 .how__v { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); }
 .how__quote { border-left: 2px solid var(--action); padding-left: var(--s-3); }
 
+/* ---------------------------------------------------------------- why Partcite was built */
+.why { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.why > li { display: grid; gap: var(--s-2); }
+.why > li:not(:last-child) { border-bottom: 1px solid var(--line); padding-bottom: var(--s-5); }
+.why p { margin: 0; }
+.why__src { font-size: var(--t-small); color: var(--muted); }
+.why__panes { width: 100%; display: grid; gap: var(--s-4); font-size: var(--t-small); }
+.why__pane { min-width: 0; align-content: start; background: #fff; border-radius: var(--r-md); padding: var(--s-4); display: grid; gap: var(--s-2); }
+.why__pane .mono { overflow-wrap: anywhere; }
+.why__pane .tag { justify-self: start; }
+@media (min-width: 640px) {
+  .why__panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why__panes > .how__k { grid-column: 1 / -1; }
+}
+/* tablet: one screen; the split's frame takes what the words leave, 48px under them, never less than its panes (D71, layout-v4 tablet table) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #why > .wrap > .grid.fill { grid-template-rows: auto 1fr; row-gap: var(--s-7); }
+  #why .frame--split { --ratio: 0px; }
+}
+
 /* ---------------------------------------------------------------- narrower screens */
 #report { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 #report > .wrap { height: auto; }
@@ -220,7 +240,7 @@ h2 .muted { font-style: italic; }
   .how__ui { min-height: 120px; }
   .how > .card { gap: var(--s-2); }   /* the four stacked cards hold two phone screens (--hm: 2) */
   /* the FAQ's two screens: what they leave goes between its two columns, not above the footer */
-  main > #faq > .wrap > .fill { flex: 1 0 auto; align-content: space-between; }
+  main > #why > .wrap > .fill, main > #faq > .wrap > .fill { flex: 1 0 auto; align-content: space-between; }
 }
 
 /* the footer wordmark: the serif's tall capitals need more than the kit's .86 leading, or the P is clipped */
@@ -252,9 +272,9 @@ footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
 /* stacked at tablet width, the collage's pieces grow with its width (cqw), so its height must too, or they spill onto the form */
 @media (min-width: 640px) and (max-width: 1023px) { .hero--triptych .ly-collage { flex: none; aspect-ratio: 3 / 2; } }
 @media (min-width: 640px) {
-  #how, #faq { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
-  #how > .wrap, #faq > .wrap { flex: 1 0 auto; height: auto; }
-  #how > .wrap > .fill, #faq > .wrap > .fill { flex: 1 0 auto; }
+  #why, #how, #faq { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  #why > .wrap, #how > .wrap, #faq > .wrap { flex: 1 0 auto; height: auto; }
+  #why > .wrap > .fill, #how > .wrap > .fill, #faq > .wrap > .fill { flex: 1 0 auto; }
 }
 /* "Run an audit" links land the form where every heading lands: --hgap under the sticky header */
 #audit-form { scroll-margin-top: calc(var(--nav) + var(--hgap)); }

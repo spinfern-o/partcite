@@ -113,6 +113,28 @@
     <div class="wrap" id="audit-body"></div>
   </section>
 
+  <section class="section" id="why" aria-labelledby="why-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5">
+          <div class="section-head"><h2 id="why-h">Why Partcite was built</h2><p>You can’t change what an AI tells a buyer about your parts, but you can fix the pages it reads.</p></div>
+          <ul class="why">
+            <li><p><strong>94%</strong> of B2B buyers now use AI in their buying process.</p><p class="why__src">Source: <a class="link" href="https://www.forrester.com/blogs/b2b_buyers_make_zero_click_buying_number_one/" target="_blank" rel="noopener">Forrester, January 2026</a></p></li>
+            <li><p>In a study by 22 public broadcasters, <strong>45%</strong> of AI assistant answers about the news had at least one significant issue, and 31% had serious sourcing problems.</p><p class="why__src">Source: <a class="link" href="https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste" target="_blank" rel="noopener">EBU and BBC, October 2025</a></p></li>
+            <li><p>ChatGPT’s and Claude’s crawlers <strong>don’t run JavaScript</strong>, so specs that load only through a script never reach them.</p><p class="why__src">Source: <a class="link" href="https://vercel.com/blog/the-rise-of-the-ai-crawler" target="_blank" rel="noopener">Vercel, December 2024</a></p></li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="Illustration with made-up data: one product page, SYN-CST-0820, as a browser shows it with load capacity 450 lb and wheel diameter 8 in, and as ChatGPT’s and Claude’s crawlers read it: an empty specs element and a script tag, with no load capacity in the page">
+          <div class="ui why__panes">
+            <span class="how__k">Illustration · one made-up product page, read two ways</span>
+            <div class="why__pane"><span class="how__k">In a browser</span><span class="mono how__dim how__extra">parts.example/casters/syn-cst-0820</span><b class="mono">SYN-CST-0820</b><span class="how__v"><span>Load capacity</span><span>450 lb</span></span><span class="how__v"><span>Wheel diameter</span><span>8 in</span></span></div>
+            <div class="why__pane"><span class="how__k">What ChatGPT’s and Claude’s crawlers read</span><b class="mono">SYN-CST-0820</b><span class="mono">&lt;div id="specs"&gt;&lt;/div&gt;</span><span class="mono how__dim">&lt;script src="specs.js"&gt;&lt;/script&gt;</span><span class="tag tag--insufficient">Load capacity: not in the page</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="how" aria-labelledby="how-h" style="--hm: 2">
     <div class="wrap">
       <div class="section-head"><h2 id="how-h">How an audit works. <span class="muted">Four steps, each one you can check.</span></h2><p class="muted">The boxes below are illustrations with made-up data.</p></div>
