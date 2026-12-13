@@ -119,3 +119,8 @@ def test_query_string_duplicates_visited_once():
              {**_mk(6), "url": "https://x.com/q?a=2"}, {**_mk(5), "url": "https://x.com/q?a=1"}]
     # noise params (currency) fold into the plain page; other queries (?a=1, ?a=2) are different pages
     assert retrieve("q", "page_1", pages)["visited"] == ["page_1", "page_3", "page_5", "page_6"]
+
+
+def test_link_to_www_twin_reaches_page():  # D69
+    pages = [_mk(1, [{"to_url": "https://www.x.com/2", "anchor": "a"}]), _mk(2)]
+    assert retrieve("q", "page_1", pages)["visited"] == ["page_1", "page_2"]

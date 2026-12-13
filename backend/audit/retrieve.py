@@ -1,6 +1,6 @@
 import re
 
-from backend.audit.crawl import normalize
+from backend.audit.crawl import normalize, page_key
 
 SPEC_ROW = re.compile(r"^[^|]+ \| [^|]+$")  # two-cell table row, e.g. "Wheel Diameter | 8"
 
@@ -10,7 +10,7 @@ def _tokens(s):
 
 
 def _key(url):
-    return normalize(url)
+    return page_key(url)
 
 
 def retrieve(question_text, start_page_id, pages, max_extra=4, max_hops=3, max_chars=12000):

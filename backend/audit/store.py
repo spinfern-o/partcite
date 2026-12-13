@@ -237,11 +237,11 @@ def counted(ask, store):
 
 def slim_pages(pages):
     """id, url, title, passages, links only; links kept only when they point at a page in the snapshot (retrieve walks them)."""
-    from backend.audit.crawl import normalize
+    from backend.audit.crawl import page_key
 
-    urls = {normalize(p["url"]) for p in pages}
+    urls = {page_key(p["url"]) for p in pages}
     return [{"id": p["id"], "url": p["url"], "title": p.get("title", ""), "passages": p["passages"],
-             "links": [l for l in p.get("links", []) if normalize(l["to_url"]) in urls]} for p in pages]
+             "links": [l for l in p.get("links", []) if page_key(l["to_url"]) in urls]} for p in pages]
 
 
 QUOTA_TZ = ZoneInfo("America/Los_Angeles")  # Gemini RPD resets at midnight Pacific (D30)

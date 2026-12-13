@@ -31,10 +31,10 @@ PAGE_S = FETCH_S + ROBOTS_S  # worst case for one page: the crawl starts no page
 PAGE_BYTES, ROBOTS_BYTES = 2_000_000, 512_000  # body caps (decoded bytes)
 
 def link_score(url, anchor, pages_seen_on):
-    """0 part number, 1 product words, 2 normal, 3 junk path or site-wide nav."""
+    """0 part number, 1 product words, 2 normal, 3 junk path or site-wide nav; a junk path wins over a part number (D68)."""
     path = set(re.findall(r"[a-z0-9]+", urlparse(url).path.lower()))
     tokens = path | set(re.findall(r"[a-z0-9]+", anchor.lower()))
-    if any(len(t) >= 6 and re.search(r"\d", t) and re.search(r"[a-z]", t) for t in tokens):
+    if not JUNK_WORDS & path and any(len(t) >= 6 and re.search(r"\d", t) and re.search(r"[a-z]", t) for t in tokens):
         return 0
     if pages_seen_on >= 3 or JUNK_WORDS & path:
         return 3
@@ -49,6 +49,11 @@ def normalize(url):
     p = urlparse(urldefrag(url).url)  # page#reviews is the same page as page
     query = "&".join(kv for kv in p.query.split("&") if not NOISE_PARAMS.fullmatch(kv.split("=", 1)[0]))  # currency/tracking/session params never change the page (D37)
     return p._replace(path=p.path or "/", query=query).geturl()
+
+def page_key(url):
+    """www.x.com/p and x.com/p are one page (one site, see get_company_folder_name); crawl and retrieval match pages by this (D69)."""
+    p = urlparse(normalize(url))
+    return p._replace(netloc=p.netloc.removeprefix("www.")).geturl()
 
 def get_company_folder_name(url):
     domain = urlparse(url).netloc
@@ -262,14 +267,15 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
     # time because nav detection depends on how many pages linked to a url so far
     # one queue per seed, seeds take turns, so each start page gets its share of max_pages (D35)
     queue = [(url, 0, "", r) for r, url in enumerate(start_urls)]  # (url, hop, anchor, seed index)
-    seen = {(r, url) for r, url in enumerate(start_urls)}
+    seen = {(r, page_key(url)) for r, url in enumerate(start_urls)}
     done = set()
     tries = [0] * len(start_urls)
     seen_on = {}
     picks = []  # sitemap URLs, queued behind each read seed's own links (D55)
     if sitemap and start_urls:
         listed = dict.fromkeys(normalize(u) for u in sitemap(start_urls[0]))  # inside the budget: start was taken first (D54)
-        listed = [u for u in listed if get_company_folder_name(u) == site and u not in start_urls]
+        seeds = {page_key(u) for u in start_urls}
+        listed = [u for u in listed if get_company_folder_name(u) == site and page_key(u) not in seeds]
         picks = sorted(listed, key=lambda u: link_score(u, "", 0))[:max_pages // 2]
 
     while queue and len(pages) < max_pages:
@@ -282,7 +288,9 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
                                   1.5 if queue[i][2] is None else link_score(queue[i][0], queue[i][2], seen_on.get(queue[i][0], 0)), i))
         url, hop, _, root = queue[best]
         queue = [q for q in queue if q[0] != url]  # fetched once, whichever seed got there first
-        done.add(url)
+        if page_key(url) in done:  # its www twin was already fetched (D69)
+            continue
+        done.add(page_key(url))
         tries[root] += 1
         if robots and not robots(url):
             unreachable.append({"url": url, "reason": "robots.txt"})
@@ -306,6 +314,7 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
         else:
             soup = BeautifulSoup(html, 'html.parser')
             title = soup.title.get_text(strip=True) if soup.title else ""
+            # shortcut: links resolve against the requested URL, so a bare-entered www site pays a redirect per page (raedervogel 26 pages in 45 s); resolve against the final URL if such audits run short
             links = extract_links(soup, url)  # before passages: those drop nav/header/footer in place
             passages = extract_passages(soup, page_id)
         if not passages:
@@ -331,12 +340,12 @@ def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
                     if next_url not in linked:
                         linked.add(next_url)
                         seen_on[next_url] = seen_on.get(next_url, 0) + 1
-                    if next_url not in done and (root, next_url) not in seen:
-                        seen.add((root, next_url))
+                    if page_key(next_url) not in done and (root, page_key(next_url)) not in seen:
+                        seen.add((root, page_key(next_url)))
                         queue.append((next_url, hop + 1, link["anchor"], root))
             for u in picks if hop == 0 else []:
-                if u not in done and (root, u) not in seen:
-                    seen.add((root, u))
+                if page_key(u) not in done and (root, page_key(u)) not in seen:
+                    seen.add((root, page_key(u)))
                     queue.append((u, 1, None, root))
 
     error = None if pages else "couldn't read this site"

@@ -707,3 +707,34 @@ def test_bad_href_is_skipped():  # D60
     assert links == [{"to_url": "https://x.test/products/a", "anchor": "y"}]
     result = snapshot(["x.test"], fetch=lambda url: html)
     assert result["pages"][0]["url"] == "https://x.test/"
+
+
+def test_link_score_junk_path_beats_part_number_nav_does_not():  # D68
+    from backend.audit.crawl import link_score
+    assert link_score("https://x.com/aktuelles/news/rueckblick-auf-die-showtech25", "", 0) == 3
+    assert link_score("https://x.com/c/wheel-38pm08228sto", "W", 5) == 0  # SKU siblings linked from 3+ pages stay first
+
+
+def test_news_post_with_part_like_slug_read_last():  # D68
+    order, f = _order({"https://x.com/": '<p>h</p><a href="/news/recap-showtech25">Recap</a><a href="/plain">Plain</a>'})
+    snapshot(["x.com"], fetch=f)
+    assert order == ["https://x.com/", "https://x.com/plain", "https://x.com/news/recap-showtech25"]
+
+
+def test_sitemap_picks_skip_news_with_part_like_slug():  # D68
+    order, f = _order({"https://x.com/": "<p>h</p>"})
+    snapshot(["x.com"], max_pages=2, fetch=f, sitemap=lambda u: ["https://x.com/news/expo2026", "https://x.com/s/1"])
+    assert order == ["https://x.com/", "https://x.com/s/1"]
+
+
+def test_www_twin_of_a_read_or_queued_page_not_read():  # D69
+    pages = {"https://x.com/": '<p>h</p><a href="/p">p</a><a href="https://www.x.com/p">p</a><a href="https://www.x.com/">home</a>'}
+    order, f = _order(pages)
+    snapshot(["x.com"], fetch=f, sitemap=lambda u: ["https://www.x.com/", "https://www.x.com/p", "https://www.x.com/q"])
+    assert order == ["https://x.com/", "https://www.x.com/q", "https://x.com/p"]
+
+
+def test_www_twin_seeds_read_once():  # D69: website x.com with start page www.x.com/
+    order, f = _order({})
+    result = snapshot(["x.com", "https://www.x.com/"], fetch=f, backup=True)
+    assert order == ["https://www.x.com/"] and [p["url"] for p in result["pages"]] == ["https://www.x.com/"]

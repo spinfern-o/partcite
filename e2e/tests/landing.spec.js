@@ -119,7 +119,7 @@ test('method section is at most two phone screens at 390x844 (D62)', async ({ pa
   expect(h).toBeLessThanOrEqual(2 * 844 + 1.5);
 });
 
-for (const [w, h] of [[900, 700], [1024, 700], [1200, 700], [1288, 700], [1280, 720], [1440, 900], [390, 844]]) {
+for (const [w, h] of [[900, 700], [1024, 600], [1024, 700], [1200, 700], [1279, 600], [1288, 700], [1280, 720], [1440, 900], [390, 844]]) {
   test(`hero content stays inside the hero at ${w}x${h}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await page.goto('/index.html');

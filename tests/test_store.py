@@ -175,3 +175,9 @@ def test_provider_failed_order():
             wrapped(e)
         assert S.provider_failed(wrapped, "questions") == (body, 502)
     assert S.provider_busy("answer") == ({"error": "provider busy, retry shortly", "step": "answer", "retry_after": 60}, 502)
+
+
+def test_slim_pages_keeps_link_to_www_twin():  # D69
+    pages = [{"id": "p1", "url": "https://x.test/", "title": "", "passages": [], "links": [{"to_url": "https://www.x.test/a", "anchor": "a"}]},
+             {"id": "p2", "url": "https://x.test/a", "title": "", "passages": [], "links": []}]
+    assert slim_pages(pages)[0]["links"] == [{"to_url": "https://www.x.test/a", "anchor": "a"}]
