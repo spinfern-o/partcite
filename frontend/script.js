@@ -2,9 +2,14 @@
 // Contract: docs/results-schema.md. Sample data: frontend/demo/colson.json (synthetic).
 // api() calls /api/<step>; demoApi serves ?state=... review states. ?demo=seeded-failure shows the labelled synthetic failure report.
 
+// Limits shown in the copy. tests/test_limits.py checks each against the backend; index.html spans with data-limit are filled from here.
+const LIMITS = { questions: 12, answerCalls: 24, minutes: 5, perMinute: 15, dailyGlobal: 10, perVisitor: 1, cacheDays: 7, ipDays: 2, pages: 40, hops: 3, crawlSeconds: 45 };
+document.querySelectorAll('[data-limit]').forEach(el => { el.textContent = LIMITS[el.dataset.limit]; });
+
 const MSG = {
   unreadable: "couldn't read this site",
   noSkus: '0 SKUs found, not auditable',
+  noQuestions: 'too few specs found, not auditable',
   limit: 'daily free limit reached, try tomorrow',
 };
 const STEPS = [
@@ -79,7 +84,8 @@ async function demoApi(step, body) {
   }
   if (step === 'catalog') return scenario === 'no-skus'
     ? { status: 200, body: { skus_count: 0, message: MSG.noSkus } } : { status: 200, body: { skus_count: 9 } };
-  if (step === 'questions') return { status: 200, body: { questions: d.questions.map(q => ({ id: q.id, text: q.text })) } };
+  if (step === 'questions') return scenario === 'no-questions'
+    ? { status: 200, body: { questions: [], message: MSG.noQuestions } } : { status: 200, body: { questions: d.questions.map(q => ({ id: q.id, text: q.text })) } };
   if (step === 'answer') {
     if (scenario === 'provider' && !providerFailed && d.questions.findIndex(q => q.id === body.question_id) === 2 && body.start === 'A') {
       providerFailed = true;
@@ -91,7 +97,7 @@ async function demoApi(step, body) {
   if (step === 'grade') return { status: 200, body: { results: d } };
   throw new Error(`unknown step ${step}`);
 }
-// real API: relative URL only. A network failure is treated like a 502 with retry_after 10.
+// real API: relative URL only. A network failure is treated like a 502 with retry_after 10 (a short wait, since no provider limit is involved; the backend's RETRY_AFTER_S is 60 for provider limits).
 async function realApi(step, body) {
   try {
     const r = await fetch('/api/' + step, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -101,7 +107,10 @@ async function realApi(step, body) {
   }
 }
 const api = scenario ? demoApi : realApi;
-const MAX_RETRIES = 3, MAX_PENDING = 60;
+const MAX_RETRIES = 3;   // provider-limit retries per step: 3 x 60 s covers one per-minute window, then we show the error
+const BUSY = 'provider busy, retry shortly';   // the server's 503 body (D44)
+const BUSY_RETRIES = 8;  // busy waits retry_after x 1,2,4,5,5,5,5,5: 32 min at 60 s, then the busy view (D44)
+const MAX_PENDING = 60;  // "send it again" rounds per step; a cap so a step that never finishes cannot loop forever
 let busy = false;   // one audit at a time: submit and Retry are ignored while a run is in flight
 
 /* ---------------------------------------------------------------- the run */
@@ -128,9 +137,10 @@ function readForm(form) {
   return body;
 }
 
-// One step request. pending:true means "send it again" (not a retry); a 502 with retry_after waits, then retries up to MAX_RETRIES.
+// One step request. pending:true means "send it again" (not a retry); a 502 with retry_after waits, then retries up to
+// MAX_RETRIES (BUSY_RETRIES with a growing wait for the busy error).
 async function call(step, extra = {}) {
-  for (let retries = 0, pends = 0; ;) {
+  for (let retries = 0, pends = 0, waited = 0; ;) {
     const res = await api(step, { site: run.body.site, date: run.body.date, ...extra });
     const b = res.body || {};
     if (res.status === 422) throw { view: 'unreadable' };
@@ -139,17 +149,21 @@ async function call(step, extra = {}) {
       if (++pends > MAX_PENDING) throw { view: 'provider', message: 'still working, try again', step };
       run.note = WORKING[step] || ''; paintProgress(); await wait(500); continue;
     }
-    if (res.status === 502 && b.retry_after && retries < MAX_RETRIES) {
+    const isBusy = res.status === 502 && b.error === BUSY, max = isBusy ? BUSY_RETRIES : MAX_RETRIES;
+    if (res.status === 502 && b.retry_after && retries < max) {
       retries++;
-      for (let t = Math.max(1, Math.round(b.retry_after)); t > 0; t--) {
-        run.note = `${b.error || 'Provider busy'}. Retrying in ${t} s (retry ${retries} of ${MAX_RETRIES})`;
-        paintProgress();
-        await wait(1000);
+      const s = Math.max(1, Math.round(b.retry_after)) * (isBusy ? Math.min(2 ** (retries - 1), 5) : 1);
+      const end = Date.now() + s * 1000;   // a wall-clock deadline: background tabs throttle timers
+      waited += s;
+      for (let t = s; t > 0; t = Math.ceil((end - Date.now()) / 1000)) {
+        run.note = `${isBusy ? 'The AI provider is busy. Finished steps are saved' : b.error || 'Provider busy'}. Retrying in ${t} s (retry ${retries} of ${max})`;
+        paintProgress(t === s);   // screen readers hear each retry once, not every second
+        await wait(Math.min(1000, end - Date.now()));
       }
       run.note = '';
       continue;
     }
-    if (res.status >= 400) throw { view: 'provider', message: b.error, step: b.step || step };
+    if (res.status >= 400) throw { view: 'provider', message: b.error, step: b.step || step, busy: isBusy, waited };
     run.note = '';
     return b;
   }
@@ -177,7 +191,9 @@ async function go(from = 0) {
         const r = await call('catalog');
         if (!r.skus_count) throw { view: 'no-skus' };
       } else if (id === 'questions') {
-        run.questions = (await call('questions')).questions;
+        const r = await call('questions');
+        if (!r.questions.length) throw { view: 'no-questions' };
+        run.questions = r.questions;
       } else if (id === 'answer') {
         for (const q of run.questions) for (const s of run.starts) {
           const key = `${q.id}:${s}`;
@@ -207,16 +223,22 @@ function showAudit(view, info = {}) {
   const body = $('#audit-body');
   const site = esc(run.body?.site || '');
   if (view === 'progress') {
-    body.innerHTML = `<div class="section-head"><h2 id="audit-h">Auditing ${site}. <span class="muted">About 5 minutes.</span></h2></div>
+    body.innerHTML = `<div class="section-head"><h2 id="audit-h">Auditing ${site}. <span class="muted">About ${LIMITS.minutes} minutes.</span></h2></div>
       <div class="grid audit-grid"><ol class="steps span-5" id="steps"></ol><div class="span-7 audit-side" id="ticks"></div></div>
       <p class="sr-only" role="status" aria-live="polite" id="audit-live"></p>`;
     paintProgress();
   } else {
+    const stepName = esc((STEPS.find(s => s.id === info.step) || STEPS[run.step] || {}).name || info.step);
+    const retryBtn = '<button class="btn btn--primary" type="button" data-act="retry">Retry this step</button>';
     const views = {
       unreadable: [MSG.unreadable, 'The site blocked us (HTTP 403 or robots.txt), took too long, or shows its pages only with JavaScript. Nothing was scored.', '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
-      'no-skus': [MSG.noSkus, 'We read the site but found no part numbers on its pages, so there is nothing to ask an AI about.', '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
-      limit: [MSG.limit, info.scope === 'global' ? 'Today’s 10 free audits are used. The sample report below shows what an audit returns.' : 'You have used today’s free audit. The sample report below shows what an audit returns.', '<a class="btn btn--secondary" href="#report">See the sample report</a>'],
-      provider: ['The AI provider failed', `It stopped at “${esc((STEPS.find(s => s.id === info.step) || STEPS[run.step] || {}).name || info.step)}” with: ${esc(info.message)}. Finished steps are kept; a retry starts where it stopped.`, '<button class="btn btn--primary" type="button" data-act="retry">Retry this step</button>'],
+      'no-skus': [MSG.noSkus, `We read the site but found no part numbers on its pages, so there is nothing to ask an AI about.${siteNote()}`, '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
+      'no-questions': [MSG.noQuestions, `We found part numbers, but too few specs stated next to them to write a question an AI could be checked on.${siteNote()}`, '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
+      limit: [MSG.limit, info.scope === 'global' ? `Today’s ${LIMITS.dailyGlobal} free audits are used. The sample report below shows what an audit returns.` : 'You have used today’s free audit. The sample report below shows what an audit returns.', '<a class="btn btn--secondary" href="#report">See the sample report</a>'],
+      // the snapshot is a crawl, not an AI call; a non-JSON reply has no message, so the "with:" clause goes
+      provider: info.busy
+        ? ['The AI provider is busy', `We retried “${stepName}” for ${Math.round(info.waited / 60)} minutes. Finished steps are kept. Press Retry this step, or enter the same site again later today (until midnight Pacific time) to continue without using another free audit.`, retryBtn]
+        : [info.step === 'snapshot' ? 'Reading the site failed' : 'The AI provider failed', `It stopped at “${stepName}”${info.message ? ` with: ${esc(info.message)}` : ''}. Finished steps are kept; a retry starts where it stopped.`, retryBtn],
     }[view];
     // a provider error keeps the answers already collected on screen, so "finished steps are kept" is visible
     const kept = view === 'provider' && run.done.size ? `<div class="state__kept"><p class="audit-now">${run.done.size} of ${run.questions.length * run.starts.length} answers kept</p>${ticksHtml()}</div>` : '';
@@ -225,6 +247,12 @@ function showAudit(view, info = {}) {
   sec.scrollIntoView({ block: 'start' });
   $('#audit-h').setAttribute('tabindex', '-1');
   $('#audit-h').focus({ preventScroll: true });
+}
+
+// D40: a site-structure note, not a measured finding; we don't render JavaScript, so we can't tell whether specs hide there
+function siteNote() {
+  const pdfs = (run.snapshot?.unreachable || []).filter(u => u.reason === 'pdf (not read yet)').length;
+  return ` We don't run JavaScript, so specs a page shows only through scripts were not read.${pdfs ? ` ${pdfs} PDF${pdfs === 1 ? ' was' : 's were'} skipped (PDFs are not read yet).` : ''}`;
 }
 
 function ticksHtml() {
@@ -246,7 +274,7 @@ function otherStarts() {
   return run.body.start_urls ? want.length !== got.length || want.some(u => !got.includes(u)) : got[0] !== want[0];
 }
 
-function paintProgress() {
+function paintProgress(announce = true) {
   const steps = $('#steps');
   if (!steps) return;
   const total = run.questions.length * run.starts.length;
@@ -258,11 +286,11 @@ function paintProgress() {
     return `<li class="step is-${state}"${state === 'now' ? ' aria-current="step"' : ''}><span class="step__dot" aria-hidden="true"></span><span class="step__name">${esc(s.name)}</span><span class="step__note">${esc(note)}</span></li>`;
   }).join('');
   const live = `Step ${run.step + 1} of ${STEPS.length}: ${STEPS[run.step].name}${run.note ? `. ${run.note}` : ''}`;
-  $('#audit-live').textContent = live;
+  if (announce) $('#audit-live').textContent = live;
   const side = $('#ticks');
   const unr = run.snapshot?.unreachable || [];
   const ticks = ticksHtml();
-  side.innerHTML = `<p class="audit-now">Step ${run.step + 1} of ${STEPS.length}: ${esc(STEPS[run.step].name)}</p>${run.note ? `<p class="note" role="status">${esc(run.note)}</p>` : ''}${otherStarts() ? '<p class="muted cached-starts">This site was already audited today; showing that audit’s starting pages.</p>' : ''}${ticks}
+  side.innerHTML = `<p class="audit-now">Step ${run.step + 1} of ${STEPS.length}: ${esc(STEPS[run.step].name)}</p>${run.note ? `<p class="note">${esc(run.note)}</p>` : ''}${otherStarts() ? '<p class="muted cached-starts">This site was already audited today; showing that audit’s starting pages.</p>' : ''}${ticks}
     ${unr.length ? `<div class="unreached"><p class="t-label">Not read</p><ul>${unr.map(u => `<li><span class="mono">${esc(shortUrl(u.url))}</span><span class="muted">${esc(u.reason)}</span></li>`).join('')}</ul></div>` : ''}`;
 }
 
@@ -415,6 +443,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (act === 'retry' && !busy) { run.note = ''; go(run.step); }
     if (act === 'edit') { $('#site').focus(); $('#site').select(); }
   });
+  // "Run an audit" links: the browser scrolls to the form, then the address field takes focus (after the fragment jump, which resets focus)
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#audit-form"]')) setTimeout(() => $('#site').focus({ preventScroll: true })); });
   $('#rows').addEventListener('click', e => {
     const a = e.target.closest('a[data-q]');
     if (!a) return;
@@ -440,7 +470,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   addEventListener('resize', reflow); addEventListener('scroll', reflow, { passive: true });
   try { renderResults(await loadDemo(), false); }
   catch (err) { console.error(err); $('#overview').innerHTML = '<p class="note">The sample report could not load.</p>'; }
-  if (scenario) {   // reviewer screenshots: ?state=progress|unreadable|no-skus|limit|provider|done
+  if (scenario) {   // reviewer screenshots: ?state=progress|unreadable|no-skus|no-questions|limit|provider|done
     $('#site').value = 'colson.example';
     form.requestSubmit();
   }

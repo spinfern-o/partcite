@@ -54,7 +54,7 @@ Rows marked **UNOFFICIAL** come from forum or third-party posts and must be conf
 ## Computed numbers
 
 Assumptions (ours, not sourced):
-- `extract_calls = 8`: ASSUMPTION, one Gemini call per batch of 5 catalog pages, 40-page snapshot cap.
+- `extract_calls = 8`: ASSUMPTION, one Gemini call per batch of about 15,000 characters of catalog text (`BATCH_CHARS` in extract.py), 40-page snapshot cap; 8 is a rough guess.
 - `question_calls = 12`: ASSUMPTION, one Gemini call per held-out question.
 - `est_judge_calls = 10` (given), Groq only.
 - `gemini_RPD = 500` (CONFIRMED by probe 2026-12-11). `groq_RPD = 100` (planning figure for the announced 2026-12-14 cut; measured today: 1,000, rolling).
@@ -145,3 +145,12 @@ Real per-audit cost: extraction takes about 10 Gemini calls for 29 pages at 15,0
 - **Design:** `questions.py` now picks every question target and computes its answer key from the verified catalog (deterministic; round-robin recommend-one / several / clarify / no_match). One Gemini call (`prompts/questions_v2.txt`) only rewords the specs; code checks each rewrite (every value stated, waiver phrases exact, no part number, no extra number or catalog value, no list request) and falls back to a template sentence. The AI can no longer change an answer key.
 - **Live check on `backend/data/colson-t9c/catalog.json`:** 1 call, status ok; 12/12 rewrites passed, 0 template fallbacks. Mix 3/3/3/3: recommend-one (10" CG-MAX Maroon, 10" CG-MAX Orange, 4" CG-MAX Maroon wheel), several (8" caster: 22; 10" wheel: 2; 4" wheel: 2), clarify (8" wheel; 2" tread wheel; 8" CG-MAX Maroon wheel), no_match (9" caster; CG-MAX Orange wheel with 3" tread; caster with 3" tread). Saved to `backend/data/colson-t9c/questions_v2.json` (git-ignored).
 - **Limits:** groups whose only basic difference is a rating (e.g. 8x3 Maroon wheels, capacity 2500 vs 3100) are skipped, not asked. Part numbers and catalog values under 4 characters are not checked in rewrites (they collide with words); the number check still catches digits. Waiver phrases are checked as exact keywords ("any size", "swivel or rigid").
+
+### Provider busy (503) handling (D42-D46, 2026-12-12)
+
+- **One SDK attempt:** the Gemini client is built with `HttpRetryOptions(attempts=1)` (llm.py). An SDK retry inside one request could pass the 60 s rule; the browser backs off instead.
+- **Server:** a Gemini 503 (`503`, `UNAVAILABLE` or `overloaded` in the error) on catalog, questions or answer returns 502 `{"error": "provider busy, retry shortly", "step": ..., "retry_after": 60}`. Nothing new is cached; finished AI calls are kept. A judge 503 stays `not_checked` (D26). No fallback model (D42, D43).
+- **Client schedule:** only the busy error is retried up to 8 times, waiting `retry_after` x 1, 2, 4, 5, 5, 5, 5, 5 (32 min at 60 s), with a wall-clock countdown. Then the page shows "The AI provider is busy" with Retry; the same site can be resumed until midnight Pacific without a new free audit. Other 502s keep 3 x `retry_after`.
+- **Counters (D45):** every real AI call increments `calls:{UTC YYYY-MM-DDTHH}:{prompt_version}:{ok|parse_error|429|503|504|error}` in Redis, TTL 90 days, best effort (a failed write is logged and never fails the step; 2 s timeout, which `CALL_BUDGET_S` now leaves room for: 18 + 30 + 2 + 10 spare = 60).
+- **Cap unchanged (D46):** published cap stays 10. Worst case 10 audits x (39 + 8 busy retries) = 470 <= 500 Gemini RPD.
+- **Tuning trigger:** after 2 weeks of counts, revisit the schedule, the retry count and the extraction fallback (D43) if 503 hours show up.

@@ -12,6 +12,7 @@ from backend.audit.units import to_base_unit
 PROMPT_VERSION = "questions_v2"
 PROMPT = (Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.txt").read_text()
 OPS = {"eq", "gte", "lte"}
+NO_QUESTIONS = {"questions": [], "message": "too few specs found, not auditable"}  # D40: a verified catalog with no question targets
 log = logging.getLogger(__name__)
 
 
@@ -54,6 +55,7 @@ def _comparable(c, catalog):
     return False
 
 
+# shortcut: caster/wheel vocabulary, tested on Colson only; move to per-industry config when a second industry is planned
 MINOR = {"part_number", "series", "hardness", "swivel_lock", "bearing_type", "tread_material", "wheel_material"}  # D12 minor + series (D34)
 
 
@@ -79,8 +81,10 @@ def _consistent(expected, matches, cons, catalog):
     return {"recommend": len(matches) >= 1, "clarify": len(matches) >= 2 and not _only_minor_differences(matches, catalog)}.get(expected, False)
 
 
+# shortcut: caster/wheel vocabulary, tested on Colson only; move to per-industry config when a second industry is planned
 # D12 waivers: phrase -> fields it accepts any value of. A recommend-several text must contain the phrase; no other text may.
 WAIVERS = {"any size": {"wheel_diameter", "tread_width"}, "swivel or rigid": {"fastening_type", "caster_type"}}
+# shortcut: caster/wheel vocabulary, tested on Colson only; move to per-industry config when a second industry is planned
 # question targets prefer these fields, in this order (brief: product_type + size + one distinguishing attribute)
 PRIORITY = ["product_type", "wheel_diameter", "tread_width", "series", "wheel_type", "caster_type", "fastening_type"]
 KINDS = ["one", "several", "clarify", "no_match"]  # picked round-robin: n/4 each when the catalog allows
@@ -150,7 +154,7 @@ def _match_specs(catalog, skus, fields):
             continue
         base = ["product_type"] if "product_type" in u else []
         rest = sorted((f for f in u if f != "product_type"), key=_prio)[:MAX_FIELDS]
-        for k in range(0 if base else 1, 4):
+        for k in range(1, 4):  # product_type alone is never a question: it needs one more constraint
             for extra in itertools.combinations(rest, k):
                 cons = [_clean({"field": f, "value": u[f]["value"], "unit": u[f].get("unit")}, fields) for f in base + list(extra)]
                 if None not in cons and _key(cons) not in seen:

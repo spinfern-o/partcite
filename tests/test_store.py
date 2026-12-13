@@ -111,3 +111,67 @@ def test_kvstore_zset_and_ttl(monkeypatch):
     assert kv.zrange("z", 0, -1, withscores=True) == [["a", 1.0], ["b", 2.0]] and kv.zrange("z") == ["a", "1", "b", "2"]
     assert sent[0] == ["ZADD", "z", 5, "m"] and sent[1] == ["SET", "k", "1"] and sent[2][3:] == ["EX", S.TTL_S]
     assert sent[3] == ["ZRANGE", "z", 0, -1, "WITHSCORES"]
+
+
+def _reply(status, error=None):
+    def ask(provider, model, prompt, prompt_version):
+        return {"status": status, "error": error, "parsed": None, "raw": "r"}
+    return ask
+
+
+def test_counted_counts_each_class_and_passes_output(monkeypatch):  # D45
+    monkeypatch.setattr(S, "utc_hour", lambda: "2026-12-12T07")
+    st = MemoryStore()
+    cases = [("ok", None, "ok"), ("parse_error", "bad json", "parse_error"), ("api_error", "429 RESOURCE_EXHAUSTED", "429"),
+             ("api_error", "ServerError: 503 UNAVAILABLE", "503"), ("api_error", "504 DEADLINE_EXCEEDED", "504"),
+             ("api_error", "ConnectionError: reset", "error")]
+    for status, error, cls in cases:
+        ask = _reply(status, error)
+        assert S.counted(ask, st)("gemini", "m", "p", "answer_v2") == ask("gemini", "m", "p", "answer_v2")
+        assert st.get(f"calls:2026-12-12T07:answer_v2:{cls}") == 1, cls
+    S.counted(_reply("ok"), st)("gemini", "m", "p", prompt_version="extract_v1")
+    assert st.get("calls:2026-12-12T07:extract_v1:ok") == 1
+
+
+def test_counted_is_best_effort(monkeypatch):
+    class Down(MemoryStore):
+        def incr(self, *a, **kw):
+            raise S.requests.ConnectionError("redis down")
+    out = S.counted(_reply("ok"), Down())("gemini", "m", "p", "v")
+    assert out["status"] == "ok"
+
+
+def test_counter_key_ttl_and_hour(monkeypatch):
+    sent = []
+    monkeypatch.setattr(S.requests, "post", lambda url, headers, json, timeout: sent.append((json, timeout)) or
+                        type("R", (), {"raise_for_status": lambda s: None, "json": lambda s: [{"result": 1}, {"result": 1}]})())
+    monkeypatch.setattr(S, "utc_hour", lambda: "2026-12-12T23")
+    S.counted(_reply("ok"), S.KVStore("https://u.test", "t"))("gemini", "m", "p", "v")
+    assert sent[0][0] == [["INCRBY", "calls:2026-12-12T23:v:ok", 1], ["EXPIRE", "calls:2026-12-12T23:v:ok", 90 * 86400, "NX"]]
+    assert sent[0][1] <= S.COUNTER_TIMEOUT_S
+    assert len(S.utc_hour()) == 13 and S.utc_hour()[10] == "T"
+
+
+def test_replay_busy_only_when_retrying_failures():
+    st = MemoryStore()
+    wrapped, s = S.replay(_reply("api_error", "503 UNAVAILABLE"), st, "p", retry_failures=True)
+    wrapped("gemini", "m", "p", "v")
+    assert s["busy"] and s["retry"] and st.get("p:0") is None
+    st2 = MemoryStore()
+    wrapped, s = S.replay(_reply("api_error", "503 UNAVAILABLE"), st2, "p")
+    wrapped("groq", "m", "p", "v")
+    assert not s["busy"] and st2.get("p:0")["status"] == "api_error"  # D26: a judge 503 is saved, final
+    wrapped, s = S.replay(_reply("api_error", "504 DEADLINE_EXCEEDED"), MemoryStore(), "p", retry_failures=True)
+    wrapped("gemini", "m", "p", "v")
+    assert s["retry"] and not s["busy"]
+
+
+def test_provider_failed_order():
+    busy = {"error": "provider busy, retry shortly", "step": "questions", "retry_after": 60}
+    for errors, body in ((["503 UNAVAILABLE", "429"], S.rate_limited("questions")[0]), (["504", "model overloaded"], busy),
+                         (["504 DEADLINE_EXCEEDED"], {"error": "provider failed", "step": "questions", "retry_after": 60})):
+        wrapped, _ = S.watch(lambda e: {"status": "api_error", "error": e})
+        for e in errors:
+            wrapped(e)
+        assert S.provider_failed(wrapped, "questions") == (body, 502)
+    assert S.provider_busy("answer") == ({"error": "provider busy, retry shortly", "step": "answer", "retry_after": 60}, 502)

@@ -4,6 +4,7 @@ const { view } = require('./helpers');
 const MSGS = {
   unreadable: "couldn't read this site",
   'no-skus': '0 SKUs found, not auditable',
+  'no-questions': 'too few specs found, not auditable',
   limit: 'daily free limit reached, try tomorrow',
 };
 
@@ -30,12 +31,21 @@ test.describe('review states (?state=...)', () => {
     await expect(page.locator('.step.is-now .step__name')).toHaveText('Ask the AI');
   });
 
-  for (const s of ['unreadable', 'no-skus']) {
+  for (const s of ['unreadable', 'no-skus', 'no-questions']) {
     test(`${s} view`, async ({ page }) => {
       await page.goto(`/index.html?state=${s}`);
       await expect(view(page, s)).toBeVisible();
       await expect(page.locator('#audit-h')).toHaveText(MSGS[s]);
       await expect(page.getByRole('button', { name: 'Try another address' })).toBeVisible();
+    });
+  }
+
+  for (const s of ['no-skus', 'no-questions']) {
+    test(`${s} view adds the JavaScript note and the skipped-PDF count (D40)`, async ({ page }) => {
+      await page.goto(`/index.html?state=${s}`);
+      await expect(view(page, s)).toBeVisible();
+      await expect(page.locator('#audit')).toContainText("We don't run JavaScript");
+      await expect(page.locator('#audit')).toContainText('1 PDF was skipped');
     });
   }
 

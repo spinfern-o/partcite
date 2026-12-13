@@ -412,3 +412,14 @@ def test_article_header_kept_site_header_dropped():
 
 def test_user_agent_names_partcite():
     assert _crawl.USER_AGENT == "Partcite/1.0 (+https://getpartcite.vercel.app)"
+
+
+def test_pick_start_pages_skips_news_and_counts_caster_words():  # Hamilton home page
+    links = [("https://x.com/Top-Menu/Resources/New-Products", "New Products"), ("https://x.com/casters", "Casters"),
+             ("https://x.com/wheels", "Wheels"), ("https://x.com/cad", "CAD Drawings")]
+    pages = [{"id": "page_001", "url": "https://x.com/", "title": "Home", "links": [{"to_url": u, "anchor": a} for u, a in links]}]
+    pages += [{"id": f"page_{i:03d}", "url": u, "title": a, "links": []} for i, (u, a) in enumerate(links, 2)]
+    assert pick_start_pages("x.com", pages) == ["https://x.com/", "https://x.com/casters"]
+    newark = [{**p, "links": [{"to_url": "https://x.com/newark", "anchor": "Newark casters"}]} if p["id"] == "page_001" else p
+              for p in pages[:1]] + [{"id": "page_002", "url": "https://x.com/newark", "title": "Newark", "links": []}]
+    assert pick_start_pages("x.com", newark) == ["https://x.com/", "https://x.com/newark"]  # "new" only as a whole word

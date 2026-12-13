@@ -336,3 +336,12 @@ def test_large_catalog_builds_in_time():
     t0 = time.monotonic()
     out = draft_questions({"skus": skus}, ask=FAIL)
     assert time.monotonic() - t0 < 20 and len(out) == 12
+
+
+def test_product_type_alone_is_never_a_question():  # Hamilton: 1 SKU whose only other field is a rating
+    cat = {"skus": [{"sku": "C-1", "product_type": "caster", "fields": {
+        "part_number": {"value": "C-1", "unit": None}, "load_capacity": {"value": 500, "unit": "lb"}}}]}
+    calls = []
+    assert draft_questions(cat, ask=fake_ask({"questions": []}, calls=calls)) == [] and calls == []
+    for c in (SYN, T9C):
+        assert all({x["field"] for x in q["constraints"]} - {"product_type"} for q in draft_questions(c, n=48, ask=FAIL))

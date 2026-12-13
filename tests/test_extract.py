@@ -186,3 +186,18 @@ def test_page_title_names_the_sku():
     out = verify_catalog({"skus": [s]}, pages)  # only the title names it: SKU kept, D19 satisfied
     assert [x["sku"] for x in out["skus"]] == ["38PM08228SLTO"]
     assert set(out["skus"][0]["fields"]) == {"hardness"}
+
+
+OPTION_PAGES = [{"id": "p1", "url": "https://x.test/a", "title": "A", "passages": PAGES[0]["passages"] + [
+    {"id": "p1_5", "text": "★-4SL-SEC | -4SL | Wheel Diameter | 8"}]}]
+
+
+def test_verify_drops_sku_not_starting_with_letter_or_digit():  # D39: Hamilton option codes
+    out = verify_catalog({"skus": [sku("★-4SL-SEC", wheel_diameter=f(8, "p1_5")), sku("-4SL", wheel_diameter=f(8, "p1_5")), sku()]},
+                         OPTION_PAGES)
+    assert [s["sku"] for s in out["skus"]] == ["38PM08228STO"]
+
+
+def test_draft_merge_drops_sku_not_starting_with_letter_or_digit():  # D39
+    out = draft_catalog(OPTION_PAGES, ask=fake_ask({"skus": [sku("★-4SL-SEC"), sku("-4SL"), sku()]}))
+    assert [s["sku"] for s in out["skus"]] == ["38PM08228STO"]

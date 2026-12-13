@@ -6,16 +6,24 @@ import os
 import re
 import threading
 import time
-from datetime import date as _date, datetime
+from datetime import date as _date, datetime, timezone
 from zoneinfo import ZoneInfo
 
 import requests
 
+from backend.audit.llm import PROVIDER_TIMEOUT_S, REQUEST_BUDGET_S
 from backend.audit.units import normalize_sku
 
 TTL_S = 7 * 86400  # audit data lives a week
 DAY_S = 2 * 86400  # quota counters outlive the UTC day a visitor might pick
 RATE_LIMIT = re.compile(r"\b429\b|RESOURCE_EXHAUSTED|rate.?limit", re.I)
+BUSY = re.compile(r"\b503\b|UNAVAILABLE|overloaded", re.I)  # provider overloaded (D44)
+TIMED_OUT = re.compile(r"\b504\b|DEADLINE_EXCEEDED|timed? ?out", re.I)
+REDIS_TIMEOUT_S = 10  # one Redis REST call; small next to the 60 s request rule
+COUNTER_TIMEOUT_S = 2  # one AI-call counter write (D45); short, it runs after the request's last AI call
+COUNTER_TTL_S = 90 * 86400
+MAX_BODY_BYTES = 64 * 1024  # request bodies are small JSON; larger is rejected
+PER_IP_DAILY = 1  # free audits per visitor per day (copy says "one a day")
 RETRY_AFTER_S = 60  # shortcut: assumes a per-minute limit; a daily limit needs a longer wait
 log = logging.getLogger(__name__)
 
@@ -39,7 +47,7 @@ class MemoryStore:
         items = items[start:] if stop == -1 else items[start:stop + 1]
         return [list(kv) for kv in items] if withscores else [m for m, _ in items]
 
-    def incr(self, key, ttl_s, by=1):  # memory never expires; tests only
+    def incr(self, key, ttl_s, by=1, timeout=None):  # memory never expires; tests only
         with self.lock:
             self.d[key] = n = self.d.get(key, 0) + by
             return n
@@ -51,8 +59,8 @@ class KVStore:
     def __init__(self, url, token):
         self.url, self.h = url.rstrip("/"), {"Authorization": f"Bearer {token}"}
 
-    def _cmd(self, *cmds):
-        r = requests.post(self.url + "/pipeline", headers=self.h, json=list(cmds), timeout=10)
+    def _cmd(self, *cmds, timeout=REDIS_TIMEOUT_S):
+        r = requests.post(self.url + "/pipeline", headers=self.h, json=list(cmds), timeout=timeout)
         r.raise_for_status()
         out = r.json()
         for o in out:
@@ -74,8 +82,8 @@ class KVStore:
         out = self._cmd(["ZRANGE", key, start, stop] + (["WITHSCORES"] if withscores else []))[0]
         return [[out[i], float(out[i + 1])] for i in range(0, len(out), 2)] if withscores else out
 
-    def incr(self, key, ttl_s, by=1):
-        return self._cmd(["INCRBY", key, by], ["EXPIRE", key, ttl_s, "NX"])[0]
+    def incr(self, key, ttl_s, by=1, timeout=REDIS_TIMEOUT_S):
+        return self._cmd(["INCRBY", key, by], ["EXPIRE", key, ttl_s, "NX"], timeout=timeout)[0]
 
 
 _MEM = MemoryStore()
@@ -99,7 +107,7 @@ def get_store():
 
 def check_quota(store, ip, today, global_cap):
     """Call once per new audit. Visitor is checked first so a blocked visitor doesn't burn the global count."""
-    if store.incr(f"quota:ip:{ip}:{today}", DAY_S) > 1:
+    if store.incr(f"quota:ip:{ip}:{today}", DAY_S) > PER_IP_DAILY:
         return "visitor_limit"
     if store.incr(f"quota:global:{today}", DAY_S) > global_cap:
         return "global_limit"
@@ -154,19 +162,21 @@ def provider_failed(wrapped, step):
     """502 body for a step whose AI calls hit a provider failure, else None. Callers must not cache then."""
     if wrapped.hits:
         return rate_limited(step)
+    if any(BUSY.search(e or "") for e in wrapped.failed):
+        return provider_busy(step)
     if wrapped.failed:
         return {"error": "provider failed", "step": step, "retry_after": RETRY_AFTER_S}, 502
     return None
 
 
-CALL_BUDGET_S = 20  # no new AI call after this; + a 30 s provider timeout keeps a request under 60 s (D31)
+CALL_BUDGET_S = REQUEST_BUDGET_S - PROVIDER_TIMEOUT_S - COUNTER_TIMEOUT_S - 10  # no new AI call after this; the last call may run PROVIDER_TIMEOUT_S more, then its counter write, 10 s spare (D31)
 
 
 def replay(ask, store, prefix, clock=time.monotonic, retry_failures=False):
     """Wrap ask for a multi-call step: call n's output is saved at prefix:n and replayed by the next request,
     so a repeat resumes at the first unsaved call. After a rate limit or the time budget, calls return a stub.
     retry_failures (D32): a failed call is not saved and ends the request like a rate limit, so the next request redoes it."""
-    t0, n, st = clock(), [0, 0], {"hit": False, "retry": False, "deferred": False, "failed": 0}
+    t0, n, st = clock(), [0, 0], {"hit": False, "retry": False, "busy": False, "deferred": False, "failed": 0}
 
     def wrapped(*a, **kw):
         k = f"{prefix}:{n[0]}"
@@ -184,6 +194,7 @@ def replay(ask, store, prefix, clock=time.monotonic, retry_failures=False):
             st["hit"] = True
         elif retry_failures and out.get("status") != "ok":
             st["retry"] = True  # not saved
+            st["busy"] = st["busy"] or (out.get("status") == "api_error" and bool(BUSY.search(out.get("error") or "")))
         else:  # other failures are final, like a saved error run (D26: judge -> not_checked)
             store.put(k, {k2: out.get(k2) for k2 in ("raw", "parsed", "status", "error", "model", "prompt_version")})
         if out.get("status") != "ok":
@@ -194,6 +205,34 @@ def replay(ask, store, prefix, clock=time.monotonic, retry_failures=False):
 
 def rate_limited(step):
     return {"error": "provider rate limit, retry shortly", "step": step, "retry_after": RETRY_AFTER_S}, 502
+
+
+def provider_busy(step):  # D44: a 503; the browser backs off longer than for other 502s
+    return {"error": "provider busy, retry shortly", "step": step, "retry_after": RETRY_AFTER_S}, 502
+
+
+def utc_hour():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
+
+
+def call_class(out):
+    if out.get("status") in ("ok", "parse_error"):
+        return out["status"]
+    e = out.get("error") or ""
+    return "429" if RATE_LIMIT.search(e) else "503" if BUSY.search(e) else "504" if TIMED_OUT.search(e) else "error"
+
+
+def counted(ask, store):
+    """Innermost ask wrapper (D45): counts every real AI call at calls:{UTC hour}:{prompt_version}:{class}. Best effort."""
+    def wrapped(*a, **kw):
+        out = ask(*a, **kw)
+        version = kw.get("prompt_version", a[3] if len(a) > 3 else None)
+        try:
+            store.incr(f"calls:{utc_hour()}:{version}:{call_class(out)}", COUNTER_TTL_S, timeout=COUNTER_TIMEOUT_S)
+        except (requests.RequestException, RuntimeError) as e:  # Redis down or a store error: never fail the step
+            log.warning("call counter not written: %s", type(e).__name__)
+        return out
+    return wrapped
 
 
 def slim_pages(pages):
@@ -253,7 +292,7 @@ def install(app, step):
     from flask import jsonify
     from werkzeug.exceptions import HTTPException
 
-    app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+    app.config["MAX_CONTENT_LENGTH"] = MAX_BODY_BYTES
 
     @app.errorhandler(Exception)
     def _err(e):

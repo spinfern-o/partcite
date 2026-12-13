@@ -33,8 +33,8 @@ test.describe('landing', () => {
   test('FAQ items present', async ({ page }) => {
     await page.goto('/index.html');
     const h3 = page.locator('#faq .faq__item h3');
-    await expect(h3).toHaveCount(7);
-    for (const t of ['What Partcite keeps about an audit', 'Why audit scores change between runs', 'What the audit measures', 'How many audits you can run'])
+    await expect(h3).toHaveCount(8);
+    for (const t of ['What Partcite keeps about an audit', 'Why audit scores change between runs', 'What the audit measures', 'How many audits you can run', 'Which catalogs the audit fits'])
       await expect(h3.filter({ hasText: t })).toHaveCount(1);
   });
 
@@ -47,3 +47,90 @@ test.describe('landing', () => {
     await expect(row).toContainText('wheel');
   });
 });
+
+for (const [w, h] of [[1288, 600], [1288, 700], [1440, 700], [1440, 900], [1024, 700], [390, 844]]) {
+  test(`footer wordmark sits above the logo and links at ${w}x${h}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/index.html');
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const m = await page.evaluate(() => {
+      const r = document.createRange(); r.selectNodeContents(document.querySelector('#contact .close__word'));
+      return { glyph: r.getBoundingClientRect().bottom, logo: document.querySelector('#contact .nav__logo').getBoundingClientRect().top, links: document.querySelector('#contact .closing__links').getBoundingClientRect().top };
+    });
+    expect(m.glyph).toBeLessThanOrEqual(m.logo);
+    expect(m.glyph).toBeLessThanOrEqual(m.links);
+  });
+}
+
+test('footer logo scrolls to the top', async ({ page }) => {
+  await page.setViewportSize({ width: 1288, height: 700 });
+  await page.goto('/index.html');
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await page.locator('#contact .nav__logo').click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+});
+
+// short desktop viewports: each section grows past the screen rather than lay its last rows over the next one
+const SHORT = [[1024, 700], [1288, 700], [1280, 720], [1024, 768], [1440, 900], [390, 844]];
+for (const [w, h] of SHORT) {
+  test(`how-it-works cards stay inside their section at ${w}x${h}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/index.html');
+    await page.locator('#how').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const m = await page.evaluate(() => ({
+      cards: Math.max(...[...document.querySelectorAll('#how .card')].map(c => c.getBoundingClientRect().bottom)),
+      section: document.querySelector('#how').getBoundingClientRect().bottom,
+      next: document.querySelector('#report-h').getBoundingClientRect().top,
+    }));
+    expect(m.cards).toBeLessThanOrEqual(m.section);
+    expect(m.cards).toBeLessThanOrEqual(m.next);
+  });
+
+  test(`last FAQ items sit above the footer at ${w}x${h}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/index.html');
+    await page.locator('#faq').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const m = await page.evaluate(() => ({
+      items: Math.max(...[...document.querySelectorAll('#faq .faq__item:last-child')].map(c => c.getBoundingClientRect().bottom)),
+      section: document.querySelector('#faq').getBoundingClientRect().bottom,
+      footer: document.querySelector('#contact').getBoundingClientRect().top,
+    }));
+    expect(m.items).toBeLessThanOrEqual(m.section);
+    expect(m.items).toBeLessThanOrEqual(m.footer);
+  });
+}
+
+for (const [w, h] of [[900, 700], [1024, 700], [1200, 700], [1288, 700], [1280, 720], [1440, 900], [390, 844]]) {
+  test(`hero content stays inside the hero at ${w}x${h}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/index.html');
+    await page.waitForTimeout(900);
+    const m = await page.evaluate(() => ({
+      content: Math.max(...[...document.querySelectorAll('.hero__grid > *')].map(c => c.getBoundingClientRect().bottom)),
+      hero: document.querySelector('.hero').getBoundingClientRect().bottom,
+      next: document.querySelector('#how-h').getBoundingClientRect().top,
+    }));
+    expect(m.content).toBeLessThanOrEqual(m.hero);
+    expect(m.content).toBeLessThanOrEqual(m.next);
+  });
+}
+
+// every "Run an audit" link lands the form below the sticky header, with the address field focused
+for (const [w, h, sel] of [[1288, 700, 'header .nav__actions a[href="#audit-form"]'], [1288, 700, '#contact a[href="#audit-form"]'], [390, 844, '#contact a[href="#audit-form"]'], [1024, 700, '#contact a[href="#audit-form"]']]) {
+  test(`"Run an audit" (${sel.split(' ')[0]}) shows the form below the header at ${w}x${h}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/index.html');
+    await page.locator(sel).scrollIntoViewIfNeeded();
+    await page.locator(sel).click();
+    await expect.poll(() => page.evaluate(() => document.activeElement && document.activeElement.id)).toBe('site');
+    await page.waitForTimeout(400);
+    const m = await page.evaluate(() => ({
+      label: document.querySelector('label[for="site"]').getBoundingClientRect().top,
+      header: document.querySelector('header.nav').getBoundingClientRect().bottom,
+    }));
+    expect(m.label).toBeGreaterThanOrEqual(m.header);
+  });
+}

@@ -6,12 +6,13 @@
 <title>Partcite: AI answer audits for industrial parts makers</title>
 <meta name="description" content="Enter your website and see whether an AI recommends the right part from your catalog, with every spec traced to a quoted passage on your own pages.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://getpartcite.vercel.app/">
 <meta property="og:title" content="Partcite: AI answer audits for industrial parts makers">
 <meta property="og:description" content="See whether an AI recommends the right part from your catalog, every spec traced to your own pages.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eef0f3">
-<!-- <link rel="canonical" href="https://<the site's domain>/"> once the domain is known -->
+<link rel="canonical" href="https://getpartcite.vercel.app/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <!-- fonts are self-hosted (assets/fonts, OFL); @font-face in style.css. The hero headline's face loads first. -->
@@ -72,10 +73,11 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">AI answer audits for parts makers</h1>
-        <p class="hero__lead">Correctness and evidence for industrial parts. An AI answers 12 buyer questions from your site, and every spec it gives is checked against your own pages.</p>
+        <p class="hero__lead">Built and tested on caster and wheel catalogs. An AI answers <span data-limit="questions">12</span> buyer questions from your site, and every spec it gives is checked against your own pages.</p>
+        <p class="muted">The pieces beside this are an illustration with made-up data.</p>
       </div>
       <div class="ly-collage span-6 start-4">
-        <div class="ly-collage__set is-on" role="img" aria-label="Pieces of an audit: a buyer question, the part an AI recommended, a load rating checked against a quoted passage, and two starting pages scored side by side">
+        <div class="ly-collage__set is-on" role="img" aria-label="Illustration: pieces of an audit, a buyer question, the part an AI recommended, a load rating checked against a quoted passage, and two starting pages scored side by side">
           <div class="ly-piece pc-q" style="left: 4%; top: 6%; width: 58%"><span class="pc-lbl">Buyer question</span><p>I need a swivel caster with an 8 in wheel that holds at least 400 lb.</p></div>
           <div class="ly-piece pc-ans" style="left: 40%; top: 34%; width: 56%"><span class="pc-lbl">AI answer</span><b class="mono">SYN-CST-0820</b><span>Swivel caster, 8 in wheel, 450 lb</span></div>
           <div class="ly-piece pc-claim" style="left: 4%; top: 60%; width: 62%"><div class="pc-row"><span>Load capacity 450 lb</span><i class="pc-ok">Supported</i></div><q>SYN-CST-0820 swivel caster, 8 in wheel, 450 lb capacity per caster.</q><span class="mono pc-url">colson.example/casters/syn-cst-0820</span></div>
@@ -113,16 +115,16 @@
 
   <section class="section" id="how" aria-labelledby="how-h" style="--hm: 2">
     <div class="wrap">
-      <div class="section-head"><h2 id="how-h">How an audit works. <span class="muted">Four steps, each one you can check.</span></h2></div>
+      <div class="section-head"><h2 id="how-h">How an audit works. <span class="muted">Four steps, each one you can check.</span></h2><p class="muted">The boxes below are illustrations with made-up data.</p></div>
       <ol class="grid how fill">
-        <li class="card span-3"><span class="step-num mono">1</span><h3>Reads your site</h3><p>Up to 40 pages, three links deep, in 60 seconds. PDFs are listed as not read yet.</p>
-          <div class="ui how__ui" role="img" aria-label="Pages read from colson.example, and one PDF listed as not read yet"><span class="how__k">31 pages read</span><span class="mono">/casters/</span><span class="mono">/casters/syn-cst-0610</span><span class="mono">/casters/syn-cst-0820</span><span class="mono how__extra">/casters/syn-cst-1030</span><span class="mono how__extra">/casters/syn-cst-1245</span><span class="mono how__dim">specs.pdf · pdf (not read yet)</span></div></li>
-        <li class="card span-3"><span class="step-num mono">2</span><h3>Asks an AI 12 questions</h3><p>Buyer questions built from your catalog, asked once from each of two starting pages.</p>
-          <div class="ui how__ui" role="img" aria-label="Three buyer questions about casters"><span class="how__k">Questions</span><span class="how__q">I need a rigid caster rated for 1000 lb.</span><span class="how__q how__extra">I need a caster for my cart.</span><span class="how__q">Do you sell a 24 in pneumatic caster rated for 5000 lb?</span></div></li>
+        <li class="card span-3"><span class="step-num mono">1</span><h3>Reads your site</h3><p>Up to <span data-limit="pages">40</span> pages, <span data-limit="hops">3</span> links deep, in <span data-limit="crawlSeconds">45</span> seconds. PDFs are listed as not read yet.</p>
+          <div class="ui how__ui" role="img" aria-label="Illustration: pages read from a made-up site, and one PDF listed as not read yet"><span class="how__k">31 pages read</span><span class="mono">/casters/</span><span class="mono">/casters/syn-cst-0610</span><span class="mono">/casters/syn-cst-0820</span><span class="mono how__extra">/casters/syn-cst-1030</span><span class="mono how__extra">/casters/syn-cst-1245</span><span class="mono how__dim">specs.pdf · pdf (not read yet)</span></div></li>
+        <li class="card span-3"><span class="step-num mono">2</span><h3>Asks an AI <span data-limit="questions">12</span> questions</h3><p>Buyer questions built from your catalog, asked once from each of two starting pages.</p>
+          <div class="ui how__ui" role="img" aria-label="Illustration: three buyer questions about casters"><span class="how__k">Questions</span><span class="how__q">I need a rigid caster rated for 1000 lb.</span><span class="how__q how__extra">I need a caster for my cart.</span><span class="how__q">Do you sell a 24 in pneumatic caster rated for 5000 lb?</span></div></li>
         <li class="card span-3"><span class="step-num mono">3</span><h3>Checks every claim</h3><p>Code compares part numbers and specs across units. A judge model sees only what code can’t settle.</p>
-          <div class="ui how__ui" role="img" aria-label="Units compared: 8 inch equals 203.2 millimetres; three claims with their verdicts"><span class="how__k">Same value, three spellings</span><span class="mono">8"  =  8 in  =  203.2 mm</span><span class="how__v"><span>Load 450 lb</span><span class="tag tag--supported">Supported</span></span><span class="how__v"><span>Wheel 6 in</span><span class="tag tag--contradicted">Contradicted</span></span><span class="how__v how__extra"><span>Type</span><span class="tag tag--insufficient">Not enough evidence</span></span></div></li>
+          <div class="ui how__ui" role="img" aria-label="Illustration: units compared, 8 inch equals 203.2 millimetres; three claims with their verdicts"><span class="how__k">Same value, three spellings</span><span class="mono">8"  =  8 in  =  203.2 mm</span><span class="how__v"><span>Load 450 lb</span><span class="tag tag--supported">Supported</span></span><span class="how__v"><span>Wheel 6 in</span><span class="tag tag--contradicted">Contradicted</span></span><span class="how__v how__extra"><span>Type</span><span class="tag tag--insufficient">Not enough evidence</span></span></div></li>
         <li class="card span-3"><span class="step-num mono">4</span><h3>Shows the evidence</h3><p>Each verdict keeps a quoted passage and a link to the page it came from.</p>
-          <div class="ui how__ui" role="img" aria-label="A quoted passage with its page address, judged by the AI judge"><span class="how__k">Max temperature 150 F · AI-judged</span><span class="how__quote">“SYN-CST-0820 operating range -20 to 180 F.”</span><span class="mono how__dim">colson.example/casters/syn-cst-0820</span></div></li>
+          <div class="ui how__ui" role="img" aria-label="Illustration: a quoted passage with its page address, judged by the AI judge"><span class="how__k">Max temperature 150 F · AI-judged</span><span class="how__quote">“SYN-CST-0820 operating range -20 to 180 F.”</span><span class="mono how__dim">colson.example/casters/syn-cst-0820</span></div></li>
       </ol>
     </div>
   </section>
@@ -150,20 +152,21 @@
     </div>
   </section>
 
-  <section class="section ground-surface" id="faq" aria-labelledby="faq-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+  <section class="section ground-surface" id="faq" aria-labelledby="faq-h" style="--hm: 2" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="section-head"><h2 id="faq-h">Questions about the audit</h2></div>
       <div class="grid fill">
         <div class="faq span-6">
           <div class="faq__item"><h3>What the audit measures</h3><p>Whether an AI, reading only your site, recommends a part that meets the buyer’s specs and cites a passage that says so. Each starting page gets its own score.</p></div>
           <div class="faq__item"><h3>What the audit doesn’t measure</h3><p>Live rankings in ChatGPT or other assistants, traffic and sales. This is a controlled test on a snapshot of your public pages.</p></div>
-          <div class="faq__item"><h3>Why an audit takes about 5 minutes</h3><p>Free AI tiers allow about 15 requests a minute, and one audit makes 24 answer calls before the checking starts.</p></div>
+          <div class="faq__item"><h3>Why an audit takes about <span data-limit="minutes">5</span> minutes</h3><p>Free AI tiers allow about <span data-limit="perMinute">15</span> requests a minute, and one audit makes <span data-limit="answerCalls">24</span> answer calls before the checking starts.</p></div>
           <div class="faq__item"><h3>Why audit scores change between runs</h3><p>An audit is one snapshot of AI behavior. The AI is not fully consistent, so scores vary between runs.</p></div>
         </div>
         <div class="faq span-6">
-          <div class="faq__item"><h3>How many audits you can run</h3><p>One a day per visitor, and 10 a day across the site, because it runs on free AI tiers. An audit’s full results are cached for 7 days, and a small score summary is kept so later audits can be compared.</p></div>
-          <div class="faq__item"><h3>What Partcite keeps about an audit</h3><p>We keep the site address, its questions and its scores so later audits can be compared. Your IP address is kept two days, only to limit audits. We publish only quoted excerpts. Free-tier AI providers may use the text we send them.</p></div>
+          <div class="faq__item"><h3>How many audits you can run</h3><p>One a day per visitor, and <span data-limit="dailyGlobal">10</span> a day across the site, because it runs on free AI tiers. An audit’s full results are cached for <span data-limit="cacheDays">7</span> days, and a small score summary is kept so later audits can be compared.</p></div>
+          <div class="faq__item"><h3>What Partcite keeps about an audit</h3><p>We keep the site address, its questions and its scores so later audits can be compared. Your IP address is kept <span data-limit="ipDays">2</span> days, only to limit audits. We publish only quoted excerpts. Free-tier AI providers may use the text we send them.</p></div>
           <div class="faq__item"><h3>What “not checked” means in an audit</h3><p>The judge model was unavailable. Those runs are left out of the scores and counted on their own.</p></div>
+          <div class="faq__item"><h3>Which catalogs the audit fits</h3><p>Partcite was built and tested on caster and wheel catalogs. Other parts catalogs go through the same steps, but a few rules are tuned for casters, like which links are read first and which spec differences count as minor, so results there are less tested.</p></div>
         </div>
       </div>
     </div>
@@ -174,7 +177,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Audit your own catalog</h2><p class="t-lead">About 5 minutes, free, no account.</p></div>
+        <div><h2 id="close-h">Audit your own catalog</h2><p class="t-lead">About <span data-limit="minutes">5</span> minutes, free, no account.</p></div>
         <a class="btn btn--primary" href="#audit-form">Run an audit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Partcite</p>
@@ -188,7 +191,7 @@
         <div class="span-3 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Partcite</span>
+        <span>&copy; Partcite</span>
         <span class="mono" id="footer-models">Answer model synthetic-answer-model · judge synthetic-judge-model · prompt synthetic-v0</span>
       </div>
     </div>

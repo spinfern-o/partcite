@@ -46,7 +46,7 @@ test.describe('form', () => {
     expect(new URL(calls[0].url).pathname).toBe('/api/snapshot');
     expect(calls[0].body.website).toBe('https://colson.com/');
     expect(calls[0].body.start_urls).toBeUndefined();
-    expect(all.filter(u => /localhost:5001|\/submit/.test(u))).toEqual([]);
+    expect(all.filter(u => !u.startsWith(new URL(baseURL).origin + '/') || /\/submit/.test(u))).toEqual([]);
   });
 
   test('with a second page, start_urls holds both', async ({ page }) => {
@@ -73,7 +73,7 @@ test.describe('form', () => {
     expect(calls[0].body.start_urls).toEqual(['https://colson.com/', 'https://www.colson.com/casters']);
   });
 
-  test('the form posts nowhere but /api (no native submit, no localhost:5001)', async ({ page }) => {
+  test('the form posts nowhere but /api (no native submit, no other host or port)', async ({ page, baseURL }) => {
     const urls = [];
     page.on('request', r => urls.push(r.url()));
     await mockApi(page, { snapshot: () => json(422, {}) });
@@ -81,6 +81,6 @@ test.describe('form', () => {
     await page.fill('#site', 'colson.com');
     await page.press('#site', 'Enter');
     await expect(page.locator('#audit[data-view="unreadable"]')).toBeVisible();
-    expect(urls.filter(u => !u.startsWith('http://127.0.0.1:4791/') || /\/submit/.test(u))).toEqual([]);
+    expect(urls.filter(u => !u.startsWith(new URL(baseURL).origin + '/') || /\/submit/.test(u))).toEqual([]);
   });
 });

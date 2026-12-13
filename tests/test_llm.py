@@ -83,3 +83,10 @@ def test_non_object_json_is_parse_error():
         r = ask("groq", "m", "p", "v", client=FakeGroq(raw))
         assert r["status"] == "parse_error" and r["error"] == "not a JSON object"
         assert r["parsed"] is None and r["raw"] == raw
+
+
+def test_gemini_sdk_makes_one_attempt(monkeypatch):  # D44: an SDK retry could exceed the 60 s rule
+    from backend.audit.llm import _make_client
+
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
+    assert _make_client("gemini")._api_client._http_options.retry_options.attempts == 1

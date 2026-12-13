@@ -7,7 +7,8 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from backend.audit.llm import ask
 from backend.audit.run import answer_question
-from backend.audit.store import RETRY_AFTER_S, install, RATE_LIMIT, answer_key, safe_id, get_store, ident, key, rate_limited
+from backend.audit.store import BUSY, RETRY_AFTER_S, counted, install, RATE_LIMIT, answer_key, safe_id, get_store, ident, key, provider_busy, \
+    rate_limited
 
 STORE = None  # tests inject; otherwise get_store()
 
@@ -33,9 +34,10 @@ def answer():
         if q is None or not sp:
             return jsonify({"error": "unknown question or start page"}), 400
         page = next((p for p in pages if p["url"] == sp["url"]), None)
-        run = answer_question(q, page["id"] if page else None, pages, ask=ask, start=start)
+        run = answer_question(q, page["id"] if page else None, pages, ask=counted(ask, store), start=start)
         if run["status"] == "api_error" and run["visited"]:  # the provider call failed (no call: a saved errored run)
             body, code = rate_limited("answer") if RATE_LIMIT.search(run["error"] or "") else \
+                provider_busy("answer") if BUSY.search(run["error"] or "") else \
                 ({"error": "provider failed", "step": "answer", "retry_after": RETRY_AFTER_S}, 502)
             return jsonify(body), code  # not cached: retry resumes here; a parse_error is a saved run the audit scores
         store.put(answer_key(*ids, qid, start), run)

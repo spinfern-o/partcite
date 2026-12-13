@@ -5,6 +5,7 @@ from backend.audit.units import normalize_sku, to_base_unit
 
 _VERDICT_OK = {"clarify": "correct_clarify", "no_match": "correct_no_match"}
 # owner decisions D2/D5 (2026-12-11)
+# shortcut: caster/wheel vocabulary, tested on Colson only; move to per-industry config when a second industry is planned
 FIXED_VALUE_FIELDS = {"product_type", "caster_type"}
 RATING_FIELDS = {"load_capacity", "capacity", "max_temperature"}
 _OP_WORDS = {"eq": "", "gte": "at least ", "lte": "at most "}

@@ -53,6 +53,12 @@ With no SKUs, HTTP 200:
 {"questions": [{"id": "q1", "text": "I need a swivel caster with an 8 in wheel that holds at least 400 lb."}]}
 ```
 
+When the verified catalog gives no question to ask (for example every SKU states only a part number, product type or rating), HTTP 200 with no AI call and nothing cached:
+
+```json
+{"questions": [], "message": "too few specs found, not auditable"}
+```
+
 ### POST /api/answer
 
 Request `{question_id, start}` where `start` is `"A"` or `"B"`. Response `{run}`, ungraded: Run fields as below, but each claim is the answer model's raw claim (`field`, `value`, `unit`, `page_id`, `passage_id`, `quote`) with no `status`. Clients read only `status` and `error` from it. Only `/api/grade` returns contract claims, and it grades only ungraded runs; a graded run is never graded again.
@@ -81,11 +87,13 @@ Response `{results}`, the Results object below (shortened here).
 | 400 | `{"error": "site, date, question_id and start (A or B) required"}` or `{"error": "unknown question or start page"}` | `/api/answer` is missing a field, or names a question or start page this audit doesn't have |
 | 400 | `{"error": "run snapshot first"}`, `{"error": "run catalog first"}`, `{"error": "run snapshot, catalog and questions first"}` or `{"error": "run answer first", "missing": ["<question_id>:<A|B>"]}` | a step called before the step it needs (`run catalog first` also when the catalog has 0 SKUs) |
 | 502 | `{"error": "provider rate limit, retry shortly", "step": "<catalog|questions|answer|grade>", "retry_after": 60}` | a provider rate limit; `retry_after` is whole seconds, currently always 60. Finished AI calls of the step are kept; send the same request again after `retry_after` |
+| 502 | `{"error": "provider busy, retry shortly", "step": "<catalog|questions|answer>", "retry_after": 60}` | AI provider overloaded (HTTP 503); nothing new is cached, finished AI calls of the step are kept. Send the same request again after `retry_after` (clients may wait longer). A judge 503 in `/api/grade` stays `not_checked` |
 | 200 | body with `"message": "0 SKUs found, not auditable"` | no SKUs |
+| 200 | body with `"message": "too few specs found, not auditable"` | SKUs found, but no question can be built from their specs |
 | 502 | `{"error": "<provider message>", "step": "<snapshot|catalog|questions|answer|grade>"}` | provider failure |
-| 502 | `{"error": "provider failed", "step": "catalog", "retry_after": 60}` or `{"error": "no valid questions drafted", "step": "questions", "retry_after": 60}` | a catalog batch failed (timeout, server error or unreadable reply), or question drafting returned nothing usable; nothing is cached for the step (finished catalog batches are kept), send the same request again after `retry_after` |
+| 502 | `{"error": "provider failed", "step": "catalog", "retry_after": 60}` | a catalog batch failed (timeout, server error or unreadable reply); nothing is cached for the step (finished catalog batches are kept), send the same request again after `retry_after` |
 
-Quota (1 new audit per visitor per day, plus a global daily cap) is counted at `/api/snapshot`. A 422 gives it back, so an unreadable or mistyped site doesn't use up the day. An audit that got past the crawl counts, including one with 0 SKUs.
+Quota (1 new audit per visitor per day, plus a global daily cap) is counted at `/api/snapshot`. A 422 gives it back, so an unreadable or mistyped site doesn't use up the day. An audit that got past the crawl counts, including one with 0 SKUs or too few specs.
 
 ```json
 {"error": "daily free limit reached, try tomorrow", "scope": "visitor"}

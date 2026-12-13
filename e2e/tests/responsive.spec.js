@@ -4,7 +4,8 @@ const { view, mockApi, startAudit, json } = require('./helpers');
 const WIDTHS = [1440, 1280, 375];
 const PAGES = [['landing', '/index.html', null], ['seeded-failure', '/index.html?demo=seeded-failure', null],
   ['progress', '/index.html?state=progress', 'progress'], ['unreadable', '/index.html?state=unreadable', 'unreadable'],
-  ['no-skus', '/index.html?state=no-skus', 'no-skus'], ['limit', '/index.html?state=limit', 'limit'],
+  ['no-skus', '/index.html?state=no-skus', 'no-skus'], ['no-questions', '/index.html?state=no-questions', 'no-questions'],
+  ['limit', '/index.html?state=limit', 'limit'],
   ['provider', null, 'provider'], ['done', '/index.html?state=done', 'done']];
 
 for (const w of WIDTHS) for (const [name, url, v] of PAGES) {

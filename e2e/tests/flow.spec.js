@@ -116,6 +116,14 @@ test.describe('errors', () => {
     expect(steps(calls)).toEqual(['snapshot', 'catalog']);
   });
 
+  test('questions [] shows no-questions and stops (D40)', async ({ page }) => {
+    const calls = await mockApi(page, { questions: () => ok({ questions: [], message: 'too few specs found, not auditable' }) });
+    await startAudit(page);
+    await expect(view(page, 'no-questions')).toBeVisible();
+    await expect(page.locator('#audit-h')).toHaveText('too few specs found, not auditable');
+    expect(steps(calls)).toEqual(['snapshot', 'catalog', 'questions']);
+  });
+
   test('400 "run snapshot first" shows the error view and does not loop', async ({ page }) => {
     const calls = await mockApi(page, { catalog: () => json(400, { error: 'run snapshot first' }) });
     await startAudit(page);
@@ -201,5 +209,69 @@ test.describe('review fixes', () => {
     await expect(page.locator('#ticks .audit-now')).toContainText('Find part numbers');
     await expect(page.locator('#ticks .cached-starts')).toHaveCount(0);
     g.open();
+  });
+});
+
+test.describe('error copy', () => {
+  test('a non-JSON 500 on the snapshot: no dangling "with:", and no AI headline', async ({ page }) => {
+    await mockApi(page, { snapshot: () => json(500, undefined) });
+    await startAudit(page);
+    await expect(view(page, 'provider')).toBeVisible();
+    await expect(page.locator('#audit-h')).not.toContainText('AI');
+    const text = await page.locator('#audit .state p').first().textContent();
+    expect(text).toContain('It stopped at “Read the site”.');
+    expect(text).not.toContain('with:');
+  });
+
+  test('a failure with a message keeps the "with:" clause and the AI headline', async ({ page }) => {
+    await mockApi(page, { questions: () => json(502, { error: 'answer provider unavailable', step: 'questions' }) });
+    await startAudit(page);
+    await expect(page.locator('#audit-h')).toHaveText('The AI provider failed');
+    await expect(page.locator('#audit')).toContainText('It stopped at “Write questions” with: answer provider unavailable.');
+  });
+});
+
+test.describe('provider busy', () => {   // D44: a 503 waits longer and retries up to 8 times
+  const busy = (retry_after = 1) => ({ status: 502, body: { error: 'provider busy, retry shortly', step: 'answer', retry_after } });
+
+  test('two busy 502s back off x1 then x2, repeat the same request, then the report renders', async ({ page }) => {
+    const calls = await mockApi(page, { answer: (b, n) => (n <= 2 ? busy() : ok({ run: { question_id: b.question_id, start: b.start, status: 'ok' } })) });
+    await startAudit(page);
+    await expect(page.locator('#ticks .note')).toContainText('The AI provider is busy. Finished steps are saved. Retrying in 1 s (retry 1 of 8)');
+    await expect(page.locator('#ticks .note')).toContainText('Retrying in 2 s (retry 2 of 8)');
+    await expect(page.locator('#report-h')).toContainText('Report for mock.example');
+    const ans = calls.filter(c => c.step === 'answer');
+    expect(ans.length).toBe(8);
+    expect(ans[1].body).toEqual(ans[0].body);
+    expect(ans[2].body).toEqual(ans[0].body);
+    expect(ans[0].body).toMatchObject({ question_id: 'q1', start: 'A' });
+  });
+
+  test('8 busy retries give the busy view with same-day resume copy; Retry resumes without re-asking finished answers', async ({ page }) => {
+    await page.clock.install();
+    let fails = 0;
+    const calls = await mockApi(page, { answer: b => {
+      if (b.question_id === 'q2' && b.start === 'A' && fails < 9) { fails++; return busy(60); }
+      return ok({ run: { question_id: b.question_id, start: b.start, status: 'ok' } });
+    } });
+    await startAudit(page);
+    for (let k = 1; k <= 8; k++) {
+      await expect(page.locator('#ticks .note')).toContainText(`(retry ${k} of 8)`);
+      await page.clock.fastForward('05:00');   // every wait is at most 5 x 60 s
+    }
+    await expect(view(page, 'provider')).toBeVisible();
+    await expect(page.locator('#audit-h')).toHaveText('The AI provider is busy');
+    await expect(page.locator('#audit')).toContainText('We retried “Ask the AI” for 32 minutes.');
+    await expect(page.locator('#audit')).toContainText('midnight Pacific time');
+    await expect(page.locator('.state__kept')).toContainText('2 of 6 answers kept');
+    const q2a = () => calls.filter(c => c.step === 'answer' && c.body.question_id === 'q2' && c.body.start === 'A').length;
+    expect(q2a()).toBe(9);
+    await page.getByRole('button', { name: 'Retry this step' }).click();
+    await expect(page.locator('#report-h')).toContainText('Report for mock.example');
+    const ans = calls.filter(c => c.step === 'answer').map(c => `${c.body.question_id}:${c.body.start}`);
+    expect(ans.filter(k => k === 'q1:A').length).toBe(1);
+    expect(ans.filter(k => k === 'q1:B').length).toBe(1);
+    expect(q2a()).toBe(10);
+    for (const s of ['snapshot', 'catalog', 'questions']) expect(count(calls, s)).toBe(1);
   });
 });

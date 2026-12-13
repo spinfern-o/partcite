@@ -8,7 +8,7 @@ from flask_cors import CORS
 from backend.audit.judge import judge_claim
 from backend.audit.llm import GEMINI_MODEL, GROQ_MODEL, ask
 from backend.audit.run import PROMPT_VERSION, grade
-from backend.audit.store import BAD, answer_key, catalog_hash, get_store, ident, install, key, rate_limited, replay
+from backend.audit.store import BAD, answer_key, catalog_hash, counted, get_store, ident, install, key, rate_limited, replay
 from backend.audit.summary import _correct, summarize
 
 STORE = None  # tests inject; otherwise get_store()
@@ -49,7 +49,7 @@ def grade_all():
     missing = [f"{q}:{s}" for (q, s), r in runs.items() if r is None]
     if missing:
         return jsonify({"error": "run answer first", "missing": missing}), 400
-    wrapped, st = replay(ask, store, key(*ids, "grade:call"))
+    wrapped, st = replay(counted(ask, store), store, key(*ids, "grade:call"))  # counted only: a judge 503 stays not_checked (D26)
     graded = grade(qs, list(runs.values()), cat, pages, judge=lambda c, t: judge_claim(c, t, ask=wrapped))
     if st["hit"]:  # D26: a judge rate limit is a 502, never a cached not_checked
         body, code = rate_limited("grade")

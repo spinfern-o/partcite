@@ -41,7 +41,9 @@ def _page_texts(p):
 
 
 def _rec_ok(s):
-    return isinstance(s, dict) and isinstance(s.get("sku"), str) and s["sku"].strip() and isinstance(s.get("fields"), dict)
+    # D39: a SKU starts with an ASCII letter or digit; option codes like "★-4SL-SEC" or "-4SL" are not SKUs
+    return isinstance(s, dict) and isinstance(s.get("sku"), str) and s["sku"].strip()[:1].isascii() \
+        and s["sku"].strip()[:1].isalnum() and isinstance(s.get("fields"), dict)
 
 
 def draft_catalog(pages: list[dict], ask=ask) -> dict:

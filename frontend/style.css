@@ -218,12 +218,19 @@ h2 .muted { font-style: italic; }
   main > section.section:not(.hero), footer.closing { height: auto; min-height: calc(var(--hm, var(--h, 1)) * 100lvh); }
   main > section.section:not(.hero) > .wrap, footer.closing > .wrap { height: auto; }
   .how__ui { min-height: 120px; }
+  .how > .card { gap: var(--s-2); }   /* the four stacked cards hold two phone screens (--hm: 2) */
+  /* the FAQ's two screens: what they leave goes between its two columns, not above the footer */
+  main > #faq > .wrap > .fill { flex: 1 0 auto; align-content: space-between; }
 }
 
 /* the footer wordmark: the serif's tall capitals need more than the kit's .86 leading, or the P is clipped */
-.close__word { line-height: 1.1; padding-top: .04em; }
-/* triptych at desktop: headline and form start on one line, a fixed way down the collage */
-@media (min-width: 1024px) {
+.close__word { line-height: 1.1; padding-top: .04em; margin-bottom: .12em; }   /* .12em: the glyphs hang ~20px under the box */
+/* short viewports: the footer grows past the screen and stacks the wordmark above the links, never under them */
+footer.closing { height: auto; min-height: 100svh; }
+footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
+/* triptych at desktop: headline and form start on one line, a fixed way down the collage
+   (from 1280 only: from 1024 to 1279 the kit stacks them in a split, where the offset would count twice) */
+@media (min-width: 1280px) {
   .hero--triptych .hero__grid > :first-child, .hero--triptych .hero__cta { align-self: start; margin-top: clamp(96px, 18vh, 200px); }
 }
 @media (max-width: 639px) { .how__extra { display: none; } }
@@ -233,3 +240,20 @@ h2 .muted { font-style: italic; }
 .ev__col, .run { min-width: 0; }
 .run a.link, .visited a { overflow-wrap: anywhere; word-break: break-all; }
 
+
+/* short screens (900x700, 1024x700, 1280x720): the stacked hero, the method cards and the FAQ grow past the
+   screen rather than lay their last rows over the next section (the kit's phone pattern). From 1024 the
+   hero keeps its fixed screen: its collage is height: 100% of it */
+@media (max-width: 1023px) {
+  main > .hero { height: auto; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; }
+  main > .hero > .wrap { height: auto; }
+}
+/* stacked at tablet width, the collage's pieces grow with its width (cqw), so its height must too, or they spill onto the form */
+@media (min-width: 640px) and (max-width: 1023px) { .hero--triptych .ly-collage { flex: none; aspect-ratio: 3 / 2; } }
+@media (min-width: 640px) {
+  #how, #faq { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  #how > .wrap, #faq > .wrap { flex: 1 0 auto; height: auto; }
+  #how > .wrap > .fill, #faq > .wrap > .fill { flex: 1 0 auto; }
+}
+/* "Run an audit" links land the form where every heading lands: --hgap under the sticky header */
+#audit-form { scroll-margin-top: calc(var(--nav) + var(--hgap)); }

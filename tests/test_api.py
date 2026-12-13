@@ -430,3 +430,67 @@ def test_keepalive(monkeypatch):
     s = MemoryStore(); monkeypatch.setattr(K, "STORE", s)
     r = K.app.test_client().get("/api/keepalive")
     assert r.status_code == 200 and r.json == {"ok": True} and s.d["keepalive"] == 1
+
+
+def test_questions_zero_specs_is_200_not_auditable(st, monkeypatch):  # D40
+    seed(st); st.d.pop(key(SITE, DATE, "questions"))
+    rating_only = {"skus": [{"sku": "ABC-100", "product_type": "caster", "fields": {
+        "part_number": {"value": "ABC-100", "unit": None, "page_id": "page_001", "passage_id": "pa"},
+        "load_capacity": {"value": 400, "unit": "lb", "page_id": "page_002", "passage_id": "pb"}}}]}
+    st.put(key(SITE, DATE, "catalog"), rating_only)
+    ask = counting({"questions": []})
+    monkeypatch.setattr(Q, "ask", ask)
+    r = post(Q)
+    assert r.status_code == 200 and r.json == {"questions": [], "message": "too few specs found, not auditable"}
+    assert ask.n == 0 and st.get(key(SITE, DATE, "questions")) is None and st.get(f"questions:{SITE}") is None
+
+
+BUSY_BODY = lambda step: {"error": "provider busy, retry shortly", "step": step, "retry_after": 60}  # noqa: E731
+
+
+def test_answer_503_is_busy_and_counted(st, monkeypatch):  # D44, D45
+    seed(st)
+    monkeypatch.setattr(S, "utc_hour", lambda: "2026-12-12T07")
+    monkeypatch.setattr(A, "ask", counting(None, "api_error", "ServerError: 503 UNAVAILABLE. The model is overloaded."))
+    r = post(A, question_id="q_1", start="A")
+    assert (r.status_code, r.json) == (502, BUSY_BODY("answer"))
+    assert st.get(answer_key(SITE, DATE, "q_1", "A")) is None
+    assert st.get("calls:2026-12-12T07:answer_v2:503") == 1
+    monkeypatch.setattr(A, "ask", counting(None, "api_error", "504 DEADLINE_EXCEEDED"))
+    r = post(A, question_id="q_1", start="A")
+    assert (r.status_code, r.json) == (502, {"error": "provider failed", "step": "answer", "retry_after": 60})
+    assert st.get("calls:2026-12-12T07:answer_v2:504") == 1
+    monkeypatch.setattr(A, "ask", counting(None, "api_error", "429 RESOURCE_EXHAUSTED"))
+    r = post(A, question_id="q_1", start="A")
+    assert (r.status_code, r.json) == S.rate_limited("answer")[::-1] and st.get(answer_key(SITE, DATE, "q_1", "A")) is None
+
+
+def test_catalog_503_busy_then_ok_batches_replayed(st, monkeypatch):
+    seed(st); st.d.pop(key(SITE, DATE, "catalog"))
+    big = [{"id": f"page_{i:03d}", "url": f"https://x.test/{i}", "title": "t", "links": [],
+            "passages": [{"id": "pa", "text": "ABC-100 swivel caster, 8 in wheel."}, {"id": f"pf{i}", "text": "x" * 9000}]} for i in range(3)]
+    st.put(key(SITE, DATE, "pages"), big)
+    replies = iter([{"status": "ok", "parsed": {"skus": []}}, {"status": "api_error", "error": "503 UNAVAILABLE", "parsed": None},
+                    {"status": "ok", "parsed": {"skus": CAT["skus"]}}, {"status": "ok", "parsed": {"skus": []}}])
+    n = [0]
+    monkeypatch.setattr(C, "ask", lambda *a: n.__setitem__(0, n[0] + 1) or next(replies))
+    r = post(C)
+    assert (r.status_code, r.json) == (502, BUSY_BODY("catalog")) and n[0] == 2
+    assert st.get(key(SITE, DATE, "catalog")) is None and st.get(key(SITE, DATE, "catalog:call:1")) is None
+    assert post(C).json == {"skus_count": 1} and n[0] == 4  # batch 1 replayed
+
+
+def test_questions_503_is_busy_nothing_cached(st, monkeypatch):
+    seed(st); st.d.pop(key(SITE, DATE, "questions"))
+    monkeypatch.setattr(Q, "ask", counting(None, "api_error", "503 UNAVAILABLE"))
+    r = post(Q)
+    assert (r.status_code, r.json) == (502, BUSY_BODY("questions"))
+    assert st.get(key(SITE, DATE, "questions")) is None and st.get(f"questions:{SITE}") is None
+
+
+def test_grade_calls_are_counted(st, monkeypatch):  # judge 503 stays not_checked (D26); counting only
+    judge_setup(st, monkeypatch)
+    monkeypatch.setattr(S, "utc_hour", lambda: "2026-12-12T07")
+    monkeypatch.setattr(G, "ask", counting(None, "api_error", "503"))
+    post(G)
+    assert st.get("calls:2026-12-12T07:judge_v1:503") == 1

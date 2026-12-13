@@ -13,12 +13,16 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-USER_AGENT = "Partcite/1.0 (+https://getpartcite.vercel.app)"
+SITE_URL = "https://getpartcite.vercel.app"  # the one place the host lives (frontend canonical/og:url must match; tested)
+USER_AGENT = f"Partcite/1.0 (+{SITE_URL})"
+CRAWL_SECONDS = 45  # crawl budget; api/snapshot.py uses it, and it is part of the 60 s request rule (see llm.REQUEST_BUDGET_S)
 START_WORDS = {"product", "products", "catalog", "selection", "guide", "series"}
+# shortcut: caster/wheel vocabulary, tested on Colson only; move to per-industry config when a second industry is planned
 PRODUCT_WORDS = {"caster", "casters", "wheel", "wheels", "product", "products", "series",
                  "sku", "part", "parts", "model", "models", "spec", "specs"}
 JUNK_WORDS = {"about", "contact", "careers", "news", "blog", "login", "cart", "search",
               "privacy", "terms"}
+START_JUNK = {"new", "press"}  # never a start page ("New Products" is a news list); whole words only, not "Newark"
 _robots_cache = {}
 FETCH_S, ROBOTS_S, DNS_S = 10, 5, 3  # total deadline per page fetch (all redirect hops), per robots fetch, per DNS lookup
 PAGE_S = FETCH_S + ROBOTS_S  # worst case for one page: the crawl starts no page with less budget left
@@ -183,7 +187,7 @@ def compute_hash(passages):
     combined_text = "\n".join(p["text"] for p in passages)
     return hashlib.sha256(combined_text.encode('utf-8')).hexdigest()
 
-def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=60.0,
+def snapshot(start_urls, max_pages=40, max_hops=3, max_seconds=CRAWL_SECONDS,
              fetch=fetch_html, robots=None, clock=time.monotonic, backup=False):
     start = clock()
     pages = []
@@ -278,7 +282,9 @@ def pick_start_pages(entered_url, pages):
     for p in sorted(pages, key=lambda p: p["id"]):
         if p["url"] == entered or p["url"] not in anchors:
             continue
+        if (JUNK_WORDS | START_JUNK) & set(re.findall(r"[a-z0-9]+", f"{anchors[p['url']]} {urlparse(p['url']).path}".lower())):
+            continue
         words = set(f"{anchors[p['url']]} {p['title']}".lower().split())
-        if len(words & START_WORDS) > best_score:
-            best, best_score = p["url"], len(words & START_WORDS)
+        if len(words & (START_WORDS | PRODUCT_WORDS)) > best_score:
+            best, best_score = p["url"], len(words & (START_WORDS | PRODUCT_WORDS))
     return [entered] + ([best] if best else [])

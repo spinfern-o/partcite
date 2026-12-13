@@ -5,6 +5,8 @@ import re
 
 GEMINI_MODEL = "gemini-3.1-flash-lite"  # answers/drafts
 GROQ_MODEL = "openai/gpt-oss-120b"  # judge
+REQUEST_BUDGET_S = 60  # hard limit for one serverless request
+PROVIDER_TIMEOUT_S = 30  # one AI call; store.CALL_BUDGET_S + this must stay under REQUEST_BUDGET_S (tested)
 
 
 def _make_client(provider):
@@ -16,10 +18,12 @@ def _make_client(provider):
         from google.genai import types
 
         # timeout is in milliseconds; keeps every request under the 60 s rule
-        return genai.Client(http_options=types.HttpOptions(timeout=30000))
+        # one attempt: an SDK retry could exceed the 60 s rule; the browser backs off instead
+        return genai.Client(http_options=types.HttpOptions(timeout=PROVIDER_TIMEOUT_S * 1000,
+                                                           retry_options=types.HttpRetryOptions(attempts=1)))
     from groq import Groq
 
-    return Groq(timeout=30, max_retries=0)  # reads GROQ_API_KEY
+    return Groq(timeout=PROVIDER_TIMEOUT_S, max_retries=0)  # reads GROQ_API_KEY
 
 
 def _call(provider, client, model, prompt):
