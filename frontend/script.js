@@ -335,6 +335,7 @@ function renderResults(r, live) {
           ${sides.map(s => `<p class="tile-m__val"><span class="muted">${s}</span> ${frac(r.summary[s][k])}</p>`).join('')}</div>`).join('')}
       </div>
       <p class="paired">${hasB ? `Paired by question, ${lab('A')} against ${lab('B')}: <b>${r.paired.wins} won</b>, <b>${r.paired.ties} tied</b>, <b>${r.paired.losses} lost</b>.` : 'Paired results need two starting pages.'}</p>
+      ${r.questions.length < LIMITS.questions ? `<p class="note">Only ${r.questions.length} of ${LIMITS.questions} questions could be built. We ask a question only when the specs we verified on your pages decide its right answer. A part whose specs we couldn’t verify might fit a question, and then we can’t say which parts fit it, or that none does.</p>` : ''}
       ${sides.some(s => r.summary[s].not_checked_runs) ? `<p class="note">${sides.filter(s => r.summary[s].not_checked_runs).map(s => `${lab(s)}: ${r.summary[s].not_checked_runs} run${r.summary[s].not_checked_runs === 1 ? '' : 's'} not checked`).join(' · ')}. The judge model was unavailable, so those runs are left out of the scores.</p>` : ''}
     </div>`;
 

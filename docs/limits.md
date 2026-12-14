@@ -6,7 +6,7 @@ Rows marked **UNOFFICIAL** come from forum or third-party posts and must be conf
 ## Model choices
 
 - Gemini (draft/answer): `gemini-3.1-flash-lite`. Free of charge per https://aistudio.google.com/docs/pricing; Flash-Lite is the cheapest quota class.
-- Groq (judge): `openai/gpt-oss-120b` (owner decision 2026-12-11, replaces llama-3.3-70b-versatile). Listed in https://console.groq.com/docs/models and https://console.groq.com/docs/rate-limits (Developer-plan row: 30 RPM, 1K RPD, 8K TPM, 200K TPD).
+- Groq (judge): `openai/gpt-oss-120b` (owner decision 2026-12-11, replaces llama-3.3-70b-versatile). Listed in https://console.groq.com/docs/models and https://console.groq.com/docs/rate-limits (Developer-plan row on 2026-12-11: 30 RPM, 1K RPD, 8K TPM, 200K TPD; on 2026-12-14: 10 RPM, 100 RPD, 8K TPM, 200K TPD, see D84 below).
 
 ## Gemini (free tier)
 
@@ -26,8 +26,9 @@ Rows marked **UNOFFICIAL** come from forum or third-party posts and must be conf
 |---|---|---|---|
 | Today's figure | 1,000 RPD, 200,000 TPD, 30 RPM, 8,000 TPM | owner-supplied notes (/Users/larrywang/Downloads/google_and_groq_api_free_limits.txt), 2026-12-11, unverified (no URLs); matches Developer-plan row at https://console.groq.com/docs/rate-limits (that page does not label free-plan values) | 2026-12-11 |
 | Planning figure | **100 RPD** from 2026-12-14 (notes: "reducing certain per-model daily caps to 100 RPD"; not confirmed this applies to this model, so plan for it) | owner-supplied notes (/Users/larrywang/Downloads/google_and_groq_api_free_limits.txt), 2026-12-11, unverified (no URLs) | 2026-12-11 |
+| Docs page, 2026-12-14 | **10 RPM, 100 RPD**, 8,000 TPM, 200,000 TPD. Docs page, not header-confirmed. The page says "the limits shown below are the base limits for the Developer plan", has Free Plan and Developer Plan tabs, and gives no announcement or date | https://console.groq.com/docs/rate-limits | 2026-12-14 |
 | Reset | Rolling, response-header tracked | owner-supplied notes (/Users/larrywang/Downloads/google_and_groq_api_free_limits.txt), 2026-12-11, unverified (no URLs) | 2026-12-11 |
-| Judge call size | One claim + one passage must fit well under 8,000 TPM (aim under ~1,500 tokens per call incl. output). At 30 RPM that is the binding per-minute limit, so pace judge calls. | derived | n/a |
+| Judge call size | One claim + one passage must fit well under 8,000 TPM (aim under ~1,500 tokens per call incl. output). At 10 RPM (docs page, 2026-12-14) one audit's 10 judge calls (MAX_JUDGE) fill one minute. Judge calls are not paced: a 429 makes /api/grade return 502 and the browser resends after retry_after, resuming at the first unsaved call (D26, D84). | derived | n/a |
 | TPD check | 200,000 TPD / 100 RPD = 2,000 tokens per call average at the planning cap | derived | n/a |
 
 ## Vercel Hobby
@@ -58,7 +59,7 @@ Assumptions (ours, not sourced):
 - A PDF page costs at most one page of extraction text: `PDF_CHARS = 5000` from its first `PDF_PAGES = 10` pages (pdf.py, D47), so this math is unchanged.
 - `question_calls = 12`: ASSUMPTION, one Gemini call per held-out question.
 - `est_judge_calls = 10` (given), Groq only.
-- `gemini_RPD = 500` (CONFIRMED by probe 2026-12-11). `groq_RPD = 100` (planning figure for the announced 2026-12-14 cut; measured today: 1,000, rolling).
+- `gemini_RPD = 500` (CONFIRMED by probe 2026-12-11). `groq_RPD = 100` (planning figure for the announced 2026-12-14 cut; measured 2026-12-11: 1,000, rolling; Groq's docs page shows 100 on 2026-12-14, not header-confirmed).
 
 ```
 calls_per_audit        = 24 + 8 + 12 + 10 = 54      (all providers)
@@ -158,3 +159,10 @@ Real per-audit cost: extraction takes about 10 Gemini calls for 29 pages at 15,0
 
 ### D72 dev check: answer_v3 (2026-12-13, 4 Gemini calls, 0 Groq)
 - t9c q_1–q_4 from start A (page_001): all 4 replies parsed, all carry `answer` (103–249 chars), claims structure valid; no 503. q_3/q_4 drifted recommend/claims vs the saved v2 runs (run-to-run variance, accepted 2026-12-12). answer_v3 ships.
+
+### Groq docs page change, D84 (2026-12-14, 0 live calls)
+- Groq's rate-limits page (https://console.groq.com/docs/rate-limits) now lists `openai/gpt-oss-120b` at 10 RPM, 100 RPD, 8K TPM, 200K TPD. Docs page, not header-confirmed. On 2026-12-11 the same page said 30 RPM, 1K RPD, and the probe measured 30 RPM and 1,000 RPD on our key.
+- Headers can't confirm RPM: per that page, `x-ratelimit-*-requests` always means RPD and `x-ratelimit-*-tokens` means TPM. RPM shows only on the console limits page (https://console.groq.com/settings/limits) or in a 429 message.
+- Cap: floor(min(500/44, 100/10)) = floor(min(11.36, 10)) = 10. The published cap stays **10**; Groq is the binding limit again.
+- 10 RPM: one audit makes at most 10 judge calls, so on its own it fits one minute. The four saved live Colson audits made 0, 2, 0 and 0 judge calls; code settled every other claim. If two audits grade in the same minute, the later one gets a 429: /api/grade returns 502 "provider rate limit, retry shortly", and the browser waits 60 s, up to 3 times, then resumes at the first unsaved judge call. Nothing is cached as `not_checked` (D26). No pacing.
+- 100 RPD is rolling, while the site cap resets at midnight Pacific. At the cap the worst case is 10 audits x 10 judge calls = 100, the whole daily limit, which leaves no room for audits on both sides of midnight or for dev calls on the same key. A daily 429 gives the same 502; after 3 retries the page shows the provider error with Retry, which works once the rolling window frees. Watch the D45 counters `calls:*:judge_v1:429`.

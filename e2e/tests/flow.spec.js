@@ -275,3 +275,18 @@ test.describe('provider busy', () => {   // D44: a 503 waits longer and retries 
     for (const s of ['snapshot', 'catalog', 'questions']) expect(count(calls, s)).toBe(1);
   });
 });
+
+// D85: a catalog whose verified specs settle fewer questions than LIMITS.questions; the report says how many and why
+test('fewer questions than the limit: the report says so (D85)', async ({ page }) => {
+  await mockApi(page, {}, { qs: questions(2) });
+  await startAudit(page);
+  await expect(page.locator('#rows .qrow')).toHaveCount(2);
+  await expect(page.locator('#overview .note')).toHaveText('Only 2 of 12 questions could be built. We ask a question only when the specs we verified on your pages decide its right answer. A part whose specs we couldn’t verify might fit a question, and then we can’t say which parts fit it, or that none does.');
+});
+
+test('a full audit has no fewer-questions note (D85)', async ({ page }) => {
+  await mockApi(page, {}, { qs: questions(12) });
+  await startAudit(page);
+  await expect(page.locator('#rows .qrow')).toHaveCount(12);
+  await expect(page.locator('#overview')).not.toContainText('could be built');
+});

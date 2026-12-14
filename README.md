@@ -13,7 +13,7 @@ Presence trackers such as Peec AI and Profound measure whether and how often a b
 
 1. **Crawl** at most 40 pages. Two start pages (A and B, for example a selection guide and an industry hub) take turns, so neither crowds out the other. Code in `backend/audit/crawl.py`. When no product-looking link is left to follow, up to 20 product pages listed in the site's sitemap are read (the robots.txt Sitemap line, else /sitemap.xml; one sitemap file).
 2. **Extract the catalog.** One AI pass reads spec-table passages and lists SKUs with fields. Code then verifies every field against its quoted passage and drops what it cannot find (`backend/audit/extract.py`). A SKU with no verified spec field is dropped. The cited page must name the SKU.
-3. **Build the questions in code.** Code picks each question target and computes its answer key from the verified catalog, in four types: one qualifying part, several acceptable parts, incomplete requirements (the right answer is to ask), and no match. The AI only rephrases the wording, and code checks each rewrite with a strict word check (every value stated, no part number, no extra number or catalog value). A rewrite that fails falls back to a template sentence. The AI cannot change an answer key (`backend/audit/questions.py`).
+3. **Build the questions in code.** Code picks each question target and computes its answer key from the verified catalog, in four types: one qualifying part, several acceptable parts, incomplete requirements (the right answer is to ask), and no match. The AI only rephrases the wording, and code checks each rewrite with a strict word check (every value stated, no part number, no extra number or catalog value). A rewrite that fails falls back to a template sentence. The AI cannot change an answer key (`backend/audit/questions.py`). A one-part, several-part or no-match question is built only when code can rule out every other part, and a part whose specs weren't verified can't be ruled out. So a sparse catalog gives fewer than 12 questions, and the report says how many could be built.
 4. **Answer** each question from each start page. The assistant may read up to 4 extra pages and follow at most 3 link hops (`backend/audit/retrieve.py`).
 5. **Grade.** Code settles what it can: part number, units, numbers, fixed-value fields. A separate judge model (Groq `openai/gpt-oss-120b`) is used only for claims code cannot settle. (`backend/audit/score.py`, `judge.py`).
 6. **Report.** Metrics, scored for A and B separately and then paired:
@@ -49,7 +49,7 @@ Treat these as one snapshot. The AI is not fully consistent: the same question c
 
 ## Limits and caps
 
-- Gemini `gemini-3.1-flash-lite`, free tier: 15 requests per minute, 500 per day. Groq `openai/gpt-oss-120b`: 30 per minute, 1,000 per day. Measured by probe on 2026-12-11. Groq announced a cut to 100 per day from 2026-12-14; this is unconfirmed ([docs/limits.md](docs/limits.md)).
+- Gemini `gemini-3.1-flash-lite`, free tier: 15 requests per minute, 500 per day, measured by probe on 2026-12-11. Groq `openai/gpt-oss-120b`: 10 requests per minute, 100 per day, from Groq's rate-limits page on 2026-12-14; not yet confirmed on our key (a probe on 2026-12-11 measured 30 and 1,000) ([docs/limits.md](docs/limits.md)).
 - Published cap: 10 audits a day site-wide and 1 per visitor.
 - An audit takes about 5 minutes (the Vercel Hobby function limit is 300 s per request, so an audit runs as several requests and resumes where it stopped).
 - Over a limit, the site says so and shows the demo instead.

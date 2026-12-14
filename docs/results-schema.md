@@ -9,7 +9,7 @@ Shared by backend and frontend. Field names, statuses and error strings are exac
 - Every metric is `{num, den}`. Starting pages `A` and `B` are scored separately; there is no combined score.
 - A value the page does not state is `null`, never inferred.
 - `synthetic: true|false` appears on the results object and on every run.
-- Default audit: 12 questions, 1 repeat per start page. `runs.A` and `runs.B` may hold 1 or 2 runs.
+- Default audit: up to 12 questions (fewer when the verified catalog settles fewer, D85), 1 repeat per start page. `runs.A` and `runs.B` may hold 1 or 2 runs.
 
 ## Endpoints
 

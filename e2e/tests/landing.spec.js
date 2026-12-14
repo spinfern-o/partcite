@@ -150,3 +150,12 @@ for (const [w, h, sel] of [[1288, 700, 'header .nav__actions a[href="#audit-form
     expect(m.label).toBeGreaterThanOrEqual(m.header);
   });
 }
+
+// D85: the question and answer-call counts are maximums; a sparse catalog gives fewer
+test('landing copy says up to 12 questions and up to 24 answer calls (D85)', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('.hero__lead')).toContainText('An AI answers up to 12 buyer questions from your site');
+  await expect(page.locator('#how .card h3').nth(1)).toHaveText('Asks up to 12 questions');
+  await expect(page.locator('#faq')).toContainText('one audit makes up to 24 answer calls before the checking starts');
+  await expect(page.locator('#overview')).not.toContainText('could be built');
+});
