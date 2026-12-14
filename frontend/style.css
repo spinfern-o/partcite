@@ -284,3 +284,16 @@ footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
 .hero--triptych .audit-form .btn-row > .btn { flex: 1 1 auto; width: auto; padding-inline: var(--s-2); text-decoration: none; }
 /* one look, one height: the page's buttons are the hero's 56px (the nav's stay 44) */
 .closing__cta .btn, #quote-form .btn { height: 56px; }
+
+/* D86: privacy.html and terms.html, one reading column in the site's type and tokens; documents, not screen tiles (the design gate checks index.html) */
+.legal-bar { padding-block: var(--s-6); }
+.legal { display: grid; gap: var(--s-7); padding-block: var(--s-6) var(--s-9); }
+.legal__head, .legal section { display: grid; gap: var(--s-4); max-width: 62ch; }
+.legal h2 { font-size: var(--t-h3); line-height: 1.2; }
+.legal ul { list-style: disc; padding-left: 1.25em; display: grid; gap: var(--s-2); }
+.legal a, .legal-foot a { text-decoration: underline; text-underline-offset: 3px; }
+.legal-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); padding-block: var(--s-6); border-top: 1px solid var(--line); font-size: var(--t-small); }
+@media (max-width: 639px) { .legal-foot a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* D86 L2: the home footer's Privacy and Terms links rest on an underline, so they read as links beside "© Partcite" (the kit's in-text rest line, 45% of the text colour) */
+.footer__legal a { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 3px; }

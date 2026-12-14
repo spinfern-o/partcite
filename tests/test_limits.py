@@ -61,3 +61,14 @@ def test_pdf_limits_match_backend():
 
 def test_sitemap_read_fits_before_first_page():  # D54: robots twice + one shared sitemap deadline still leave one page's worst case
     assert crawl.CRAWL_SECONDS - crawl.PAGE_S >= 2 * crawl.ROBOTS_S + crawl.FETCH_S
+
+
+def test_legal_pages_match_backend():  # D86: privacy.html and terms.html load no script, so their numbers are the fallback text
+    from api.quote import TTL_S as QUOTE_TTL_S
+    L = _limits()
+    want = {"privacy.html": {"pages", "cacheDays", "ipDays"}, "terms.html": {"pages", "questions", "perVisitor", "dailyGlobal"}}
+    for page, keys in want.items():
+        spans = re.findall(r'data-limit="(\w+)">([^<]*)<', (ROOT / "frontend" / page).read_text())
+        assert {k for k, _ in spans} == keys, page
+        assert all(text == str(L[k]) for k, text in spans), page
+    assert f"keeps its own copy for {QUOTE_TTL_S // 86400} days, then deletes it" in (ROOT / "frontend/privacy.html").read_text()

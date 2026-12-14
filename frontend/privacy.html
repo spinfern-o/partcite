@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Partcite</title>
+<meta name="description" content="What Partcite keeps, why, for how long, and which services handle it.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<link rel="stylesheet" href="assets/system.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.02em;
+}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- D86: a document page, not a tasteskill page: no page-type meta, no script, no analytics; the design gate checks index.html only -->
+<header class="wrap legal-bar"><a class="nav__logo" href="/"><span class="mark" data-mark="dots" aria-hidden="true"></span>Partcite</a></header>
+<main id="top">
+  <article class="wrap legal">
+    <div class="legal__head"><h1>Privacy</h1><p class="t-lead">What Partcite keeps, why, for how long, and which services handle it. Effective January 1, 2027.</p></div>
+    <section aria-labelledby="who"><h2 id="who">Who runs Partcite</h2>
+      <p>Partcite is run by Ziheng Wang, a sole proprietor in Virginia, USA. Write to <a href="mailto:inquiries@partcite.dev">inquiries@partcite.dev</a> with any question about your data.</p></section>
+    <section aria-labelledby="free-audit"><h2 id="free-audit">The free audit</h2>
+      <p>You enter a website address and, if you like, two starting pages. Partcite reads up to <span data-limit="pages">40</span> public pages of that site and follows its robots.txt.</p>
+      <p>The audit’s data (the pages read, the parts found, the questions, the AI’s answers and the results) is kept for <span data-limit="cacheDays">7</span> days. A small score summary for each site and day, and the site’s question set, are kept with no end date so later audits can be compared.</p>
+      <p>Audit results aren’t private. They are filed under the site and the day, not under you, and anyone who audits the same site that day sees the same results. Reports quote short passages from the site’s public pages.</p></section>
+    <section aria-labelledby="ip"><h2 id="ip">Your IP address</h2>
+      <p>Partcite’s own code uses your IP address only for the daily limits on audits and quote requests. It sits in a counter that is deleted within <span data-limit="ipDays">2</span> days, and it is never stored with an audit or a quote request. Vercel, our host, also receives it with each request, and its visit counts tell visits apart by a hash of the request that is dropped after 24 hours.</p></section>
+    <section aria-labelledby="ai"><h2 id="ai">AI services</h2>
+      <p>An audit sends public text from the audited site, and the questions built from it, to two AI services on their free tiers. Google’s Gemini reads the pages, words the questions and answers them. Groq checks the claims that code can’t settle. Nothing you type into the quote form goes to an AI.</p>
+      <p>Free tiers may keep and use what they receive. Google uses it to improve its products, and people at Google may read it. Groq says it keeps no request data by default, apart from logs it may keep up to 30 days to fix problems or look into abuse.</p></section>
+    <section aria-labelledby="quote-requests"><h2 id="quote-requests">Quote requests</h2>
+      <p>The quote form sends your name, company, website, email and note, and we use them only to reply. Resend emails the request to us and keeps its copy of the email for 30 days. The site keeps its own copy for 90 days, then deletes it. The email in our inbox stays until we delete it.</p></section>
+    <section aria-labelledby="mail"><h2 id="mail">Email to us</h2>
+      <p>Mail to inquiries@partcite.dev is received by Resend and kept in our Resend inbox until we delete it.</p></section>
+    <section aria-labelledby="visits"><h2 id="visits">Visit counts</h2>
+      <p>Vercel Web Analytics counts visits to the home page without cookies. For each page view it records the page, the referring page, a rough location, the browser, the operating system and the device type. It tells visits apart by a hash it drops after 24 hours, and shows us totals only. A click on a quote link and a sent quote request are each counted as an event with its name and nothing else. This page and the terms page count nothing.</p>
+      <p>Partcite sets no cookies and follows no one to other sites, so a browser’s Do Not Track setting has nothing to turn off.</p></section>
+    <section aria-labelledby="paid"><h2 id="paid">Paid reports</h2>
+      <p>A paid report is ordered through a separate quote and order form, which covers that work’s data. We read the client’s public pages and use Anthropic’s API to help draft the findings; Anthropic’s commercial terms bar it from training models on what we send. We share a report’s findings only with the client who ordered it.</p></section>
+    <section aria-labelledby="services"><h2 id="services">Services that handle data for us</h2>
+      <ul>
+        <li>Vercel hosts the site, runs its server code and counts visits. It sees each request, including your IP address.</li>
+        <li>Upstash stores audit data, the daily-limit counters and quote requests.</li>
+        <li>Google, through the Gemini API, reads site text and words and answers the audit’s questions.</li>
+        <li>Groq checks claims during an audit.</li>
+        <li>Resend emails quote requests to us and receives mail sent to inquiries@partcite.dev.</li>
+        <li>Anthropic helps draft paid reports, and only those.</li>
+      </ul>
+      <p>All six are based in the United States, so your data may be handled there. We never sell personal data or share it for advertising.</p></section>
+    <section aria-labelledby="rights"><h2 id="rights">Seeing or deleting your data</h2>
+      <p>Email <a href="mailto:inquiries@partcite.dev">inquiries@partcite.dev</a> to see, correct or delete what we hold about you, such as a quote request or an email. The owner of a site can also ask us to delete that site’s audit data and score history.</p></section>
+    <section aria-labelledby="children"><h2 id="children">Children</h2>
+      <p>Partcite is a tool for businesses, not for children. If a child has sent us personal data, email us and we’ll delete it.</p></section>
+    <section aria-labelledby="changes"><h2 id="changes">Changes to this page</h2>
+      <p>When this page changes, the new version goes here with a new date at the top.</p></section>
+  </article>
+</main>
+<footer class="wrap legal-foot"><span>&copy; Partcite</span><a href="/">Home</a><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a></footer>
+</body>
+</html>

@@ -75,6 +75,8 @@ Stored in Upstash Redis:
 
 Visits to www.partcite.dev are counted with Vercel Web Analytics, without cookies. For each page view Vercel records the page, referrer, rough location, browser, OS and device type, tells visitors apart by a hash of the request that it drops after 24 hours, and shows us totals only. A click on a quote link (the hero button, the footer link or the form's email link) is one event named "Quote link click", and a request the form sent is one event named "Quote request sent"; neither carries other data. Audit inputs and results and the quote form's fields are never sent to it.
 
+The site's privacy page (`frontend/privacy.html`) says the same in plain words. Change both together, with a new date on the page (D86). The terms are `frontend/terms.html`.
+
 Design notes: [docs/research/redis-tracking.md](docs/research/redis-tracking.md).
 
 ## Tech stack and layout
@@ -84,7 +86,7 @@ Python 3, Flask functions on Vercel, a static frontend, Gemini and Groq through 
 ```
 backend/audit/   crawl, extract, questions, retrieve, answer scoring, judge, store, summary
 api/*.py         Flask functions: snapshot, catalog, questions, answer, grade, keepalive, quote
-frontend/        static site (index.html, script.js, style.css, demo/ sample results)
+frontend/        static site (index.html, script.js, style.css, privacy.html, terms.html, demo/ sample results)
 prompts/         frozen, versioned prompts (extract_v1, questions_v2, answer_v2, judge_v1)
 data/colson/     hand-checked baseline: catalog, questions, trimmed crawl (see its README)
 scripts/         baseline checkers (check_draft.py, check_questions.py)

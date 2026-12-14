@@ -154,3 +154,11 @@ def test_the_page_shows_the_public_address_and_never_the_owner_inbox():
     assert re.findall(r'href="mailto:([^"?]+)\?', html) == ["inquiries@partcite.dev"]  # D83: the public address, received in Resend
     assert QT.QUOTE_TO == "larrywzh@umich.edu"  # D83: quote emails go to the owner's readable inbox
     assert [f for f in ("index.html", "script.js", "style.css") if QT.QUOTE_TO in (front / f).read_text()] == []  # never on the site
+
+
+def test_the_legal_pages_show_only_the_public_address():  # D86
+    front = Path(__file__).resolve().parents[1] / "frontend"
+    for page in ("privacy.html", "terms.html"):
+        html = (front / page).read_text()
+        assert set(re.findall(r'href="mailto:([^"]+)"', html)) == {"inquiries@partcite.dev"}, page
+        assert QT.QUOTE_TO not in html, page
