@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 from backend.audit.pdf import read_pdf
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SITE_URL = "https://getpartcite.vercel.app"  # the one place the host lives (frontend canonical/og:url must match; tested)
+SITE_URL = "https://www.partcite.dev"  # the one place the host lives (frontend canonical/og:url must match; tested)
 USER_AGENT = f"Partcite/1.0 (+{SITE_URL})"
 CRAWL_SECONDS = 45  # crawl budget; api/snapshot.py uses it, and it is part of the 60 s request rule (see llm.REQUEST_BUDGET_S)
 START_WORDS = {"product", "products", "catalog", "selection", "guide", "series"}

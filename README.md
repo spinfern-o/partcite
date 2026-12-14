@@ -70,7 +70,10 @@ Stored in Upstash Redis:
 - A run summary per site and date, kept without expiry (score, per-question pass or fail, catalog hash).
 - A question set per site, reused while the catalog hash is unchanged.
 - Audit data (snapshot, catalog, answers, full results) cached for 7 days.
-- Visitor IPs appear only in the rate-limit counter, which expires after 2 days.
+- Visitor IPs appear only in the rate-limit counters (audits and quote requests), which expire after 2 days.
+- Quote requests from the site's form (name, company, website, email, note), each at `quote:req:<UTC time>:<random>`, deleted after 90 days; no IP is stored with them. Each request is also emailed to the owner through Resend, which keeps sent email data 30 days; the owner's inbox keeps the email.
+
+Visits to www.partcite.dev are counted with Vercel Web Analytics, without cookies. For each page view Vercel records the page, referrer, rough location, browser, OS and device type, tells visitors apart by a hash of the request that it drops after 24 hours, and shows us totals only. A click on a quote link (the hero button, the footer link or the form's email link) is one event named "Quote link click", and a request the form sent is one event named "Quote request sent"; neither carries other data. Audit inputs and results and the quote form's fields are never sent to it.
 
 Design notes: [docs/research/redis-tracking.md](docs/research/redis-tracking.md).
 
@@ -80,7 +83,7 @@ Python 3, Flask functions on Vercel, a static frontend, Gemini and Groq through 
 
 ```
 backend/audit/   crawl, extract, questions, retrieve, answer scoring, judge, store, summary
-api/*.py         Flask functions: snapshot, catalog, questions, answer, grade, keepalive
+api/*.py         Flask functions: snapshot, catalog, questions, answer, grade, keepalive, quote
 frontend/        static site (index.html, script.js, style.css, demo/ sample results)
 prompts/         frozen, versioned prompts (extract_v1, questions_v2, answer_v2, judge_v1)
 data/colson/     hand-checked baseline: catalog, questions, trimmed crawl (see its README)
@@ -116,6 +119,7 @@ The audit endpoints are the Flask functions in `api/`; the static server shows t
 - Vercel project with `"framework": null`; `frontend/` is the output directory and `api/*.py` run as Python functions with `maxDuration` 300 and `backend/` and `prompts/` bundled.
 - `.vercelignore` keeps the local env file, `tests`, `docs`, `data` and other working files out of the deploy.
 - Set `GEMINI_API_KEY`, `GROQ_API_KEY` and the Redis variables in the Vercel project settings.
+- The quote form (`/api/quote`) needs `RESEND_API_KEY` in the Vercel project and partcite.dev verified in Resend. Until both are set it answers 503, and the form points visitors to its email link.
 - A daily cron (`/api/keepalive`, 12:00 UTC) touches Redis so the free database is not deleted for inactivity (Upstash deletes idle free databases after about 30 days).
 
 ## Future work

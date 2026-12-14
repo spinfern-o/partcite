@@ -272,9 +272,15 @@ footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
 /* stacked at tablet width, the collage's pieces grow with its width (cqw), so its height must too, or they spill onto the form */
 @media (min-width: 640px) and (max-width: 1023px) { .hero--triptych .ly-collage { flex: none; aspect-ratio: 3 / 2; } }
 @media (min-width: 640px) {
-  #why, #how, #faq { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
-  #why > .wrap, #how > .wrap, #faq > .wrap { flex: 1 0 auto; height: auto; }
+  #why, #how, #faq, #quote { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  #why > .wrap, #how > .wrap, #faq > .wrap, #quote > .wrap { flex: 1 0 auto; height: auto; }
   #why > .wrap > .fill, #how > .wrap > .fill, #faq > .wrap > .fill { flex: 1 0 auto; }
 }
 /* "Run an audit" links land the form where every heading lands: --hgap under the sticky header */
 #audit-form { scroll-margin-top: calc(var(--nav) + var(--hgap)); }
+
+/* D82: the hero's two actions share one row at every width, so the hero keeps its height (a phone too: the skill's two 165px buttons) */
+.hero--triptych .audit-form .btn-row { flex-direction: row; flex-wrap: nowrap; }
+.hero--triptych .audit-form .btn-row > .btn { flex: 1 1 auto; width: auto; padding-inline: var(--s-2); text-decoration: none; }
+/* one look, one height: the page's buttons are the hero's 56px (the nav's stay 44) */
+.closing__cta .btn, #quote-form .btn { height: 56px; }

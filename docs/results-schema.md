@@ -4,7 +4,7 @@ Shared by backend and frontend. Field names, statuses and error strings are exac
 
 ## Conventions
 
-- All endpoints are `POST`, JSON in, JSON out. Every request body includes `site` (string, the website entered) and `date` (`YYYY-MM-DD`). Examples below omit them except the first.
+- All endpoints are `POST`, JSON in, JSON out. Every request body includes `site` (string, the website entered) and `date` (`YYYY-MM-DD`). Examples below omit them except the first. The exception is `/api/quote`, the quote form, which takes form fields (below).
 - `/api/snapshot` ignores the request's `date`; the server sets it to today in America/Los_Angeles (when the free quotas reset) and returns it as `date` (and the server-derived `site`). Later steps send that `site` and `date`.
 - Every metric is `{num, den}`. Starting pages `A` and `B` are scored separately; there is no combined score.
 - A value the page does not state is `null`, never inferred.
@@ -76,6 +76,18 @@ Response `{results}`, the Results object below (shortened here).
 ```json
 {"results": {"site": "colson.example", "date": "2026-12-11", "synthetic": false, "questions": []}}
 ```
+
+### POST /api/quote
+
+The quote form (D82), not an audit step. It takes form fields (`multipart/form-data` or urlencoded), with no `site` or `date`: `name` (1-100 characters), `company` (1-100), `website` (1-200, a web address), `email` (1-254, the HTML email rule with a dot in the domain), `note` (optional, up to 1,000 once CRLF counts as one line break) and `fax` (a honeypot, empty). Only `note` may hold line breaks, and no field may hold other control characters. The `Origin` header must be the page's own host.
+
+| HTTP | Body | When |
+|-|-|-|
+| 200 | `{"ok": true}` | the request was emailed to the owner and kept 90 days, or the honeypot was filled (nothing sent or kept) |
+| 400 | `{"error": "name, company, website and email required", "step": "quote"}` | a field missing, too long or malformed |
+| 403 | `{"error": "cross-site request", "step": "quote"}` | no `Origin`, or another site's |
+| 429 | `{"error": "quote request limit reached, try tomorrow", "scope": "visitor" or "global"}` | 3 a visitor a day, or 20 a day site-wide |
+| 503 | `{"error": "quote requests are unavailable, try later", "step": "quote"}` | no `RESEND_API_KEY`, Resend refused or failed (an unverified domain is a 403 there), or Redis is down; nothing was sent, and a refused send gives the day's count back |
 
 ## Errors
 

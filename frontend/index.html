@@ -6,13 +6,13 @@
 <title>Partcite: AI answer audits for industrial parts makers</title>
 <meta name="description" content="Enter your website and see whether an AI recommends the right part from your catalog, with every spec traced to a quoted passage on your own pages.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://getpartcite.vercel.app/">
+<meta property="og:url" content="https://www.partcite.dev/">
 <meta property="og:title" content="Partcite: AI answer audits for industrial parts makers">
 <meta property="og:description" content="See whether an AI recommends the right part from your catalog, every spec traced to your own pages.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eef0f3">
-<link rel="canonical" href="https://getpartcite.vercel.app/">
+<link rel="canonical" href="https://www.partcite.dev/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <!-- fonts are self-hosted (assets/fonts, OFL); @font-face in style.css. The hero headline's face loads first. -->
@@ -103,7 +103,7 @@
               <input id="second" name="second" type="text" inputmode="url" spellcheck="false" placeholder="colson.com/casters" aria-describedby="second-err">
               <p class="field__error" id="second-err" hidden>Write a web address for the second page, or leave it empty.</p></div>
           </details>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Run an audit</button></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Run an audit</button><a class="btn btn--secondary" href="#quote">Request a quote</a></div>
         </form>
       </div>
     </div></div>
@@ -186,10 +186,47 @@
         </div>
         <div class="faq span-6">
           <div class="faq__item"><h3>How many audits you can run</h3><p>One a day per visitor, and <span data-limit="dailyGlobal">10</span> a day across the site, because it runs on free AI tiers. An audit’s full results are cached for <span data-limit="cacheDays">7</span> days, and a small score summary is kept so later audits can be compared.</p></div>
-          <div class="faq__item"><h3>What Partcite keeps about an audit</h3><p>We keep the site address, its questions and its scores so later audits can be compared. Your IP address is kept <span data-limit="ipDays">2</span> days, only to limit audits. We publish only quoted excerpts. Free-tier AI providers may use the text we send them.</p></div>
+          <div class="faq__item"><h3>What Partcite keeps about an audit</h3><p>We keep the site address, questions and scores to compare later audits. Your IP address is kept <span data-limit="ipDays">2</span> days, only for rate limits. We publish only quoted excerpts. Free-tier AI providers may use the text we send. Vercel counts visits without cookies.</p></div>
           <div class="faq__item"><h3>What “not checked” means in an audit</h3><p>The judge model was unavailable. Those runs are left out of the scores and counted on their own.</p></div>
           <div class="faq__item"><h3>Which catalogs the audit fits</h3><p>Partcite was built and tested on caster and wheel catalogs. Other parts catalogs go through the same steps, but a few rules are tuned for casters, like which links are read first and which spec differences count as minor, so results there are less tested.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quote" aria-labelledby="quote-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <div class="section-head"><h2 id="quote-h">Request a report quote</h2><p>The paid report is a one-time check of your product pages and PDFs. Tell us your site, and we reply by email with a quote.</p></div>
+          <div class="why__pane" role="img" aria-label="Illustration with made-up data: a paid report finding, one part whose load capacity is 450 lb on its product page and 400 lb on page 3 of its PDF spec sheet">
+            <span class="how__k">Illustration · one made-up finding</span>
+            <b class="mono">SYN-CST-0820 · Load capacity</b>
+            <span class="how__v"><span>Product page</span><span>450 lb</span></span>
+            <span class="how__v"><span>Spec sheet PDF, page 3</span><span>400 lb</span></span>
+            <span class="tag tag--insufficient">Page and PDF disagree</span>
+          </div>
+        </div>
+        <form class="form span-6 start-7" id="quote-form" action="/api/quote" method="post" data-endpoint="/api/quote" data-sent="Quote request sent. We reply by email." data-failed="Not sent. Your words are still here: try again later, or email the request with the link below." novalidate>
+          <div class="field"><label for="q-name">Name</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="q-name-err">
+            <p class="field__error" id="q-name-err" hidden>Write your name.</p></div>
+          <div class="field"><label for="q-company">Company</label>
+            <input id="q-company" name="company" type="text" autocomplete="organization" maxlength="100" required aria-describedby="q-company-err">
+            <p class="field__error" id="q-company-err" hidden>Write your company’s name.</p></div>
+          <div class="field field--full"><label for="q-site">Website</label>
+            <input id="q-site" name="website" type="text" inputmode="url" autocomplete="url" spellcheck="false" maxlength="200" required aria-describedby="q-site-err">
+            <p class="field__error" id="q-site-err" hidden>Write your website’s address.</p></div>
+          <div class="field field--full"><label for="q-email">Email</label>
+            <input id="q-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="q-email-err">
+            <p class="field__error" id="q-email-err" hidden>Write an email address with an @.</p></div>
+          <div class="field field--full"><label for="q-note">Note, optional</label>
+            <textarea id="q-note" name="note" maxlength="1000" rows="3"></textarea></div>
+          <p hidden><label for="q-fax">Fax</label><input id="q-fax" name="fax" type="text" tabindex="-1" autocomplete="off"></p>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Send quote request</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small">We use your request only to reply. It reaches us by email, and the site’s copy is deleted after 90 days. You can also <a class="link" href="mailto:inquiries@partcite.dev?subject=Partcite%20report%20quote">email the request</a>.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -208,9 +245,10 @@
       <div class="grid">
         <div class="span-6 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Partcite</a>
+          <p class="footer__lede">A paid report finds where your pages and PDFs disagree.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h3>Audit</h3><ul><li><a href="#how">Method</a></li><li><a href="#report">Report</a></li><li><a href="#evidence">Evidence</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#quote">Request a quote</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; Partcite</span>

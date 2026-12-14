@@ -411,7 +411,7 @@ def test_article_header_kept_site_header_dropped():
 
 
 def test_user_agent_names_partcite():
-    assert _crawl.USER_AGENT == "Partcite/1.0 (+https://getpartcite.vercel.app)"
+    assert _crawl.USER_AGENT == "Partcite/1.0 (+https://www.partcite.dev)"
 
 
 def test_pick_start_pages_skips_news_and_counts_caster_words():  # Hamilton home page

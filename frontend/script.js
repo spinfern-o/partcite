@@ -5,6 +5,11 @@
 // Limits shown in the copy. tests/test_limits.py checks each against the backend; index.html spans with data-limit are filled from here.
 const LIMITS = { questions: 12, answerCalls: 24, minutes: 5, perMinute: 15, dailyGlobal: 10, perVisitor: 1, cacheDays: 7, ipDays: 2, pages: 40, hops: 3, crawlSeconds: 45, pdfMB: 2, pdfPages: 10 };
 document.querySelectorAll('[data-limit]').forEach(el => { el.textContent = LIMITS[el.dataset.limit]; });
+// D81: Vercel Web Analytics (cookieless counts) loads only on the canonical site, so local runs, previews and the design gate request nothing
+if (location.origin === new URL(document.querySelector('link[rel="canonical"]').href).origin) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  document.head.append(Object.assign(document.createElement('script'), { src: '/_vercel/insights/script.js' }));
+}
 
 const MSG = {
   unreadable: "couldn't read this site",
@@ -482,6 +487,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   // "Run an audit" links: the browser scrolls to the form, then the address field takes focus (after the fragment jump, which resets focus)
   document.addEventListener('click', e => { if (e.target.closest('a[href="#audit-form"]')) setTimeout(() => $('#site').focus({ preventScroll: true })); });
+  // D81: a click on the quote link is one Vercel Web Analytics event, its name only (no address or other data)
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#quote"], a[href^="mailto:"]')) window.va?.('event', { name: 'Quote link click' }); });
+  // D82: the kit resets the quote form only after /api/quote answered 2xx, so a reset is one sent request (no data)
+  $('#quote-form').addEventListener('reset', () => window.va?.('event', { name: 'Quote request sent' }));
   $('#rows').addEventListener('click', e => {
     const a = e.target.closest('a[data-q]');
     if (!a) return;
