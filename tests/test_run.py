@@ -139,3 +139,45 @@ def test_grade_shape_problems():
     assert len(g[0]["runs"]["A"]) == 1 and g[0]["runs"]["B"] == []
     with pytest.raises(ValueError):
         grade([Q], [{**ok, "question_id": "ghost"}], CAT, PAGES)
+
+
+def _answered(parsed, *a):
+    return answer_question(Q, "p1", PAGES, ask=fake(parsed, *a))
+
+
+def test_answer_text_kept_and_capped():  # D72
+    assert _answered({**GOOD, "answer": "  Take ABC-100.  "})["answer_text"] == "Take ABC-100."
+    t = _answered({**GOOD, "answer": "x" * 600})["answer_text"]
+    assert t == "x" * 499 + "…" and len(t) == 500
+    assert _answered({**GOOD, "answer": "y" * 500})["answer_text"] == "y" * 500
+    for bad in (7, None, "   ", ["a"]):
+        assert _answered({**GOOD, "answer": bad})["answer_text"] is None
+    assert _answered(GOOD)["answer_text"] is None  # replayed v2 reply
+    assert _answered(None, "api_error", "429")["answer_text"] is None
+    assert _answered({"response_type": "maybe", "answer": "hi"})["answer_text"] is None  # parse_error
+    assert answer_question(Q, "nope", PAGES, ask=fake(GOOD))["answer_text"] is None  # no start page
+
+
+def test_grade_adds_acceptable_sku_pages():  # D72
+    q2 = {**Q, "id": "q2", "acceptable_skus": ["ABC-100", "ZZZ-9"]}
+    q3 = {**Q, "id": "q3", "expected_response": "clarify", "acceptable_skus": []}
+    g = grade([Q, q2, q3], [], CAT, PAGES)
+    assert g[0]["acceptable_sku_pages"] == [{"sku": "ABC-100", "url": "https://x.test/"}]
+    assert g[1]["acceptable_sku_pages"] == [{"sku": "ABC-100", "url": "https://x.test/"}, {"sku": "ZZZ-9", "url": None}]
+    assert g[2]["acceptable_sku_pages"] == []
+    assert grade([Q], [], CAT, [])[0]["acceptable_sku_pages"] == [{"sku": "ABC-100", "url": None}]  # page missing
+
+
+def test_old_runs_without_answer_text_grade_as_null():  # D72 compatibility
+    old = {k: v for k, v in answer_question(Q, "p1", PAGES, ask=fake(GOOD)).items() if k != "answer_text"}
+    assert grade([Q], [old], CAT, PAGES, judge=lambda c, t: "supported")[0]["runs"]["A"][0]["answer_text"] is None
+
+
+def test_prompt_v3_only_adds_answer():  # D72
+    v2 = (ROOT / "prompts/answer_v2.txt").read_text()
+    v3 = (ROOT / "prompts/answer_v3.txt").read_text()
+    a = 'Also write "answer": your reply to the buyer in your own words, in at most two sentences. For "recommend", name the part; for "clarify", ask the question the buyer must answer; for "no_match", say that no part in the passages fits.\n\n'
+    assert v3.count(a) == 1 and v3.count('"quote": "..."}], "answer": "..."}') == 1
+    assert v3.replace(a, "").replace(', "answer": "..."', "") == v2
+    from backend.audit.run import PROMPT_VERSION
+    assert PROMPT_VERSION == "answer_v3" and PROMPT == v3

@@ -16,13 +16,13 @@ test.describe('landing', () => {
     expect([...origins]).toEqual([new URL(baseURL).origin]);
   });
 
-  test('sample report: colsongroup.com, A 3/6, B 3/6, 12 rows, not synthetic', async ({ page }) => {
+  test('sample report: colsongroup.com, A 1/6, B 3/6, 12 rows, not synthetic', async ({ page }) => {
     await page.goto('/index.html');
     await expect(page.locator('#overview .app__site')).toHaveText('colsongroup.com');
     const scores = page.locator('#overview .score');
     await expect(scores).toHaveCount(2);
     await expect(scores.nth(0)).toContainText('Starting page A');
-    await expect(scores.nth(0).locator('.score__num')).toHaveText('3 / 6');
+    await expect(scores.nth(0).locator('.score__num')).toHaveText('1 / 6');
     await expect(scores.nth(1)).toContainText('Starting page B');
     await expect(scores.nth(1).locator('.score__num')).toHaveText('3 / 6');
     await expect(page.locator('#rows .qrow')).toHaveCount(12);

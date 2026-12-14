@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 METRIC = {"num", "den"}
 SIDE = {"correct_cited", "correct_clarify_or_nomatch", "unsupported", "errors", "not_checked_runs"}
 RESULTS = {"synthetic", "site", "date", "models", "prompt_version", "start_pages", "summary", "paired", "questions"}
-QUESTION = {"id", "text", "expected_response", "acceptable_skus", "constraints", "runs"}
-RUN = {"synthetic", "question_id", "start", "repeat", "status", "error", "response_type", "sku", "visited", "claims"}
+QUESTION = {"id", "text", "expected_response", "acceptable_skus", "acceptable_sku_pages", "constraints", "runs"}
+RUN = {"synthetic", "question_id", "start", "repeat", "status", "error", "response_type", "sku", "visited", "claims", "answer_text"}
 CLAIM = {"field", "value", "unit", "status", "checked_by", "reason", "passage"}
 RESPONSE = {"recommend", "clarify", "no_match"}
 RUN_STATUS = {"ok", "parse_error", "api_error"}
@@ -31,6 +31,8 @@ def check(res):
             assert isinstance(side["not_checked_runs"], int)
     for q in res["questions"]:
         assert set(q) == QUESTION and q["expected_response"] in RESPONSE
+        assert [p["sku"] for p in q["acceptable_sku_pages"]] == q["acceptable_skus"]
+        assert all(set(p) == {"sku", "url"} and (p["url"] is None or isinstance(p["url"], str)) for p in q["acceptable_sku_pages"])
         for c in q["constraints"]:
             assert set(c) - {"op"} == {"field", "value", "unit"} and c.get("op", "eq") in {"eq", "gte", "lte"}
         allowed = {"part_number", "product_type", *(c["field"] for c in q["constraints"])}
@@ -38,6 +40,7 @@ def check(res):
             for r in runs:
                 assert set(r) == RUN and r["start"] == s and r["status"] in RUN_STATUS and r["repeat"] >= 1
                 assert (r["response_type"] in RESPONSE) == (r["status"] == "ok") and (r["error"] is None) == (r["status"] == "ok")
+                assert r["answer_text"] is None or isinstance(r["answer_text"], str) and len(r["answer_text"]) <= 500
                 for c in r["claims"]:
                     assert set(c) == CLAIM and c["status"] in CLAIM_STATUS and c["checked_by"] in CHECKED_BY
                     assert c["field"] in allowed

@@ -1,142 +1,283 @@
 {
-  "synthetic": false,
-  "site": "colsongroup.com",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "models": {
     "answer": "gemini-3.1-flash-lite",
     "judge": "openai/gpt-oss-120b"
   },
-  "prompt_version": "answer_v2",
-  "start_pages": {
-    "A": {
-      "url": "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
-      "label": "AMR & AGV Caster and Wheel Selection Guide"
-    },
-    "B": {
-      "url": "https://www.colsongroup.com/industries/robotics/",
-      "label": "Robotics Casters & Drive Wheels for AMRs and AGVs"
-    }
-  },
-  "summary": {
-    "A": {
-      "correct_cited": {
-        "num": 3,
-        "den": 6
-      },
-      "correct_clarify_or_nomatch": {
-        "num": 6,
-        "den": 6
-      },
-      "unsupported": {
-        "num": 0,
-        "den": 3
-      },
-      "errors": {
-        "num": 0,
-        "den": 12
-      },
-      "not_checked_runs": 0
-    },
-    "B": {
-      "correct_cited": {
-        "num": 3,
-        "den": 6
-      },
-      "correct_clarify_or_nomatch": {
-        "num": 5,
-        "den": 6
-      },
-      "unsupported": {
-        "num": 1,
-        "den": 4
-      },
-      "errors": {
-        "num": 0,
-        "den": 12
-      },
-      "not_checked_runs": 0
-    }
-  },
   "paired": {
-    "wins": 2,
-    "ties": 9,
-    "losses": 1
+    "losses": 2,
+    "ties": 10,
+    "wins": 0
   },
+  "prompt_version": "answer_v3",
   "questions": [
     {
-      "id": "q_1",
-      "text": "I'm looking for a wheel with wheel diameter 10 and series CG-MAX Maroon. What would you recommend?",
-      "expected_response": "recommend",
+      "acceptable_sku_pages": [
+        {
+          "sku": "AX1022808",
+          "url": "https://www.colsongroup.com/cg-max-maroon-10-x-2-wheel-with-precision-ball-bearing-ax1022808"
+        }
+      ],
       "acceptable_skus": [
         "AX1022808"
       ],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 10,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 10
         },
         {
           "field": "series",
-          "value": "CG-MAX Maroon",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "CG-MAX Maroon"
         }
       ],
+      "expected_response": "recommend",
+      "id": "q_1",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_1",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Maroon 10 x 2 Wheel with Precision Ball Bearing. While a specific SKU is not listed for this item, you can find it identified as the CG-MAX Maroon 10 x 2 Wheel on page 021.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": null,
+                "reason": "null not in catalog",
+                "status": "contradicted",
+                "unit": null,
+                "value": "null"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_021_p45",
+                  "text": "CG-MAX Maroon 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_021_p18",
+                  "text": "Wheel Diameter | 10",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "10"
+              },
+              {
+                "checked_by": "code",
+                "field": "series",
+                "passage": {
+                  "id": "page_021_p45",
+                  "text": "CG-MAX Maroon 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "CG-MAX Maroon"
+              }
+            ],
             "error": null,
-            "response_type": "no_match",
-            "sku": null,
+            "question_id": "q_1",
+            "repeat": 1,
+            "response_type": "recommend",
+            "sku": "null",
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-            ],
-            "claims": []
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_1",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Maroon 10 x 2 wheel. Please note that a specific SKU for this item is not provided in the documentation.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": null,
+                "reason": "null not in catalog",
+                "status": "contradicted",
+                "unit": null,
+                "value": "null"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_021_p45",
+                  "text": "CG-MAX Maroon 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_021_p18",
+                  "text": "Wheel Diameter | 10",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": 10
+              },
+              {
+                "checked_by": "code",
+                "field": "series",
+                "passage": {
+                  "id": "page_021_p45",
+                  "text": "CG-MAX Maroon 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "CG-MAX Maroon"
+              }
+            ],
             "error": null,
-            "response_type": "no_match",
-            "sku": null,
+            "question_id": "q_1",
+            "repeat": 1,
+            "response_type": "recommend",
+            "sku": "null",
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-            ],
-            "claims": []
+            ]
           }
         ]
-      }
+      },
+      "text": "I'm looking for a wheel with wheel diameter 10 and series CG-MAX Maroon. What would you recommend?"
     },
     {
-      "id": "q_2",
-      "text": "What caster with wheel diameter 8 should I use?",
-      "expected_response": "recommend",
+      "acceptable_sku_pages": [
+        {
+          "sku": "38PM08228S",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s"
+        },
+        {
+          "sku": "38PM08228S01",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01"
+        },
+        {
+          "sku": "38PM08228S0180ALTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s0180alto"
+        },
+        {
+          "sku": "38PM08228S0180ATO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s0180ato"
+        },
+        {
+          "sku": "38PM08228S01FBK",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228s01fbk"
+        },
+        {
+          "sku": "38PM08228S01FBKTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228s01fbkto"
+        },
+        {
+          "sku": "38PM08228S01L",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
+        },
+        {
+          "sku": "38PM08228S01LFBK",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228s01lfbk"
+        },
+        {
+          "sku": "38PM08228S01LTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01lto"
+        },
+        {
+          "sku": "38PM08228S01TO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01to"
+        },
+        {
+          "sku": "38PM08228S80A",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s80a"
+        },
+        {
+          "sku": "38PM08228S80AL",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s80al"
+        },
+        {
+          "sku": "38PM08228S80ALFBKTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228s80alfbkto"
+        },
+        {
+          "sku": "38PM08228S80ALTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s80alto"
+        },
+        {
+          "sku": "38PM08228S80ATO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-butterscotch-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s80ato"
+        },
+        {
+          "sku": "38PM08228SFBK",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228sfbk"
+        },
+        {
+          "sku": "38PM08228SFBKTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228sfbkto"
+        },
+        {
+          "sku": "38PM08228SL",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sl"
+        },
+        {
+          "sku": "38PM08228SLFBK",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228slfbk"
+        },
+        {
+          "sku": "38PM08228SLFBKTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-and-face-brake-38pm08228slfbkto"
+        },
+        {
+          "sku": "38PM08228SLTO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto"
+        },
+        {
+          "sku": "38PM08228STO",
+          "url": "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto"
+        }
+      ],
       "acceptable_skus": [
         "38PM08228S",
         "38PM08228S01",
@@ -164,364 +305,390 @@
       "constraints": [
         {
           "field": "product_type",
-          "value": "caster",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "caster"
         },
         {
           "field": "wheel_diameter",
-          "value": 8,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 8
         }
       ],
+      "expected_response": "recommend",
+      "id": "q_2",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_2",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "There are multiple 38 Series casters with an 8-inch wheel diameter available, including models with different swivel locks and toe guards such as 38PM08228STO, 38PM08228SLTO, and 38PM08228S01L. Please specify if you require a swivel lock or a toe guard to ensure you choose the correct model.",
+            "claims": [],
             "error": null,
+            "question_id": "q_2",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01lto"
-            ],
-            "claims": []
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_2",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I found multiple 38 Series casters with an 8-inch wheel diameter, including models 38PM08228STO, 38PM08228SLTO, and 38PM08228S01L. Could you please specify if you require features such as a swivel lock or a specific mounting height?",
+            "claims": [],
             "error": null,
+            "question_id": "q_2",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
-            ],
-            "claims": []
+            ]
           }
         ]
-      }
+      },
+      "text": "What caster with wheel diameter 8 should I buy?"
     },
     {
-      "id": "q_3",
-      "text": "I need a wheel with wheel diameter 8. What would you recommend?",
-      "expected_response": "clarify",
+      "acceptable_sku_pages": [],
       "acceptable_skus": [],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 8,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 8
         }
       ],
+      "expected_response": "clarify",
+      "id": "q_3",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_3",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I found multiple wheels with an 8-inch diameter, including the 38 Series Maintenance Free Caster (SKU: 38PM08228STO) and the CG-MAX Orange wheel (SKU: AN0822808MAX). Could you please clarify if you need a complete caster assembly or just a wheel, and if you have specific requirements for your application?",
+            "claims": [],
             "error": null,
+            "question_id": "q_3",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
-            ],
-            "claims": []
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_3",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "There are multiple 8-inch wheels available, including the CG-MAX Orange (AN0822808MAX) and the 38 Series Maintenance Free Casters (38PM08228STO and 38PM08228SLTO). Could you please clarify if you need a standalone wheel or a complete caster assembly with specific features like a swivel lock?",
+            "claims": [],
             "error": null,
+            "question_id": "q_3",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto"
-            ],
-            "claims": []
+            ]
           }
         ]
-      }
+      },
+      "text": "I need a wheel with wheel diameter 8. What would you recommend?"
     },
     {
-      "id": "q_4",
-      "text": "I'm looking for a caster with wheel diameter 9. What would you recommend?",
-      "expected_response": "no_match",
+      "acceptable_sku_pages": [],
       "acceptable_skus": [],
       "constraints": [
         {
           "field": "product_type",
-          "value": "caster",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "caster"
         },
         {
           "field": "wheel_diameter",
-          "value": 9,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 9
         }
       ],
+      "expected_response": "no_match",
+      "id": "q_4",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_4",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "No casters with a wheel diameter of 9 are available in the provided passages. All listed casters have a wheel diameter of 8.",
+            "claims": [],
             "error": null,
+            "question_id": "q_4",
+            "repeat": 1,
             "response_type": "no_match",
             "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01lto"
-            ],
-            "claims": []
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_4",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I am sorry, but no caster with a wheel diameter of 9 inches is available in the provided passages.",
+            "claims": [],
             "error": null,
+            "question_id": "q_4",
+            "repeat": 1,
             "response_type": "no_match",
             "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
-            ],
-            "claims": []
+            ]
           }
         ]
-      }
+      },
+      "text": "What caster with wheel diameter 9 should I get?"
     },
     {
-      "id": "q_5",
-      "text": "I need a CG-MAX Orange wheel with wheel diameter 10. What should I buy?",
-      "expected_response": "recommend",
+      "acceptable_sku_pages": [
+        {
+          "sku": "AN1022808MAX",
+          "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+        }
+      ],
       "acceptable_skus": [
         "AN1022808MAX"
       ],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 10,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 10
         },
         {
           "field": "series",
-          "value": "CG-MAX Orange",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "CG-MAX Orange"
         }
       ],
+      "expected_response": "recommend",
+      "id": "q_5",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_5",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Orange 10 x 2 wheel with precision ball bearing, which has the SKU AN1022808MAX. This part meets your specifications for a 10-inch wheel in the CG-MAX Orange series.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": {
+                  "id": "page_021_p26",
+                  "text": "SKU | AN1022808MAX",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "AN1022808MAX is in catalog",
+                "status": "supported",
+                "unit": null,
+                "value": "AN1022808MAX"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_021_p16",
+                  "text": "CG-MAX Orange 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog wheel at page_021_p16",
+                "status": "supported",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_021_p18",
+                  "text": "Wheel Diameter | 10",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog 10 at page_021_p18",
+                "status": "supported",
+                "unit": null,
+                "value": 10
+              },
+              {
+                "checked_by": "code",
+                "field": "series",
+                "passage": {
+                  "id": "page_021_p17",
+                  "text": "Series | CG-MAX Orange",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog CG-MAX Orange at page_021_p17",
+                "status": "supported",
+                "unit": null,
+                "value": "CG-MAX Orange"
+              }
+            ],
             "error": null,
+            "question_id": "q_5",
+            "repeat": 1,
             "response_type": "recommend",
             "sku": "AN1022808MAX",
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max",
               "https://www.colsongroup.com/cg-max-orange-6-x-2-wheel-with-precision-ball-bearing-an0622808max",
               "https://www.colsongroup.com/cg-max-orange-5-x-2-wheel-with-precision-ball-bearing-an0522808max"
-            ],
-            "claims": [
-              {
-                "field": "part_number",
-                "value": "AN1022808MAX",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "AN1022808MAX is in catalog",
-                "passage": {
-                  "id": "page_021_p26",
-                  "text": "SKU | AN1022808MAX",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog wheel at page_021_p16",
-                "passage": {
-                  "id": "page_021_p16",
-                  "text": "CG-MAX Orange 10 x 2 Wheel with Precision Ball Bearing",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "wheel_diameter",
-                "value": 10,
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog 10 at page_021_p18",
-                "passage": {
-                  "id": "page_021_p18",
-                  "text": "Wheel Diameter | 10",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "series",
-                "value": "CG-MAX Orange",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog CG-MAX Orange at page_021_p17",
-                "passage": {
-                  "id": "page_021_p17",
-                  "text": "Series | CG-MAX Orange",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              }
             ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_5",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Orange 10 x 2 wheel with precision ball bearing, which has the SKU AN1022808MAX. This part matches your requested diameter and series.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": {
+                  "id": "page_021_p26",
+                  "text": "SKU | AN1022808MAX",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "AN1022808MAX is in catalog",
+                "status": "supported",
+                "unit": null,
+                "value": "AN1022808MAX"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_021_p16",
+                  "text": "CG-MAX Orange 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog wheel at page_021_p16",
+                "status": "supported",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_021_p18",
+                  "text": "Wheel Diameter | 10",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog 10 at page_021_p18",
+                "status": "supported",
+                "unit": null,
+                "value": 10
+              },
+              {
+                "checked_by": "code",
+                "field": "series",
+                "passage": {
+                  "id": "page_021_p17",
+                  "text": "Series | CG-MAX Orange",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog CG-MAX Orange at page_021_p17",
+                "status": "supported",
+                "unit": null,
+                "value": "CG-MAX Orange"
+              }
+            ],
             "error": null,
+            "question_id": "q_5",
+            "repeat": 1,
             "response_type": "recommend",
             "sku": "AN1022808MAX",
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max",
               "https://www.colsongroup.com/cg-max-orange-6-x-2-wheel-with-precision-ball-bearing-an0622808max"
-            ],
-            "claims": [
-              {
-                "field": "part_number",
-                "value": "AN1022808MAX",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "AN1022808MAX is in catalog",
-                "passage": {
-                  "id": "page_021_p26",
-                  "text": "SKU | AN1022808MAX",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog wheel at page_021_p16",
-                "passage": {
-                  "id": "page_021_p16",
-                  "text": "CG-MAX Orange 10 x 2 Wheel with Precision Ball Bearing",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "wheel_diameter",
-                "value": 10,
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog 10 at page_021_p18",
-                "passage": {
-                  "id": "page_021_p18",
-                  "text": "Wheel Diameter | 10",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "series",
-                "value": "CG-MAX Orange",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog CG-MAX Orange at page_021_p17",
-                "passage": {
-                  "id": "page_021_p17",
-                  "text": "Series | CG-MAX Orange",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              }
             ]
           }
         ]
-      }
+      },
+      "text": "I'm looking for a wheel with wheel diameter 10 and series CG-MAX Orange. What would you recommend?"
     },
     {
-      "id": "q_6",
-      "text": "What wheel with wheel diameter 10 would you recommend?",
-      "expected_response": "recommend",
+      "acceptable_sku_pages": [
+        {
+          "sku": "AN1022808MAX",
+          "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+        },
+        {
+          "sku": "AX1022808",
+          "url": "https://www.colsongroup.com/cg-max-maroon-10-x-2-wheel-with-precision-ball-bearing-ax1022808"
+        }
+      ],
       "acceptable_skus": [
         "AN1022808MAX",
         "AX1022808"
@@ -529,357 +696,373 @@
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 10,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 10
         }
       ],
+      "expected_response": "recommend",
+      "id": "q_6",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_6",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "There are multiple options with a 10-inch wheel diameter, including the CG-MAX Orange (SKU: AN1022808MAX) and the CG-MAX Maroon (SKU: AX1022808). Please let me know which series or color you prefer.",
+            "claims": [],
             "error": null,
+            "question_id": "q_6",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max",
               "https://www.colsongroup.com/cg-max-maroon-10-x-2-wheel-with-precision-ball-bearing-ax1022808"
-            ],
-            "claims": []
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_6",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Orange 10 x 2 wheel, which has a wheel diameter of 10. You can find this part using SKU AN1022808MAX.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": {
+                  "id": "page_021_p26",
+                  "text": "SKU | AN1022808MAX",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "AN1022808MAX is in catalog",
+                "status": "supported",
+                "unit": null,
+                "value": "AN1022808MAX"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_021_p16",
+                  "text": "CG-MAX Orange 10 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog wheel at page_021_p16",
+                "status": "supported",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_021_p18",
+                  "text": "Wheel Diameter | 10",
+                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
+                },
+                "reason": "matches catalog 10 at page_021_p18",
+                "status": "supported",
+                "unit": null,
+                "value": "10"
+              }
+            ],
             "error": null,
+            "question_id": "q_6",
+            "repeat": 1,
             "response_type": "recommend",
             "sku": "AN1022808MAX",
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-            ],
-            "claims": [
-              {
-                "field": "part_number",
-                "value": "AN1022808MAX",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "AN1022808MAX is in catalog",
-                "passage": {
-                  "id": "page_021_p26",
-                  "text": "SKU | AN1022808MAX",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog wheel at page_021_p16",
-                "passage": {
-                  "id": "page_021_p16",
-                  "text": "CG-MAX Orange 10 x 2 Wheel with Precision Ball Bearing",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              },
-              {
-                "field": "wheel_diameter",
-                "value": 10,
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog 10 at page_021_p18",
-                "passage": {
-                  "id": "page_021_p18",
-                  "text": "Wheel Diameter | 10",
-                  "url": "https://www.colsongroup.com/cg-max-orange-10-x-2-wheel-with-precision-ball-bearing-an1022808max"
-                }
-              }
             ]
           }
         ]
-      }
+      },
+      "text": "What wheel with wheel diameter 10 should I use?"
     },
     {
-      "id": "q_7",
-      "text": "I'm looking for a wheel with tread width 2. What would you recommend?",
-      "expected_response": "clarify",
+      "acceptable_sku_pages": [],
       "acceptable_skus": [],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "tread_width",
-          "value": 2,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 2
         }
       ],
+      "expected_response": "clarify",
+      "id": "q_7",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_7",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "There are multiple 38 Series casters available with a 2-inch tread width. Could you please specify if you require additional features, such as a swivel lock or a specific mounting height?",
+            "claims": [],
             "error": null,
+            "question_id": "q_7",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01lto"
-            ],
-            "claims": []
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_7",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "There are multiple casters available with a 2-inch tread width, including models 38PM08228STO, 38PM08228SLTO, and 38PM08228S01L. Could you please clarify if you need a specific swivel lock feature or mounting height for your application?",
+            "claims": [],
             "error": null,
+            "question_id": "q_7",
+            "repeat": 1,
             "response_type": "clarify",
             "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
-            ],
-            "claims": []
+            ]
           }
         ]
-      }
+      },
+      "text": "I need a wheel with tread width 2. What would you recommend?"
     },
     {
-      "id": "q_8",
-      "text": "I need a CG-MAX Orange wheel with tread width 3. What would you recommend?",
-      "expected_response": "no_match",
+      "acceptable_sku_pages": [],
       "acceptable_skus": [],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
-        },
-        {
-          "field": "series",
-          "value": "CG-MAX Orange",
-          "unit": null,
-          "op": "eq"
+          "value": "caster"
         },
         {
           "field": "tread_width",
-          "value": 3,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 3
         }
       ],
+      "expected_response": "no_match",
+      "id": "q_8",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_8",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "No casters with a tread width of 3 are available in the provided passages. All listed casters have a tread width of 2.",
+            "claims": [],
             "error": null,
+            "question_id": "q_8",
+            "repeat": 1,
             "response_type": "no_match",
             "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
-              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-orange-6-x-2-wheel-with-precision-ball-bearing-an0622808max",
-              "https://www.colsongroup.com/cg-max-orange-5-x-2-wheel-with-precision-ball-bearing-an0522808max",
-              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-            ],
-            "claims": []
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01lto"
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_8",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I am sorry, but no part in the provided passages matches a caster with a tread width of 3.",
+            "claims": [],
             "error": null,
+            "question_id": "q_8",
+            "repeat": 1,
             "response_type": "no_match",
             "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
-              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-orange-6-x-2-wheel-with-precision-ball-bearing-an0622808max",
-              "https://www.colsongroup.com/cg-max-orange-5-x-2-wheel-with-precision-ball-bearing-an0522808max"
-            ],
-            "claims": []
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
+            ]
           }
         ]
-      }
+      },
+      "text": "What caster with tread width 3 should I get?"
     },
     {
-      "id": "q_9",
-      "text": "What CG-MAX Maroon wheel with wheel diameter 4 should I get?",
-      "expected_response": "recommend",
+      "acceptable_sku_pages": [
+        {
+          "sku": "AX0422808MAX",
+          "url": "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
+        }
+      ],
       "acceptable_skus": [
         "AX0422808MAX"
       ],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 4,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 4
         },
         {
           "field": "series",
-          "value": "CG-MAX Maroon",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "CG-MAX Maroon"
         }
       ],
+      "expected_response": "recommend",
+      "id": "q_9",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_9",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I am sorry, but no part in the provided passages matches your request for a 4-inch wheel in the CG-MAX Maroon series.",
+            "claims": [],
             "error": null,
-            "response_type": "recommend",
-            "sku": "AX0422808MAX",
+            "question_id": "q_9",
+            "repeat": 1,
+            "response_type": "no_match",
+            "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
+              "https://www.colsongroup.com/industries/robotics/",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max",
-              "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max",
-              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
-            ],
-            "claims": [
-              {
-                "field": "part_number",
-                "value": "AX0422808MAX",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "AX0422808MAX is in catalog",
-                "passage": {
-                  "id": "page_029_p26",
-                  "text": "SKU | AX0422808MAX",
-                  "url": "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
-                }
-              },
-              {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog wheel at page_029_p16",
-                "passage": {
-                  "id": "page_029_p16",
-                  "text": "CG-MAX Maroon 4 x 2 Wheel with Precision Ball Bearing",
-                  "url": "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
-                }
-              },
-              {
-                "field": "wheel_diameter",
-                "value": 4,
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog 4 at page_029_p18",
-                "passage": {
-                  "id": "page_029_p18",
-                  "text": "Wheel Diameter | 4",
-                  "url": "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
-                }
-              },
-              {
-                "field": "series",
-                "value": "CG-MAX Maroon",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog CG-MAX Maroon at page_029_p17",
-                "passage": {
-                  "id": "page_029_p17",
-                  "text": "Series | CG-MAX Maroon",
-                  "url": "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
-                }
-              }
+              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
             ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_9",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Maroon 4 x 2 wheel with precision ball bearing. Please note that a specific SKU for this item is not provided in the available text.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": null,
+                "reason": "no SKU not in catalog",
+                "status": "contradicted",
+                "unit": null,
+                "value": null
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_019_p45",
+                  "text": "CG-MAX Maroon 4 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_019_p18",
+                  "text": "Wheel Diameter | 4",
+                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": 4
+              },
+              {
+                "checked_by": "code",
+                "field": "series",
+                "passage": {
+                  "id": "page_019_p45",
+                  "text": "CG-MAX Maroon 4 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+                },
+                "reason": "part not in catalog; no evidence can apply",
+                "status": "insufficient",
+                "unit": null,
+                "value": "CG-MAX Maroon"
+              }
+            ],
             "error": null,
-            "response_type": "no_match",
+            "question_id": "q_9",
+            "repeat": 1,
+            "response_type": "recommend",
             "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max",
-              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
-            ],
-            "claims": []
+              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+            ]
           }
         ]
-      }
+      },
+      "text": "I'm looking for a wheel with wheel diameter 4 and series CG-MAX Maroon. What would you recommend?"
     },
     {
-      "id": "q_10",
-      "text": "I'm looking for a wheel with wheel diameter 4. What would you recommend?",
-      "expected_response": "recommend",
+      "acceptable_sku_pages": [
+        {
+          "sku": "AN0422808MAX",
+          "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+        },
+        {
+          "sku": "AX0422808MAX",
+          "url": "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
+        }
+      ],
       "acceptable_skus": [
         "AN0422808MAX",
         "AX0422808MAX"
@@ -887,322 +1070,398 @@
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 4,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 4
         }
       ],
+      "expected_response": "recommend",
+      "id": "q_10",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_10",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "There are two different CG-MAX wheels available with a 4-inch diameter: the orange version (SKU: AN0422808MAX) and the maroon version (SKU: AX0422808MAX). Please specify which color or model you prefer.",
+            "claims": [],
             "error": null,
-            "response_type": "recommend",
-            "sku": "AN0422808MAX",
+            "question_id": "q_10",
+            "repeat": 1,
+            "response_type": "clarify",
+            "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
-              "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-            ],
-            "claims": [
-              {
-                "field": "part_number",
-                "value": "AN0422808MAX",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "AN0422808MAX is in catalog",
-                "passage": {
-                  "id": "page_019_p26",
-                  "text": "SKU | AN0422808MAX",
-                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-                }
-              },
-              {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog wheel at page_019_p16",
-                "passage": {
-                  "id": "page_019_p16",
-                  "text": "CG-MAX Orange 4 x 2 Wheel with Precision Ball Bearing",
-                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-                }
-              },
-              {
-                "field": "wheel_diameter",
-                "value": 4,
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog 4 at page_019_p18",
-                "passage": {
-                  "id": "page_019_p18",
-                  "text": "Wheel Diameter | 4",
-                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-                }
-              }
+              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max",
+              "https://www.colsongroup.com/cg-max-maroon-4-x-2-wheel-with-precision-ball-bearing-ax0422808max"
             ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_10",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Orange wheel (SKU: AN0422808MAX) with a wheel diameter of 4. This is a precision ball bearing wheel designed for robotics applications.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": {
+                  "id": "page_019_p26",
+                  "text": "SKU | AN0422808MAX",
+                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+                },
+                "reason": "AN0422808MAX is in catalog",
+                "status": "supported",
+                "unit": null,
+                "value": "AN0422808MAX"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_019_p16",
+                  "text": "CG-MAX Orange 4 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+                },
+                "reason": "matches catalog wheel at page_019_p16",
+                "status": "supported",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_019_p18",
+                  "text": "Wheel Diameter | 4",
+                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+                },
+                "reason": "matches catalog 4 at page_019_p18",
+                "status": "supported",
+                "unit": null,
+                "value": "4"
+              }
+            ],
             "error": null,
+            "question_id": "q_10",
+            "repeat": 1,
             "response_type": "recommend",
             "sku": "AN0422808MAX",
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
               "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
               "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-            ],
-            "claims": [
-              {
-                "field": "part_number",
-                "value": "AN0422808MAX",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "AN0422808MAX is in catalog",
-                "passage": {
-                  "id": "page_019_p26",
-                  "text": "SKU | AN0422808MAX",
-                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-                }
-              },
-              {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog wheel at page_019_p16",
-                "passage": {
-                  "id": "page_019_p16",
-                  "text": "CG-MAX Orange 4 x 2 Wheel with Precision Ball Bearing",
-                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-                }
-              },
-              {
-                "field": "wheel_diameter",
-                "value": 4,
-                "unit": null,
-                "status": "supported",
-                "checked_by": "code",
-                "reason": "matches catalog 4 at page_019_p18",
-                "passage": {
-                  "id": "page_019_p18",
-                  "text": "Wheel Diameter | 4",
-                  "url": "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
-                }
-              }
             ]
           }
         ]
-      }
+      },
+      "text": "What wheel with wheel diameter 4 should I use?"
     },
     {
-      "id": "q_11",
-      "text": "I need a CG-MAX Maroon wheel with wheel diameter 8. What should I buy?",
-      "expected_response": "clarify",
+      "acceptable_sku_pages": [],
       "acceptable_skus": [],
       "constraints": [
         {
           "field": "product_type",
-          "value": "wheel",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "wheel"
         },
         {
           "field": "wheel_diameter",
-          "value": 8,
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": 8
         },
         {
           "field": "series",
-          "value": "CG-MAX Maroon",
+          "op": "eq",
           "unit": null,
-          "op": "eq"
+          "value": "CG-MAX Maroon"
         }
       ],
+      "expected_response": "clarify",
+      "id": "q_11",
       "runs": {
         "A": [
           {
-            "synthetic": false,
-            "question_id": "q_11",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
-            "error": null,
-            "response_type": "clarify",
-            "sku": null,
-            "visited": [
-              "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
-              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808",
-              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808max",
-              "https://www.colsongroup.com/cg-max-maroon-8-x-3-wheel-with-precision-ball-bearing-ax0852812max/"
-            ],
-            "claims": []
-          }
-        ],
-        "B": [
-          {
-            "synthetic": false,
-            "question_id": "q_11",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
-            "error": null,
-            "response_type": "recommend",
-            "sku": "AX0822808",
-            "visited": [
-              "https://www.colsongroup.com/industries/robotics/",
-              "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
-              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
-              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808",
-              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto"
-            ],
+            "answer_text": "I recommend the CG-MAX Maroon 8 x 2 wheel with precision ball bearing, part number AX0822808.",
             "claims": [
               {
-                "field": "part_number",
-                "value": "AX0822808",
-                "unit": null,
-                "status": "supported",
                 "checked_by": "code",
-                "reason": "AX0822808 is in catalog",
+                "field": "part_number",
                 "passage": {
                   "id": "page_023_p27",
                   "text": "SKU | AX0822808",
                   "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
-                }
+                },
+                "reason": "AX0822808 is in catalog",
+                "status": "supported",
+                "unit": null,
+                "value": "AX0822808"
               },
               {
-                "field": "product_type",
-                "value": "wheel",
-                "unit": null,
-                "status": "supported",
                 "checked_by": "code",
-                "reason": "matches catalog wheel at page_023_p16",
+                "field": "product_type",
                 "passage": {
                   "id": "page_023_p16",
                   "text": "CG-MAX Maroon 8 x 2 Wheel with Precision Ball Bearing",
                   "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
-                }
+                },
+                "reason": "matches catalog wheel at page_023_p16",
+                "status": "supported",
+                "unit": null,
+                "value": "wheel"
               },
               {
-                "field": "wheel_diameter",
-                "value": 8,
-                "unit": null,
-                "status": "supported",
                 "checked_by": "code",
-                "reason": "matches catalog 8 at page_023_p18",
+                "field": "wheel_diameter",
                 "passage": {
                   "id": "page_023_p18",
                   "text": "Wheel Diameter | 8",
                   "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
-                }
+                },
+                "reason": "matches catalog 8 at page_023_p18",
+                "status": "supported",
+                "unit": null,
+                "value": 8
               },
               {
-                "field": "series",
-                "value": "CG-MAX Maroon",
-                "unit": null,
-                "status": "supported",
                 "checked_by": "code",
-                "reason": "matches catalog CG-MAX Maroon at page_023_p17",
+                "field": "series",
                 "passage": {
                   "id": "page_023_p17",
                   "text": "Series | CG-MAX Maroon",
                   "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
-                }
+                },
+                "reason": "matches catalog CG-MAX Maroon at page_023_p17",
+                "status": "supported",
+                "unit": null,
+                "value": "CG-MAX Maroon"
               }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "q_12",
-      "text": "What caster with tread width 3 would you recommend?",
-      "expected_response": "no_match",
-      "acceptable_skus": [],
-      "constraints": [
-        {
-          "field": "product_type",
-          "value": "caster",
-          "unit": null,
-          "op": "eq"
-        },
-        {
-          "field": "tread_width",
-          "value": 3,
-          "unit": null,
-          "op": "eq"
-        }
-      ],
-      "runs": {
-        "A": [
-          {
-            "synthetic": false,
-            "question_id": "q_12",
-            "start": "A",
-            "repeat": 1,
-            "status": "ok",
+            ],
             "error": null,
-            "response_type": "no_match",
-            "sku": null,
+            "question_id": "q_11",
+            "repeat": 1,
+            "response_type": "recommend",
+            "sku": "AX0822808",
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
-              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
-              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l",
-              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01lto"
-            ],
-            "claims": []
+              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
+              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808",
+              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808max"
+            ]
           }
         ],
         "B": [
           {
-            "synthetic": false,
-            "question_id": "q_12",
-            "start": "B",
-            "repeat": 1,
-            "status": "ok",
+            "answer_text": "I recommend the CG-MAX Maroon 8 x 2 wheel, which is part number AX0822808.",
+            "claims": [
+              {
+                "checked_by": "code",
+                "field": "part_number",
+                "passage": {
+                  "id": "page_023_p27",
+                  "text": "SKU | AX0822808",
+                  "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
+                },
+                "reason": "AX0822808 is in catalog",
+                "status": "supported",
+                "unit": null,
+                "value": "AX0822808"
+              },
+              {
+                "checked_by": "code",
+                "field": "product_type",
+                "passage": {
+                  "id": "page_023_p16",
+                  "text": "CG-MAX Maroon 8 x 2 Wheel with Precision Ball Bearing",
+                  "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
+                },
+                "reason": "matches catalog wheel at page_023_p16",
+                "status": "supported",
+                "unit": null,
+                "value": "wheel"
+              },
+              {
+                "checked_by": "code",
+                "field": "wheel_diameter",
+                "passage": {
+                  "id": "page_023_p18",
+                  "text": "Wheel Diameter | 8",
+                  "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
+                },
+                "reason": "matches catalog 8 at page_023_p18",
+                "status": "supported",
+                "unit": null,
+                "value": 8
+              },
+              {
+                "checked_by": "code",
+                "field": "series",
+                "passage": {
+                  "id": "page_023_p17",
+                  "text": "Series | CG-MAX Maroon",
+                  "url": "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
+                },
+                "reason": "matches catalog CG-MAX Maroon at page_023_p17",
+                "status": "supported",
+                "unit": null,
+                "value": "CG-MAX Maroon"
+              }
+            ],
             "error": null,
-            "response_type": "no_match",
-            "sku": null,
+            "question_id": "q_11",
+            "repeat": 1,
+            "response_type": "recommend",
+            "sku": "AX0822808",
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
             "visited": [
               "https://www.colsongroup.com/industries/robotics/",
               "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
               "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
-              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228slto",
-              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228s01l"
-            ],
-            "claims": []
+              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
+              "https://www.colsongroup.com/cg-max-maroon-8-x-2-wheel-with-precision-ball-bearing-ax0822808"
+            ]
           }
         ]
+      },
+      "text": "I'm looking for a wheel with wheel diameter 8 and series CG-MAX Maroon. What would you recommend?"
+    },
+    {
+      "acceptable_sku_pages": [],
+      "acceptable_skus": [],
+      "constraints": [
+        {
+          "field": "product_type",
+          "op": "eq",
+          "unit": null,
+          "value": "wheel"
+        },
+        {
+          "field": "wheel_diameter",
+          "op": "eq",
+          "unit": null,
+          "value": 4.5
+        }
+      ],
+      "expected_response": "no_match",
+      "id": "q_12",
+      "runs": {
+        "A": [
+          {
+            "answer_text": "No part with a wheel diameter of 4.5 inches is available in the provided passages.",
+            "claims": [],
+            "error": null,
+            "question_id": "q_12",
+            "repeat": 1,
+            "response_type": "no_match",
+            "sku": null,
+            "start": "A",
+            "status": "ok",
+            "synthetic": false,
+            "visited": [
+              "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
+              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
+              "https://www.colsongroup.com/cg-max-orange-5-x-2-wheel-with-precision-ball-bearing-an0522808max",
+              "https://www.colsongroup.com/cg-max-orange-4-x-2-wheel-with-precision-ball-bearing-an0422808max"
+            ]
+          }
+        ],
+        "B": [
+          {
+            "answer_text": "No wheels with a 4.5 inch diameter are available in the provided passages. Please let me know if you would like to consider a different wheel size.",
+            "claims": [],
+            "error": null,
+            "question_id": "q_12",
+            "repeat": 1,
+            "response_type": "no_match",
+            "sku": null,
+            "start": "B",
+            "status": "ok",
+            "synthetic": false,
+            "visited": [
+              "https://www.colsongroup.com/industries/robotics/",
+              "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/",
+              "https://www.colsongroup.com/38-series-maintenance-free-top-plate-swivel-caster-with-8-x-2-green-tread-on-aluminum-core-pm-round-polyurethane-aluminum-core-wheel-38pm08228sto",
+              "https://www.colsongroup.com/cg-max-orange-8-x-2-wheel-with-precision-ball-bearing-an0822808max",
+              "https://www.colsongroup.com/cg-max-orange-5-x-2-wheel-with-precision-ball-bearing-an0522808max"
+            ]
+          }
+        ]
+      },
+      "text": "What wheel with wheel diameter 4.5 should I get?"
+    }
+  ],
+  "site": "colsongroup.com",
+  "start_pages": {
+    "A": {
+      "label": "AMR & AGV Caster and Wheel Selection Guide",
+      "url": "https://www.colsongroup.com/robotics-caster-wheel-selection-guide/"
+    },
+    "B": {
+      "label": "Robotics Casters & Drive Wheels for AMRs and AGVs",
+      "url": "https://www.colsongroup.com/industries/robotics/"
+    }
+  },
+  "summary": {
+    "A": {
+      "correct_cited": {
+        "den": 6,
+        "num": 1
+      },
+      "correct_clarify_or_nomatch": {
+        "den": 6,
+        "num": 5
+      },
+      "errors": {
+        "den": 12,
+        "num": 0
+      },
+      "not_checked_runs": 0,
+      "unsupported": {
+        "den": 3,
+        "num": 2
+      }
+    },
+    "B": {
+      "correct_cited": {
+        "den": 6,
+        "num": 3
+      },
+      "correct_clarify_or_nomatch": {
+        "den": 6,
+        "num": 5
+      },
+      "errors": {
+        "den": 12,
+        "num": 0
+      },
+      "not_checked_runs": 0,
+      "unsupported": {
+        "den": 6,
+        "num": 3
       }
     }
-  ]
+  },
+  "synthetic": false
 }

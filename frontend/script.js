@@ -56,7 +56,11 @@ function pairedResult(q, hasB) {
   if (!hasB) return null;
   const a = sideScore(q, 'A'), b = sideScore(q, 'B');
   if (a.skipped || b.skipped) return { key: 'out', label: 'Left out, not checked' };
-  return a.num > b.num ? { key: 'win', label: 'A wins' } : a.num < b.num ? { key: 'loss', label: 'B wins' } : { key: 'tie', label: 'Tie' };
+  if (a.num > b.num) return { key: 'win', label: 'A wins' };
+  if (a.num < b.num) return { key: 'loss', label: 'B wins' };
+  if (a.den > 0 && b.den > 0 && a.num === 0) return { key: 'contradicted', label: 'Tie, neither correct' };
+  if (a.num === a.den && b.num === b.den && a.den > 0) return { key: 'supported', label: 'Tie, both correct' };
+  return { key: 'tie', label: 'Tie' };
 }
 
 /* ---------------------------------------------------------------- the API (demo stub for T11) */
@@ -347,6 +351,36 @@ function renderResults(r, live) {
 }
 
 /* ---------------------------------------------------------------- evidence (layout B) */
+// D75: internal passage and page ids leave the reasons at display time; recorded results keep them
+const reasonText = r => String(r ?? '')
+  .replace(/^(matches catalog .*) at \S+$/, '$1')
+  .replace(/^(value matches catalog but cited passage is not its evidence) \(.*\)$/, '$1')
+  .replace(/^cited passage .* not found on page .*$/, 'cited passage not found on the cited page');
+// D73: an expected SKU links to the page where code verified it (acceptable_sku_pages, same order); old results have none
+function skuHtml(q, i) {
+  const sku = q.acceptable_skus[i], url = safeUrl((q.acceptable_sku_pages || [])[i]?.url);
+  return url ? `<a class="link mono" href="${esc(url)}" rel="noopener nofollow" target="_blank">${esc(sku)}</a>` : `<span class="mono">${esc(sku)}</span>`;
+}
+const orList = xs => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}` : xs[0]);
+const OTHER = { clarify: 'a clarifying question', no_match: 'a “no part matches” answer' };
+function missLine(q, run) {
+  const rightPart = q.expected_response === 'recommend' && run.response_type === 'recommend' && !!normSku(run.sku)
+    && q.acceptable_skus.some(k => normSku(k) === normSku(run.sku));
+  if (rightPart) {
+    const n = run.claims.length, k = run.claims.filter(c => c.status !== 'supported').length;
+    return n ? `Right part, but ${k} of ${n} claims ${k === 1 ? 'is' : 'are'} not supported.` : 'Right part, but the answer cites no evidence.';
+  }
+  const skus = q.acceptable_skus;
+  const e = q.expected_response === 'recommend'
+    ? (skus.length > 3 ? `one of the ${skus.length} acceptable SKUs` : orList(skus.map((_, i) => skuHtml(q, i))))
+    : OTHER[q.expected_response] || esc(q.expected_response);
+  // D79i: a placeholder the model wrote for the part number ("null", "none", blank) reads as none; what it wrote stays quoted
+  const said = typeof run.sku === 'string' ? run.sku.trim() : '';
+  const g = run.response_type === 'recommend'
+    ? (['', 'NULL', 'NONE'].includes(normSku(run.sku)) ? `a recommendation with no part number${said ? ` (the AI wrote “${esc(said)}”)` : ''}` : `<span class="mono">${esc(run.sku)}</span>`)
+    : OTHER[run.response_type] || esc(run.response_type);
+  return `Expected ${e}, got ${g}.`;
+}
 function claimRow(c) {
   const by = c.checked_by === 'code' ? ['code', 'Checked by code'] : c.checked_by === 'judge' ? ['judge', 'AI-judged'] : ['none', 'Not checked'];
   const value = c.value === null ? '<span class="muted">not stated</span>' : `${esc(c.value)}${c.unit ? ` ${esc(c.unit)}` : ''}`;
@@ -357,7 +391,7 @@ function claimRow(c) {
   return `<tr>
     <th scope="row">${esc(fieldName(c.field))}<span class="claim__val">${value}</span></th>
     <td><span class="tag tag--${esc(c.status)}">${esc(STATUS[c.status] || c.status)}</span><span class="badge-by badge-by--${by[0]}">${by[1]}</span></td>
-    <td><p class="claim__reason">${esc(c.reason)}</p>${passage}</td>
+    <td><p class="claim__reason">${esc(reasonText(c.reason))}</p>${passage}</td>
   </tr>`;
 }
 function runCard(q, run, label) {
@@ -369,7 +403,10 @@ function runCard(q, run, label) {
   const visited = run.visited.length
     ? `<ul class="visited">${run.visited.map(u => { const s = safeUrl(u); return `<li>${s ? `<a class="link mono" href="${esc(s)}" rel="noopener nofollow" target="_blank">${esc(shortUrl(u))}</a>` : esc(u)}</li>`; }).join('')}</ul>`
     : '<p class="muted">No pages beyond the starting page.</p>';
-  return `<article class="run">${head}
+  const miss = !ok && !notChecked(run)
+    ? `<p class="run__miss">${missLine(q, run)}</p>${run.answer_text ? `<p class="t-label">The AI’s answer</p><blockquote class="passage"><p>“${esc(run.answer_text)}”</p></blockquote>` : ''}`
+    : '';
+  return `<article class="run">${head}${miss}
     <dl class="run__facts"><div><dt>Answer</dt><dd>${esc(RESPONSE[run.response_type] || run.response_type)}</dd></div>
       <div><dt>SKU</dt><dd class="mono">${run.sku ? esc(run.sku) : '<span class="muted">none</span>'}</dd></div></dl>
     ${run.claims.length ? `<table class="claims"><caption class="sr-only">Claims in this answer</caption><thead><tr><th scope="col">Claim</th><th scope="col">Verdict</th><th scope="col">Reason and passage</th></tr></thead><tbody>${run.claims.map(claimRow).join('')}</tbody></table>`
@@ -417,7 +454,7 @@ function renderEvidence(qid) {
   $('#q-pick').innerHTML = `<span>Q${qn + 1}. ${esc(q.text)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4"/></svg>`;
   $('#q-list').innerHTML = r.questions.map((x, i) => `<li role="option" id="qo-${i}" data-id="${esc(x.id)}" aria-selected="${x.id === qid}">Q${i + 1}. ${esc(x.text)}</li>`).join('');
   current = qid;
-  const skus = q.acceptable_skus.length ? q.acceptable_skus.map(esc).join(', ') : 'none (no part should be recommended)';
+  const skus = q.acceptable_skus.length ? q.acceptable_skus.map((_, i) => skuHtml(q, i)).join(', ') : 'none (no part should be recommended)';
   $('#evidence-body').innerHTML = `
     <p class="ev__expect">Expected: ${esc(RESPONSE[q.expected_response] || q.expected_response).toLowerCase()} · Acceptable SKUs: <span class="mono">${skus}</span></p>
     <div class="ev__cols ev__cols--${sides.length}">${sides.map(s => `<section class="ev__col" aria-label="Starting page ${s}">

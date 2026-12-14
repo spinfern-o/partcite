@@ -1,6 +1,6 @@
 # Results and API contract
 
-Shared by backend and frontend. Field names, statuses and error strings are exact. Fixture: `frontend/demo/colson.json` (synthetic).
+Shared by backend and frontend. Field names, statuses and error strings are exact. Fixtures: `frontend/demo/colson.json` (a recorded live audit) and `frontend/demo/seeded-failure.json` (synthetic).
 
 ## Conventions
 
@@ -61,7 +61,7 @@ When the verified catalog gives no question to ask (for example every SKU states
 
 ### POST /api/answer
 
-Request `{question_id, start}` where `start` is `"A"` or `"B"`. Response `{run}`, ungraded: Run fields as below, but each claim is the answer model's raw claim (`field`, `value`, `unit`, `page_id`, `passage_id`, `quote`) with no `status`. Clients read only `status` and `error` from it. Only `/api/grade` returns contract claims, and it grades only ungraded runs; a graded run is never graded again.
+Request `{question_id, start}` where `start` is `"A"` or `"B"`. Response `{run}`, ungraded: Run fields as below (including `answer_text`), but each claim is the answer model's raw claim (`field`, `value`, `unit`, `page_id`, `passage_id`, `quote`) with no `status`. Clients read only `status` and `error` from it. Only `/api/grade` returns contract claims, and it grades only ungraded runs; a graded run is never graded again.
 
 ```json
 {"question_id": "q1", "start": "A"}
@@ -111,7 +111,7 @@ Quota (1 new audit per visitor per day, plus a global daily cap) is counted at `
 
 Fields: `synthetic`, `site`, `date`, `models{answer, judge}`, `prompt_version`, `start_pages{A{url,label}, B{url,label}|null}`, `summary{A, B}` (`B` is `null` when `start_pages.B` is `null`), `paired{wins, ties, losses}`, `questions[]`.
 
-Each question: `id`, `text`, `expected_response` (`recommend | clarify | no_match`), `acceptable_skus` (list of SKUs, computed by code from the verified catalog, not by the AI; empty for `clarify` and `no_match`), `constraints` (`[{field, value, unit, op}]`, computed by code; `op` is `eq | gte | lte`, missing means `eq`; `gte` holds when the SKU's value is at least `value`, compared after unit conversion), `runs{A:[run], B:[run]}`.
+Each question: `id`, `text`, `expected_response` (`recommend | clarify | no_match`), `acceptable_skus` (list of SKUs, computed by code from the verified catalog, not by the AI; empty for `clarify` and `no_match`), `acceptable_sku_pages` (`[{sku, url}]`, one per `acceptable_skus` entry in the same order, computed by code; `url` is the snapshot page where code verified the part number, `null` when the SKU or page is unknown; `[]` when `acceptable_skus` is empty), `constraints` (`[{field, value, unit, op}]`, computed by code; `op` is `eq | gte | lte`, missing means `eq`; `gte` holds when the SKU's value is at least `value`, compared after unit conversion), `runs{A:[run], B:[run]}`.
 
 ### Grading states
 
@@ -149,20 +149,22 @@ A run with any `not_checked` claim is **not-checked**: excluded from both num an
   },
   "paired": {"wins": 2, "ties": 2, "losses": 1},
   "questions": [
-    {"id": "q1", "text": "I need a swivel caster with an 8 in wheel that holds at least 400 lb.", "expected_response": "recommend", "acceptable_skus": ["SYN-CST-0820"], "constraints": [{"field": "wheel_diameter", "value": 8, "unit": "in"}, {"field": "load_capacity", "value": 400, "unit": "lb", "op": "gte"}], "runs": {"A": [], "B": []}}
+    {"id": "q1", "text": "I need a swivel caster with an 8 in wheel that holds at least 400 lb.", "expected_response": "recommend", "acceptable_skus": ["SYN-CST-0820"], "acceptable_sku_pages": [{"sku": "SYN-CST-0820", "url": "https://colson.example/casters/syn-cst-0820"}], "constraints": [{"field": "wheel_diameter", "value": 8, "unit": "in"}, {"field": "load_capacity", "value": 400, "unit": "lb", "op": "gte"}], "runs": {"A": [], "B": []}}
   ]
 }
 ```
 
 ## Run
 
-Fields: `synthetic`, `question_id`, `start` (`"A"` or `"B"`), `repeat` (int, 1-based), `status` (`ok | parse_error | api_error`), `error` (string, or `null` when `status` is `ok`), `response_type` (`recommend | clarify | no_match`, `null` when `status` is not `ok`), `sku` (string or `null`), `visited[]` (URLs), `claims[]`.
+Fields: `synthetic`, `question_id`, `start` (`"A"` or `"B"`), `repeat` (int, 1-based), `status` (`ok | parse_error | api_error`), `error` (string, or `null` when `status` is `ok`), `response_type` (`recommend | clarify | no_match`, `null` when `status` is not `ok`), `sku` (string or `null`), `visited[]` (URLs), `claims[]`, `answer_text` (the answer model's own reply to the buyer: a string of at most 500 characters, stripped, a longer reply cut to its first 499 characters plus `…`; `null` when `status` is not `ok` or the reply has no non-empty `answer` string; present on every run).
+
+Results, runs and same-day caches recorded before `answer_text` and `acceptable_sku_pages` existed lack them; clients treat a missing field as `null` / `[]`.
 
 Claim fields: `field`, `value` (`null` if not stated), `unit` (`null` if none), `status` (`supported | contradicted | insufficient | needs_judge | not_checked`), `checked_by` (`"code"`, `"judge"`, or `null` for `needs_judge` and `not_checked`), `reason`, `passage{id, text, url}`. `passage` is `null` when no passage is cited (for example, a constraint the answer never states).
 
 `field` takes a fixed set of values: `part_number`, `product_type`, plus the field names of the question's `constraints` (for example `wheel_diameter`, `load_capacity`, `max_temperature`). There is no `citation` claim; each claim carries its own `passage`.
 
-Public output holds cited excerpts and links only, never full pages.
+Public output holds cited excerpts, links and the answer model's own reply (at most 500 characters), never full pages.
 
 ```json
 {
@@ -177,20 +179,21 @@ Public output holds cited excerpts and links only, never full pages.
   "visited": ["https://colson.example/casters/syn-cst-0820"],
   "claims": [
     {"field": "load_capacity", "value": 450, "unit": "lb", "status": "supported", "checked_by": "code", "reason": "450 lb >= 400 lb", "passage": {"id": "p-001", "text": "SYN-CST-0820 swivel caster, 8 in wheel, 450 lb capacity per caster.", "url": "https://colson.example/casters/syn-cst-0820"}}
-  ]
+  ],
+  "answer_text": "I recommend SYN-CST-0820, a swivel caster with an 8 in wheel that holds 450 lb."
 }
 ```
 
 Errored run (`parse_error` or `api_error`):
 
 ```json
-{"synthetic": true, "question_id": "q3", "start": "A", "repeat": 1, "status": "parse_error", "error": "answer was not valid JSON", "response_type": null, "sku": null, "visited": [], "claims": []}
+{"synthetic": true, "question_id": "q3", "start": "A", "repeat": 1, "status": "parse_error", "error": "answer was not valid JSON", "response_type": null, "sku": null, "visited": [], "claims": [], "answer_text": null}
 ```
 
 In-progress run (inside `/api/grade`, after code checks and before the judge; no endpoint returns it):
 
 ```json
-{"synthetic": true, "question_id": "q2", "start": "B", "repeat": 1, "status": "ok", "error": null, "response_type": "recommend", "sku": "SYN-CST-0820", "visited": ["https://colson.example/casters/syn-cst-0820"], "claims": [{"field": "max_temperature", "value": 150, "unit": "F", "status": "needs_judge", "checked_by": null, "reason": "code cannot settle; waiting for judge", "passage": {"id": "p-001", "text": "SYN-CST-0820 operating range -20 to 180 F.", "url": "https://colson.example/casters/syn-cst-0820"}}]}
+{"synthetic": true, "question_id": "q2", "start": "B", "repeat": 1, "status": "ok", "error": null, "response_type": "recommend", "sku": "SYN-CST-0820", "visited": ["https://colson.example/casters/syn-cst-0820"], "claims": [{"field": "max_temperature", "value": 150, "unit": "F", "status": "needs_judge", "checked_by": null, "reason": "code cannot settle; waiting for judge", "passage": {"id": "p-001", "text": "SYN-CST-0820 operating range -20 to 180 F.", "url": "https://colson.example/casters/syn-cst-0820"}}], "answer_text": null}
 ```
 
 The fixture holds one such run under the top-level `in_progress_example` key (not part of any score).

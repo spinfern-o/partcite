@@ -123,7 +123,7 @@ h2 .muted { font-style: italic; }
 .qrow__exp { font-size: var(--t-small); }
 /* desktop: question, expected answer, scores and result sit on one line, so 12 rows fit one screen */
 @media (min-width: 1024px) {
-  .qrow { grid-template-columns: 40px minmax(0, 1fr) 190px 120px 100px; }
+  .qrow { grid-template-columns: 40px minmax(0, 1fr) 190px 84px 136px; }
   .qrow__text { display: contents; }
 }
 .qrow__per { font-size: var(--t-small); }

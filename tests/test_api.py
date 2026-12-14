@@ -455,11 +455,11 @@ def test_answer_503_is_busy_and_counted(st, monkeypatch):  # D44, D45
     r = post(A, question_id="q_1", start="A")
     assert (r.status_code, r.json) == (502, BUSY_BODY("answer"))
     assert st.get(answer_key(SITE, DATE, "q_1", "A")) is None
-    assert st.get("calls:2026-12-12T07:answer_v2:503") == 1
+    assert st.get("calls:2026-12-12T07:answer_v3:503") == 1
     monkeypatch.setattr(A, "ask", counting(None, "api_error", "504 DEADLINE_EXCEEDED"))
     r = post(A, question_id="q_1", start="A")
     assert (r.status_code, r.json) == (502, {"error": "provider failed", "step": "answer", "retry_after": 60})
-    assert st.get("calls:2026-12-12T07:answer_v2:504") == 1
+    assert st.get("calls:2026-12-12T07:answer_v3:504") == 1
     monkeypatch.setattr(A, "ask", counting(None, "api_error", "429 RESOURCE_EXHAUSTED"))
     r = post(A, question_id="q_1", start="A")
     assert (r.status_code, r.json) == S.rate_limited("answer")[::-1] and st.get(answer_key(SITE, DATE, "q_1", "A")) is None

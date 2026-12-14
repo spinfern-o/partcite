@@ -49,6 +49,12 @@
       "acceptable_skus": [
         "SYN-CST-0820"
       ],
+      "acceptable_sku_pages": [
+        {
+          "sku": "SYN-CST-0820",
+          "url": "https://seeded-failure.example/products/syn-cst-0820"
+        }
+      ],
       "constraints": [
         {
           "field": "wheel_diameter",
@@ -116,7 +122,8 @@
                   "url": "https://seeded-failure.example/products/syn-whl-0820"
                 }
               }
-            ]
+            ],
+            "answer_text": "I recommend SYN-WHL-0820, a swivel caster with an 8 in wheel that holds 450 lb."
           }
         ]
       }

@@ -6,8 +6,9 @@ from backend.audit.judge import judge_claim
 from backend.audit.llm import GEMINI_MODEL, ask
 from backend.audit.retrieve import retrieve
 from backend.audit.score import score
+from backend.audit.units import normalize_sku
 
-PROMPT_VERSION = "answer_v2"
+PROMPT_VERSION = "answer_v3"
 PROMPT = (Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.txt").read_text()
 TYPES = {"recommend", "clarify", "no_match"}
 MAX_JUDGE = 10  # owner F5: judge calls per grade
@@ -22,7 +23,7 @@ def answer_question(question: dict, start_page_id: str, pages: list[dict], ask=a
     vals = {"fields": ", ".join(fields) or "none", "question": question["text"], "passages": shown}
     prompt = re.sub(r"\{(fields|question|passages)\}", lambda m: vals[m[1]], PROMPT)  # one pass: no token in the question or a page is expanded
     run = {"synthetic": False, "question_id": question["id"], "start": start, "repeat": repeat, "status": "api_error",
-           "error": "start page not in snapshot", "response_type": None, "sku": None, "visited": [], "claims": []}
+           "error": "start page not in snapshot", "response_type": None, "sku": None, "visited": [], "claims": [], "answer_text": None}
     if not got["visited"]:
         return run  # no model call
     out = ask("gemini", GEMINI_MODEL, prompt, PROMPT_VERSION)
@@ -32,6 +33,9 @@ def answer_question(question: dict, start_page_id: str, pages: list[dict], ask=a
         run.update(status="parse_error", error="answer has no valid response_type")
     if run["status"] != "ok":
         return run
+    said = parsed.get("answer")
+    said = said.strip() if isinstance(said, str) else ""
+    run["answer_text"] = (said if len(said) <= 500 else said[:499] + "…") or None
     allowed = {"part_number", "product_type", *fields}
     claims = parsed.get("claims")
     run.update(response_type=parsed["response_type"], sku=parsed.get("sku") if isinstance(parsed.get("sku"), str) else None,
@@ -40,6 +44,7 @@ def answer_question(question: dict, start_page_id: str, pages: list[dict], ask=a
 
 
 def _grade_run(q, run, catalog, pages, judge, budget):
+    run = {**run, "answer_text": run.get("answer_text")}  # runs stored before D72 lack the key
     if run["status"] != "ok":
         return run  # errored runs bypass score()
     claims = score(q, run, catalog, pages)["claims"]
@@ -59,6 +64,13 @@ def _grade_run(q, run, catalog, pages, judge, budget):
     return {**run, "claims": claims}
 
 
+def sku_pages(skus, catalog, pages) -> list[dict]:
+    """D72: where code verified each part number (its catalog part_number page); url None when SKU or page is unknown."""
+    url = {p["id"]: p["url"] for p in pages}
+    rec = {normalize_sku(s["sku"]): s for s in catalog.get("skus", [])}
+    return [{"sku": k, "url": url.get(((rec.get(normalize_sku(k)) or {}).get("fields", {}).get("part_number") or {}).get("page_id"))} for k in skus]
+
+
 def grade(questions, runs, catalog, pages, judge=judge_claim, max_judge=MAX_JUDGE) -> list[dict]:
     budget, graded = [max_judge], []
     unknown = {r["question_id"] for r in runs} - {q["id"] for q in questions}
@@ -70,5 +82,5 @@ def grade(questions, runs, catalog, pages, judge=judge_claim, max_judge=MAX_JUDG
             if r["question_id"] == q["id"] and r["start"] in by_start:  # unknown start: skipped
                 by_start[r["start"]].append(_grade_run(q, r, catalog, pages, judge, budget))
         graded.append({"id": q["id"], "text": q["text"], "expected_response": q["expected_response"],
-                       "acceptable_skus": q["acceptable_skus"], "constraints": q["constraints"], "runs": by_start})
+                       "acceptable_skus": q["acceptable_skus"], "acceptable_sku_pages": sku_pages(q["acceptable_skus"], catalog, pages), "constraints": q["constraints"], "runs": by_start})
     return graded

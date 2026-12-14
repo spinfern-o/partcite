@@ -36,14 +36,14 @@ A part the AI cannot reach within 4 pages and 3 hops is reported as a site-struc
 
 **Catalog extraction on Colson (baseline).** Against a hand-checked baseline of 12 SKUs and 99 fields, the T8 extraction found 12/12 SKUs and 96/99 fields (97.0%) after verification. Caveats: the field vocabulary in `prompts/extract_v1.txt` is tuned to casters and wheels, so other product types are unmeasured; the baseline is one site; and the verified catalog also holds 3 real parts outside the baseline. See [docs/limits.md](docs/limits.md) (T8 results) for the definition of a correct field and the remaining misses.
 
-**Live sample audit (run 4, Colson, 2026-12-12).** Answer model `gemini-3.1-flash-lite`, judge `openai/gpt-oss-120b`, prompt `answer_v2`, 12 questions.
+**Live sample audit (Colson, production, 2026-12-13).** Answer model `gemini-3.1-flash-lite`, judge `openai/gpt-oss-120b`, prompt `answer_v3`, 12 questions. Each wrong answer shows the answer model's own reply.
 
 | | correct-and-cited | correct clarify / no-match | unsupported | errors |
 |---|---|---|---|---|
-| Start page A (selection guide) | 3/6 | 6/6 | 0/3 | 0/12 |
-| Start page B (robotics hub) | 3/6 | 5/6 | 1/4 | 0/12 |
+| Start page A (selection guide) | 1/6 | 5/6 | 2/3 | 0/12 |
+| Start page B (robotics hub) | 3/6 | 5/6 | 3/6 | 0/12 |
 
-Paired: 2 wins, 9 ties, 1 loss for A. The data is in `frontend/demo/colson.json`.
+Paired: 0 wins, 10 ties, 2 losses for A. The data is in `frontend/demo/colson.json`.
 
 Treat these as one snapshot. The AI is not fully consistent: the same question can get a different answer on another run, so scores can swing between audits. In dev checks the same question gave a recommendation in some runs and a clarifying question in others ([docs/limits.md](docs/limits.md), T9 follow-up).
 

@@ -18,5 +18,10 @@
     "check": "screen-height",
     "target": "#evidence section",
     "reason": "app view whose length follows the audit data: both runs, every claim and its passage stack on a phone, so its height is set by the data"
+  },
+  {
+    "check": "section-gaps",
+    "target": "section#evidence / section#faq",
+    "reason": "app view whose length follows the audit data: #evidence is the rule's two screens and the picked question's runs fill 779-1438px of it, so the space above #faq runs 362-1021px across the sample's 12 questions; stretching the cards to even it drew blank panels the checker counts as content (D77, D78)"
   }
 ]

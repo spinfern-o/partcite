@@ -155,3 +155,6 @@ Real per-audit cost: extraction takes about 10 Gemini calls for 29 pages at 15,0
 - **Counters (D45):** every real AI call increments `calls:{UTC YYYY-MM-DDTHH}:{prompt_version}:{ok|parse_error|429|503|504|error}` in Redis, TTL 90 days, best effort (a failed write is logged and never fails the step; 2 s timeout, which `CALL_BUDGET_S` now leaves room for: 18 + 30 + 2 + 10 spare = 60).
 - **Cap unchanged (D46):** published cap stays 10. Worst case 10 audits x (39 + 8 busy retries) = 470 <= 500 Gemini RPD.
 - **Tuning trigger:** after 2 weeks of counts, revisit the schedule, the retry count and the extraction fallback (D43) if 503 hours show up.
+
+### D72 dev check: answer_v3 (2026-12-13, 4 Gemini calls, 0 Groq)
+- t9c q_1–q_4 from start A (page_001): all 4 replies parsed, all carry `answer` (103–249 chars), claims structure valid; no 503. q_3/q_4 drifted recommend/claims vs the saved v2 runs (run-to-run variance, accepted 2026-12-12). answer_v3 ships.
