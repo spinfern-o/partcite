@@ -71,7 +71,7 @@ h2 .muted { font-style: italic; }
 @media (max-width: 480px) { .hero--triptych .ly-collage { flex: none; min-height: 0; height: 156px; } }
 .hero--triptych .hero__cta .audit-form { width: 100%; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 .hero--triptych .hero__cta .audit-form .btn { width: 100%; height: 56px; font-size: var(--t-body); }
-.audit-form .second summary { cursor: pointer; font: 500 var(--t-small)/1.4 var(--font-text); color: var(--action); min-height: 44px; display: flex; align-items: center; }
+.audit-form .second summary, .audit-qs summary { cursor: pointer; font: 500 var(--t-small)/1.4 var(--font-text); color: var(--action); min-height: 44px; display: flex; align-items: center; }
 .audit-form .second[open] summary { margin-bottom: var(--s-2); }
 
 /* ---------------------------------------------------------------- progress and states */
@@ -83,11 +83,15 @@ h2 .muted { font-style: italic; }
 .step.is-now { color: var(--action); font-weight: 500; } .step.is-now .step__dot { border-width: 3px; }
 .step__note { font-size: var(--t-small); color: var(--muted); font-weight: 400; }
 .audit-now { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); margin: 0 0 var(--s-5); }
-.ticks { border-collapse: collapse; font-size: var(--t-small); }
-.ticks caption { text-align: left; padding-bottom: var(--s-3); color: var(--muted); }
-.ticks th { font-weight: 500; text-align: left; padding: var(--s-1) var(--s-4) var(--s-1) 0; }
-.ticks td { padding: var(--s-1) var(--s-4) var(--s-1) 0; }
+.ticks { display: grid; gap: var(--s-3); font-size: var(--t-small); }
+.ticks p { margin: 0; }
+.ticks__cap { color: var(--muted); }
+.ticks__row { display: grid; grid-template-columns: minmax(0, 11em) auto; justify-content: start; align-items: center; column-gap: var(--s-4); row-gap: var(--s-1); }
+.ticks__page { font-weight: 500; overflow-wrap: anywhere; }
+.ticks__set { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 639px) { .ticks__row { grid-template-columns: minmax(0, 1fr); } }
 .tick { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-strong); vertical-align: middle; }
+.tick--now { border: 2px solid var(--action); }
 .tick--ok { background: var(--ok-ink); border-color: var(--ok-ink); }
 .tick--err { background: var(--bad-ink); border-color: var(--bad-ink); }
 .unreached { margin-top: var(--s-6); }
@@ -297,3 +301,25 @@ footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
 
 /* D86 L2: the home footer's Privacy and Terms links rest on an underline, so they read as links beside "© Partcite" (the kit's in-text rest line, 45% of the text colour) */
 .footer__legal a { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); text-underline-offset: 3px; }
+
+/* D88: the waiting screen. #audit grows rather than lay its rows over the next section on a short screen (as #report);
+   a fact line per step; a retry wait in the kit's amber tint; "Not read" one line a page; the questions list */
+#audit { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+#audit > .wrap { height: auto; }
+.audit-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.audit-fact { margin: 0 0 var(--s-3); max-width: 60ch; overflow-wrap: anywhere; }
+.audit-side .note.busy { margin-block: 0 var(--s-4); padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--mid-bg); color: var(--mid-ink); }
+.unreached li { display: flex; flex-wrap: wrap; column-gap: var(--s-3); }
+.audit-side .unreached { margin-top: var(--s-5); }
+.audit-side .ticks { margin-top: var(--s-4); }
+.audit-qs { font-size: var(--t-small); }
+.audit-qs ol { margin: 0; padding-left: 1.6em; display: grid; gap: var(--s-1); }
+.steps-all { min-height: 44px; padding: 0; border: 0; background: none; font: 500 var(--t-small)/1.4 var(--font-text); color: var(--action); cursor: pointer; }
+/* side by side, the questions list sits under the steps; stacked (under 1024), the list shows the current step until opened, and the
+   step line it repeats leaves the side */
+@media (min-width: 1024px) {
+  .audit-grid:has(> .audit-qs:not([hidden])) { grid-template-rows: auto 1fr; row-gap: var(--s-4); }
+  .audit-grid:has(> .audit-qs:not([hidden])) > .audit-side { grid-row: span 2; }
+  .steps-all { display: none; }
+}
+@media (max-width: 1023px) { .steps:not(.is-open) > .step:not(.is-now), .audit-side > .audit-now { display: none; } }

@@ -504,3 +504,16 @@ def test_snapshot_reads_the_sitemap(st, monkeypatch):  # D53, D59
     monkeypatch.setattr(SN, "snapshot", fake)
     snap(SN.app.test_client(), "https://x.test/", "1.1.1.1")
     assert seen == [SN.sitemap_urls]
+
+
+# D87: a saved question set is reused only while the part numbers the catalog left out are the same
+def test_questions_redrafted_when_left_out_part_numbers_change(st, monkeypatch):
+    seed(st); st.d.pop(key(SITE, DATE, "questions"))
+    ask = counting({"questions": []}); monkeypatch.setattr(Q, "ask", ask)
+    post(Q)
+    assert ask.n == 1 and st.get(f"questions:{SITE}")["unlisted"] == []
+    more = [PAGES[0], {**PAGES[1], "passages": PAGES[1]["passages"] + [{"id": "pc", "text": "ABC-200 caster, 10 in wheel."}]}]
+    st.put(key(SITE, DATE, "pages"), more); st.d.pop(key(SITE, DATE, "questions"))  # same catalog, a part it left out
+    ask2 = counting({"questions": []}); monkeypatch.setattr(Q, "ask", ask2)
+    assert post(Q).status_code == 200
+    assert ask2.n == 1 and st.get(f"questions:{SITE}")["unlisted"] == ["ABC-200"]

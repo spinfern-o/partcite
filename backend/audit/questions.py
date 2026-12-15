@@ -3,11 +3,12 @@ import itertools
 import json
 import logging
 import re
+from collections import Counter
 from pathlib import Path
 
 from backend.audit.llm import GEMINI_MODEL, ask
-from backend.audit.score import RATING_FIELDS, _facts, _match, _num, _states
-from backend.audit.units import to_base_unit
+from backend.audit.score import RATING_FIELDS, _codes, _facts, _match, _num, _shortest, _states
+from backend.audit.units import normalize_sku, to_base_unit
 
 PROMPT_VERSION = "questions_v2"
 PROMPT = (Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.txt").read_text()
@@ -113,9 +114,44 @@ def _unknown(rec, c):
         _match(fact["value"], fact.get("unit"), c["value"], c.get("unit"), c["field"]) is None
 
 
-def _complete(cons, matches, catalog):
-    """No SKU outside matches might still meet every constraint: else a one/several/no_match key could leave it out."""
-    return not any(s["sku"] not in matches and all(_satisfies(s, c, None) or _unknown(s, c) for c in cons)
+def unlisted_parts(catalog: dict, pages: list[dict]) -> dict:
+    """D87: part numbers on the crawled pages that the catalog left out (score._codes), each with the passages that might state
+    its specs: those naming it, and those on its page naming no part. D87b: text on most pages (a footer) lends no page evidence."""
+    listed = {normalize_sku(s["sku"]) for s in catalog.get("skus", [])}
+    shortest = _shortest(catalog)
+    on = Counter(x for p in pages for x in {q["text"] for q in p.get("passages", [])})
+    sitewide = {x for x, k in on.items() if k >= max(3, len(pages) / 2)}
+    shared = [x for x in sitewide if not _codes(x, shortest)]  # D87c: a site-wide code is read with the other site-wide text
+    out = {}
+    for p in pages:
+        texts = [q["text"] for q in p.get("passages", [])]
+        named = [_codes(x, shortest) for x in texts]
+        free = [x for x, n in zip(texts, named) if not n]
+        for x, n in zip(texts, named):
+            for t in n:
+                if normalize_sku(t) not in listed:
+                    out.setdefault(t, set()).update([x, *shared] if x in sitewide else [x, *free])
+    return out
+
+
+def _maybe(unlisted):
+    """D87: constraints -> might an unlisted part meet them all? It might when its passages state every value (units ignored)."""
+    texts, hits = set().union(*unlisted.values()), {}
+
+    def check(cons):
+        for c in cons:
+            k = json.dumps(c["value"])
+            if k not in hits:  # cached per value: up to MAX_COMBOS checks per catalog
+                said = {x for x in texts if _states(x, c["value"])}
+                hits[k] = {t for t, xs in unlisted.items() if not xs.isdisjoint(said)}
+        return bool(set(unlisted).intersection(*(hits[json.dumps(c["value"])] for c in cons)))
+    return check
+
+
+def _complete(cons, matches, catalog, maybe=lambda cons: False):
+    """No SKU outside matches might still meet every constraint: else a one/several/no_match key could leave it out.
+    D87: nor might a part number the catalog left out (maybe)."""
+    return not maybe(cons) and not any(s["sku"] not in matches and all(_satisfies(s, c, None) or _unknown(s, c) for c in cons)
                    for s in catalog.get("skus", []))
 
 
@@ -141,7 +177,7 @@ def _key(cons):
 MAX_FIELDS, MAX_COMBOS = 6, 5000  # work caps so a 200-SKU x 15-field catalog stays well under the request budget
 
 
-def _match_specs(catalog, skus, fields):
+def _match_specs(catalog, skus, fields, maybe=lambda cons: False):
     """recommend-one / several / clarify targets: constraint sets copied from real SKUs, product_type + up to 3 fields
     (of the SKU's first MAX_FIELDS fields by priority; at most MAX_COMBOS sets in SKU order)."""
     combos, seen = [], set()
@@ -173,7 +209,7 @@ def _match_specs(catalog, skus, fields):
     for cons in combos:
         m = acceptable_skus(cons, catalog)
         diff = _differing(m, catalog)
-        complete = _complete(cons, m, catalog)
+        complete = _complete(cons, m, catalog, maybe)
         if len(m) == 1 and complete:
             add("one", cons, m)
         elif len(m) > 1 and not diff and complete:
@@ -188,7 +224,7 @@ def _match_specs(catalog, skus, fields):
     return out
 
 
-def _no_match_specs(catalog, skus, fields):
+def _no_match_specs(catalog, skus, fields, maybe=lambda cons: False):
     """Sizes between listed sizes of a product type (or just above a lone size), and series in sizes they don't come in."""
     gaps, series_sizes = [], []
     for pt in sorted({s.get("product_type") for s in skus}, key=str):
@@ -214,17 +250,18 @@ def _no_match_specs(catalog, skus, fields):
     for cons in itertools.chain.from_iterable(itertools.zip_longest(gaps, series_sizes)):  # alternate the two kinds
         cons = cons and [_clean(c, fields) for c in cons]
         if cons and None not in cons and _key(cons) not in seen and _consistent("no_match", acceptable_skus(cons, catalog), cons, catalog) \
-                and _complete(cons, [], catalog):
+                and _complete(cons, [], catalog, maybe):
             seen.add(_key(cons))
             out.append({"kind": "no_match", "constraints": cons, "matches": [], "waivers": []})
     return out
 
 
-def _specs(catalog, n):
+def _specs(catalog, n, pages=()):
     """Code picks every question target and its answer key; deterministic for a given catalog (inputs sorted, no randomness)."""
     skus = sorted(catalog.get("skus", []), key=lambda s: s["sku"])
     fields = {f for s in skus for f, x in _facts(s).items() if (x or {}).get("value") is not None}
-    queues = {**_match_specs(catalog, skus, fields), "no_match": _no_match_specs(catalog, skus, fields)}
+    maybe = _maybe(unlisted_parts(catalog, pages))
+    queues = {**_match_specs(catalog, skus, fields, maybe), "no_match": _no_match_specs(catalog, skus, fields, maybe)}
     picked, i = [], 0
     while len(picked) < n and any(queues.values()):
         q = queues[KINDS[i % 4]]
@@ -295,8 +332,8 @@ def _text(spec, text, catalog):
     return _template(spec)
 
 
-def draft_questions(catalog: dict, n=12, ask=ask) -> list[dict]:
-    specs = _specs(catalog, n)
+def draft_questions(catalog: dict, n=12, ask=ask, pages=()) -> list[dict]:
+    specs = _specs(catalog, n, pages)
     if not specs:
         return []
     brief = [{"id": s["id"], "must_include": s["waivers"],

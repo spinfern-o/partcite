@@ -90,6 +90,35 @@ def _str(v):
     return v if isinstance(v, str) else None
 
 
+_PART = re.compile(r"(?<![A-Za-z0-9])[A-Za-z0-9]+(?:[-./][A-Za-z0-9]+)*")  # a whole code: "75-CIT-0525-S", "AN1022808MAX"
+_UNIT_AFTER = re.compile(r"\s?(?:lbs?|kgs?|mm|cm|psi|[°%])(?![\w-])", re.I)  # D87b: "10000 lbs" is a value; D87c: no quote marks
+
+
+def _shape(t):  # letter runs -> A, digit runs -> 9: "75-CIT-0525-S" -> "9-A-9-A"
+    return re.sub(r"[A-Za-z]+", "A", re.sub(r"\d+", "9", t))
+
+
+def _shortest(catalog):  # shape -> length of its shortest catalog SKU: "TS22" is not an "AX0622808"
+    out = {}
+    for s in catalog.get("skus", []):
+        out[_shape(s["sku"])] = min(len(s["sku"]), out.get(_shape(s["sku"]), len(s["sku"])))
+    return out
+
+
+def _codes(text, shortest):
+    """D87: whole codes in text that look like catalog part numbers: a digit, 4+ characters, the letter/digit shape of a catalog
+    SKU and at least its shortest length; D87b: no unit right after."""
+    return {m[0] for m in _PART.finditer(text) if re.search(r"\d", m[0]) and len(m[0]) >= max(4, shortest.get(_shape(m[0]), 10**9))
+            and not _UNIT_AFTER.match(text, m.end())}
+
+
+def _written(sku, catalog, by_page):
+    """D87: the first crawled passage that writes sku as a part number the catalog left out (D87b: one of _codes), else None."""
+    shortest = _shortest(catalog)
+    return next(({"id": q["id"], "text": q["text"], "url": p["url"]} for p in by_page.values() for q in p.get("passages", [])
+                 if sku in _codes(q["text"], shortest)), None)
+
+
 def _facts(rec):
     facts = dict(rec.get("fields", {}))
     if rec.get("product_type") is not None:
@@ -148,10 +177,12 @@ def score(question: dict, answer: dict, catalog: dict, pages: list[dict]) -> dic
         given = [c for c in (answer.get("claims") or []) if isinstance(c, dict)]
         rec = next((s for s in catalog.get("skus", []) if normalize_sku(s["sku"]) == normalize_sku(sku)), None) if sku else None
         pn = (rec or {}).get("fields", {}).get("part_number")
+        seen = None if rec else _written(sku, catalog, by_page)  # D87: on the site but left out of the catalog is not invented
         claims.append(_claim("part_number", sku or None, None,
-                             "supported" if rec else "contradicted",
-                             f"{rec['sku']} is in catalog" if rec else f"{sku or 'no SKU'} not in catalog",
-                             _passage(by_page, pn["page_id"], pn["passage_id"]) if pn else None))
+                             "supported" if rec else "insufficient" if seen else "contradicted",
+                             f"{rec['sku']} is in catalog" if rec else f"{sku} is on the site but not in the verified catalog" if seen
+                             else f"{sku or 'no SKU'} not in catalog",
+                             _passage(by_page, pn["page_id"], pn["passage_id"]) if pn else seen))
         claims += [_check(c, rec, by_page) for c in given if c.get("field") != "part_number"]
         claimed = {_str(c.get("field")) for c in given}
         need = list(dict.fromkeys([k["field"] for k in question.get("constraints", [])] + ["product_type"]))
@@ -165,7 +196,7 @@ def score(question: dict, answer: dict, catalog: dict, pages: list[dict]) -> dic
         return {"verdict": "correct", "reasons": [f"{rec['sku'] if rec else sku} is in acceptable_skus"], "claims": claims}
     reasons = [f"{sku or 'no SKU'} not in acceptable_skus"]
     if rec is None:
-        reasons.append(f"part_number: {sku or 'no SKU'} not in catalog")
+        reasons.append(f"part_number: {sku} is on the site but not in the verified catalog" if seen else f"part_number: {sku or 'no SKU'} not in catalog")
     else:
         facts = _facts(rec)
         for k in question.get("constraints", []):

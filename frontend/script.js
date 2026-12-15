@@ -121,9 +121,15 @@ const BUSY = 'provider busy, retry shortly';   // the server's 503 body (D44)
 const BUSY_RETRIES = 8;  // busy waits retry_after x 1,2,4,5,5,5,5,5: 32 min at 60 s, then the busy view (D44)
 const MAX_PENDING = 60;  // "send it again" rounds per step; a cap so a step that never finishes cannot loop forever
 let busy = false;   // one audit at a time: submit and Retry are ignored while a run is in flight
+// D88: a reload keeps the audit. After its snapshot (cached before the quota check, api/snapshot.py) the same body resumes it
+// from the finished steps, on the same Pacific day only (store.today, D30); sessionStorage is this tab's, gone when it closes
+const SAVED = 'partcite-audit';
+const session = (() => { try { return sessionStorage; } catch { return null; } })();
+const pacificDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 
 /* ---------------------------------------------------------------- the run */
-const run = { body: null, step: 0, questions: [], starts: [], done: new Map(), snapshot: null, note: '' };
+const fresh = () => ({ step: 0, questions: [], starts: [], done: new Map(), snapshot: null, note: '', skus: 0, asking: null, retry: null, said: '', t0: Date.now() });
+const run = { body: null, ...fresh() };
 const WORKING = { catalog: 'Reading catalog…', grade: 'Checking claims…' };
 
 function readForm(form) {
@@ -156,12 +162,15 @@ async function call(step, extra = {}) {
     if (res.status === 429) throw { view: 'limit', scope: b.scope };
     if (res.status === 200 && b.pending) {
       if (++pends > MAX_PENDING) throw { view: 'provider', message: 'still working, try again', step };
-      run.note = WORKING[step] || ''; paintProgress(); await wait(500); continue;
+      run.note = WORKING[step] || ''; paintProgress();
+      if (!document.hidden) await wait(500);   // D88: a hidden tab's timers run late (Chrome: once a minute); each pending reply already took an AI call
+      continue;
     }
     const isBusy = res.status === 502 && b.error === BUSY, max = isBusy ? BUSY_RETRIES : MAX_RETRIES;
     if (res.status === 502 && b.retry_after && retries < max) {
       retries++;
-      const s = Math.max(1, Math.round(b.retry_after)) * (isBusy ? Math.min(2 ** (retries - 1), 5) : 1);
+      const base = Math.max(1, Math.round(b.retry_after)), s = base * (isBusy ? Math.min(2 ** (retries - 1), 5) : 1);
+      run.retry = { busy: isBusy, upTo: Math.round(base * 32 / 60) };   // 32 = 1+2+4+5+5+5+5+5, the busy waits' sum (D44)
       const end = Date.now() + s * 1000;   // a wall-clock deadline: background tabs throttle timers
       waited += s;
       for (let t = s; t > 0; t = Math.ceil((end - Date.now()) / 1000)) {
@@ -169,7 +178,7 @@ async function call(step, extra = {}) {
         paintProgress(t === s);   // screen readers hear each retry once, not every second
         await wait(Math.min(1000, end - Date.now()));
       }
-      run.note = '';
+      run.note = ''; run.retry = null;
       continue;
     }
     if (res.status >= 400) throw { view: 'provider', message: b.error, step: b.step || step, busy: isBusy, waited };
@@ -182,6 +191,7 @@ async function go(from = 0) {
   busy = true;
   document.querySelectorAll('#audit-form [type=submit]').forEach(b => { b.disabled = true; });
   showAudit('progress');
+  const timer = setInterval(paintTime, 1000);
   try {
     for (run.step = from; run.step < STEPS.length; run.step++) {
       paintProgress();
@@ -196,29 +206,35 @@ async function go(from = 0) {
         const h = $('#audit-h');
         if (h?.firstChild) h.firstChild.textContent = `Auditing ${run.body.site}. `;
         run.starts = run.snapshot.start_pages.B ? ['A', 'B'] : ['A'];
+        try { if (!scenario) session?.setItem(SAVED, JSON.stringify(run.body)); } catch {}   // storage full or blocked: the audit runs on, without resume
       } else if (id === 'catalog') {
         const r = await call('catalog');
         if (!r.skus_count) throw { view: 'no-skus' };
+        run.skus = r.skus_count;
       } else if (id === 'questions') {
         const r = await call('questions');
         if (!r.questions.length) throw { view: 'no-questions' };
         run.questions = r.questions;
+        showQuestions();
       } else if (id === 'answer') {
-        for (const q of run.questions) for (const s of run.starts) {
+        for (const [i, q] of run.questions.entries()) for (const s of run.starts) {
           const key = `${q.id}:${s}`;
           if (run.done.has(key)) continue;   // a retry resumes at the first missing answer
+          run.asking = { i, s }; paintProgress();
           run.done.set(key, (await call('answer', { question_id: q.id, start: s })).run);
-          paintProgress();
         }
+        run.asking = null;
       } else if (id === 'grade') {
         const { results } = await call('grade');
         renderResults(results, true);
       }
     }
   } catch (e) {
+    run.asking = null;   // nothing is being asked once the run stops
     if (!e || !e.view) { console.error(e); showAudit('provider', { message: String(e && e.message || e), step: STEPS[run.step]?.id }); return; }
     showAudit(e.view, e);
   } finally {
+    clearInterval(timer);
     busy = false;
     document.querySelectorAll('#audit-form [type=submit]').forEach(b => { b.disabled = false; });
   }
@@ -232,10 +248,12 @@ function showAudit(view, info = {}) {
   const body = $('#audit-body');
   const site = esc(run.body?.site || '');
   if (view === 'progress') {
-    body.innerHTML = `<div class="section-head"><h2 id="audit-h">Auditing ${site}. <span class="muted">About ${LIMITS.minutes} minutes.</span></h2></div>
-      <div class="grid audit-grid"><ol class="steps span-5" id="steps"></ol><div class="span-7 audit-side" id="ticks"></div></div>
+    body.innerHTML = `<div class="section-head"><h2 id="audit-h">Auditing ${site}.</h2><p>Usually about ${LIMITS.minutes} minutes; up to 15 if the AI provider is busy. <span class="audit-time" id="audit-time"></span></p></div>
+      <div class="grid audit-grid"><div class="span-5"><ol class="steps" id="steps"></ol><button class="steps-all" type="button" data-act="steps" aria-controls="steps" aria-expanded="false">Show all ${STEPS.length} steps</button></div>
+        <div class="span-7 audit-side" id="ticks"></div><details class="span-5 audit-qs" id="audit-qs" hidden></details></div>
       <p class="sr-only" role="status" aria-live="polite" id="audit-live"></p>`;
-    paintProgress();
+    run.said = '';
+    showQuestions(); paintTime(); paintProgress();
   } else {
     const stepName = esc((STEPS.find(s => s.id === info.step) || STEPS[run.step] || {}).name || info.step);
     const retryBtn = '<button class="btn btn--primary" type="button" data-act="retry">Retry this step</button>';
@@ -243,6 +261,7 @@ function showAudit(view, info = {}) {
       unreadable: [MSG.unreadable, 'The site blocked us (HTTP 403 or robots.txt), took too long, or shows its pages only with JavaScript. Nothing was scored.', '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
       'no-skus': [MSG.noSkus, `We read the site but found no part numbers on its pages, so there is nothing to ask an AI about.${siteNote()}`, '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
       'no-questions': [MSG.noQuestions, `We found part numbers, but too few specs stated next to them to write a question an AI could be checked on.${siteNote()}`, '<button class="btn btn--secondary" type="button" data-act="edit">Try another address</button>'],
+      resume: [`The audit of ${run.body?.site} didn’t finish`, 'The page was reloaded or left while it ran. Finished steps are saved until midnight Pacific time, so continuing doesn’t use another free audit.', `<button class="btn btn--primary" type="button" data-act="resume">Continue the audit of ${site}</button>`],
       limit: [MSG.limit, info.scope === 'global' ? `Today’s ${LIMITS.dailyGlobal} free audits are used. The sample report below shows what an audit returns.` : 'You have used today’s free audit. The sample report below shows what an audit returns.', '<a class="btn btn--secondary" href="#report">See the sample report</a>'],
       // the snapshot is a crawl, not an AI call; a non-JSON reply has no message, so the "with:" clause goes
       provider: info.busy
@@ -251,9 +270,12 @@ function showAudit(view, info = {}) {
     }[view];
     // a provider error keeps the answers already collected on screen, so "finished steps are kept" is visible
     const kept = view === 'provider' && run.done.size ? `<div class="state__kept"><p class="audit-now">${run.done.size} of ${run.questions.length * run.starts.length} answers kept</p>${ticksHtml()}</div>` : '';
+    if (view !== 'resume') document.title = 'Audit stopped · Partcite';
+    if (view !== 'resume' && view !== 'provider') session?.removeItem(SAVED);   // a provider stop can still continue
     body.innerHTML = `<div class="grid audit-grid"><div class="state span-6" role="alert"><div class="section-head"><h2 id="audit-h">${esc(views[0])}</h2><p>${views[1]}</p></div><div class="btn-row">${views[2]}</div></div>${kept ? `<div class="span-5 start-8">${kept}</div>` : ''}</div>`;
   }
   sec.scrollIntoView({ block: 'start' });
+  if (view === 'resume') return;   // D88: shown at page load, before any click: the alert is read, focus stays put
   $('#audit-h').setAttribute('tabindex', '-1');
   $('#audit-h').focus({ preventScroll: true });
 }
@@ -264,14 +286,14 @@ function siteNote() {
   return ` We don't run JavaScript, so specs a page shows only through scripts were not read.${pdfs ? ` ${pdfs} PDF${pdfs === 1 ? ' was' : 's were'} skipped (scanned, over ${LIMITS.pdfMB} MB or damaged).` : ''}`;
 }
 
+// D88: one row of ticks per starting page; a tick says only answered or failed (owner, 2026-12-14: no reply type, SKU or answer text before grading)
 function ticksHtml() {
   if (!run.questions.length) return '';
-  return `<table class="ticks"><caption class="t-label">Answers, one tick per question and starting page</caption>
-      <thead><tr><th scope="col">Question</th>${run.starts.map(s => `<th scope="col">${esc(run.snapshot.start_pages[s].label)}</th>`).join('')}</tr></thead>
-      <tbody>${run.questions.map((q, i) => `<tr><th scope="row">Q${i + 1}</th>${run.starts.map(s => {
-        const r = run.done.get(`${q.id}:${s}`);
-        const [cls, txt] = !r ? ['wait', 'Waiting'] : r.status === 'ok' ? ['ok', 'Answered'] : ['err', 'Failed'];
-        return `<td><span class="tick tick--${cls}" role="img" aria-label="${txt}"></span></td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<div class="ticks"><p class="t-label ticks__cap">Answers, one tick per question and starting page</p>${run.starts.map(s => `<div class="ticks__row">
+      <p class="ticks__page">${esc(run.snapshot.start_pages[s].label)}</p><p class="ticks__set">${run.questions.map((q, i) => {
+        const r = run.done.get(`${q.id}:${s}`), now = run.asking?.i === i && run.asking.s === s;
+        const [cls, txt] = r ? (r.status === 'ok' ? ['ok', 'answered'] : ['err', 'failed']) : now ? ['now', 'being asked'] : ['wait', 'waiting'];
+        return `<span class="tick tick--${cls}" role="img" aria-label="Q${i + 1} ${txt}"></span>`; }).join('')}</p></div>`).join('')}</div>`;
 }
 
 // a same-day repeat gets the first audit's cached snapshot (cached: true), whose start pages may not be the ones entered;
@@ -286,21 +308,47 @@ function otherStarts() {
 function paintProgress(announce = true) {
   const steps = $('#steps');
   if (!steps) return;
-  const total = run.questions.length * run.starts.length;
+  const total = run.questions.length * run.starts.length, done = run.done.size, id = STEPS[run.step].id;
   steps.innerHTML = STEPS.map((s, i) => {
     const state = i < run.step ? 'done' : i === run.step ? 'now' : 'next';
     let note = '';
     if (s.id === 'snapshot' && run.snapshot) note = `${run.snapshot.pages_count} pages read`;
-    if (s.id === 'answer' && total) note = `${run.done.size} of ${total} answers`;
+    if (s.id === 'catalog' && run.skus) note = `${run.skus} with verified specs`;
+    if (s.id === 'questions' && run.questions.length) note = `${run.questions.length} questions written`;
+    if (s.id === 'answer' && total) note = `${done} of ${total} answers`;
     return `<li class="step is-${state}"${state === 'now' ? ' aria-current="step"' : ''}><span class="step__dot" aria-hidden="true"></span><span class="step__name">${esc(s.name)}</span><span class="step__note">${esc(note)}</span></li>`;
   }).join('');
-  const live = `Step ${run.step + 1} of ${STEPS.length}: ${STEPS[run.step].name}${run.note ? `. ${run.note}` : ''}`;
-  if (announce) $('#audit-live').textContent = live;
-  const side = $('#ticks');
+  const head = `Step ${run.step + 1} of ${STEPS.length}: ${STEPS[run.step].name}`;
+  // D88: screen readers hear a step once, every 6th answer, each retry once (its first second); never the timer
+  const said = id === 'answer' && done >= 6 ? `${done - done % 6} of ${total} answers` : head;
+  if (announce && run.retry) $('#audit-live').textContent = `${head}. ${run.note}`;
+  else if (announce && said !== run.said) $('#audit-live').textContent = run.said = said;
+  document.title = `Step ${run.step + 1} of ${STEPS.length}: ${run.retry ? 'retrying' : id === 'answer' && total ? `${done} of ${total} answers` : STEPS[run.step].name} · Partcite`;
   const unr = run.snapshot?.unreachable || [];
-  const ticks = ticksHtml();
-  side.innerHTML = `<p class="audit-now">Step ${run.step + 1} of ${STEPS.length}: ${esc(STEPS[run.step].name)}</p>${run.note ? `<p class="note">${esc(run.note)}</p>` : ''}${otherStarts() ? '<p class="muted cached-starts">This site was already audited today; showing that audit’s starting pages.</p>' : ''}${ticks}
+  const ticks = ticksHtml(), lab = s => run.snapshot.start_pages[s].label;
+  const fact = {
+    snapshot: `Reading up to ${LIMITS.pages} pages, in ${LIMITS.crawlSeconds} seconds at most.`,
+    catalog: `Looking for part numbers and their specs in the ${run.snapshot?.pages_count} pages read. This is usually the longest wait before the answers start.`,
+    questions: `Writing up to ${LIMITS.questions} buyer questions from the verified specs of ${run.skus} part numbers.`,
+    answer: run.asking ? `Now asking Q${run.asking.i + 1}, starting from ${lab(run.asking.s)}.` : '',
+    grade: `Checking each claim in the ${done} answers against your pages.`,
+  }[id];
+  const starts = (id === 'catalog' || id === 'questions') ? `<p class="audit-fact">${esc(`Starting page${run.starts.length > 1 ? 's' : ''}: ${run.starts.map(lab).join(' and ')}.`)}</p>` : '';
+  const wait = run.note ? `<p class="note${run.retry ? ' busy' : ''}">${esc(run.note)}${run.retry?.busy ? `. If it stays busy, we keep retrying this step for up to ${run.retry.upTo} minutes in all. You can leave this tab open and come back.` : ''}</p>` : '';
+  $('#ticks').innerHTML = `<p class="audit-now">${esc(head)}</p>${wait}${otherStarts() ? '<p class="muted cached-starts">This site was already audited today; showing that audit’s starting pages.</p>' : ''}${fact ? `<p class="audit-fact">${esc(fact)}</p>` : ''}${starts}${ticks}
     ${unr.length ? `<div class="unreached"><p class="t-label">Not read</p><ul>${unr.map(u => `<li><span class="mono">${esc(shortUrl(u.url))}</span><span class="muted">${esc(u.reason)}</span></li>`).join('')}</ul></div>` : ''}`;
+}
+
+// D88: elapsed time, plain text outside the live region; the questions list is filled once, so an open list stays open
+function paintTime() {
+  const el = $('#audit-time'), s = Math.floor((Date.now() - run.t0) / 1000);
+  if (el) el.textContent = `Running for ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}.`;
+}
+function showQuestions() {
+  const d = $('#audit-qs');
+  if (!d || !run.questions.length) return;
+  d.innerHTML = `<summary>The ${run.questions.length} questions</summary><ol>${run.questions.map(q => `<li>${esc(q.text)}</li>`).join('')}</ol>`;
+  d.hidden = false;
 }
 
 /* ---------------------------------------------------------------- overview (layout A) */
@@ -353,7 +401,12 @@ function renderResults(r, live) {
   const firstWithClaims = r.questions.find(q => ['A', 'B'].some(s => (q.runs[s] || []).some(run => run.claims && run.claims.length)));
   renderEvidence((firstWithClaims || r.questions[0]).id);
   $('#footer-models').textContent = `Answer model ${r.models.answer} · judge ${r.models.judge} · prompt ${r.prompt_version}`;
-  if (live) { $('#audit').hidden = true; $('#report').scrollIntoView({ block: 'start' }); }
+  if (live) {
+    $('#audit').hidden = true; $('#report').scrollIntoView({ block: 'start' });
+    // D88: the finish is heard once (focus on the report's heading), the tab says so, and the saved audit is done
+    $('#report-h').setAttribute('tabindex', '-1'); $('#report-h').focus({ preventScroll: true });
+    document.title = 'Report ready · Partcite'; session?.removeItem(SAVED);
+  }
 }
 
 /* ---------------------------------------------------------------- evidence (layout B) */
@@ -477,7 +530,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (busy) return;
     const body = readForm(form);
     if (!body) return;
-    Object.assign(run, { body, step: 0, questions: [], starts: [], done: new Map(), snapshot: null, note: '' });
+    Object.assign(run, fresh(), { body });
     providerFailed = false;
     go(0);
   });
@@ -485,6 +538,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'retry' && !busy) { run.note = ''; go(run.step); }
     if (act === 'edit') { $('#site').focus(); $('#site').select(); }
+    if (act === 'resume' && !busy) { Object.assign(run, fresh(), { body: run.body }); go(0); }
+    if (act === 'steps') {   // D88: stacked (under 1024px), the step list shows the current step until opened
+      const b = e.target.closest('[data-act]'), open = $('#steps').classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show the current step' : `Show all ${STEPS.length} steps`;
+    }
   });
   // "Run an audit" links: the browser scrolls to the form, then the address field takes focus (after the fragment jump, which resets focus)
   document.addEventListener('click', e => { if (e.target.closest('a[href="#audit-form"]')) setTimeout(() => $('#site').focus({ preventScroll: true })); });
@@ -517,6 +575,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   addEventListener('resize', reflow); addEventListener('scroll', reflow, { passive: true });
   try { renderResults(await loadDemo(), false); }
   catch (err) { console.error(err); $('#overview').innerHTML = '<p class="note">The sample report could not load.</p>'; }
+  const back = (() => { try { return JSON.parse(session?.getItem(SAVED)); } catch { return null; } })();
+  if (!scenario && back?.date === pacificDay() && typeof back.site === 'string' && typeof back.website === 'string') { run.body = back; showAudit('resume'); }
+  else session?.removeItem(SAVED);
   if (scenario) {   // reviewer screenshots: ?state=progress|unreadable|no-skus|no-questions|limit|provider|done
     $('#site').value = 'colson.example';
     form.requestSubmit();

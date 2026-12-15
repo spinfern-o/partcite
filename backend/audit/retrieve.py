@@ -6,7 +6,9 @@ SPEC_ROW = re.compile(r"^[^|]+ \| [^|]+$")  # two-cell table row, e.g. "Wheel Di
 
 
 def _tokens(s):
-    return {t for t in re.findall(r"[a-z0-9]+", s.lower()) if len(t) >= 3 or t.isdigit()}
+    # D87: a plural s is dropped, so "caster" meets "Casters" ("glass" keeps its s)
+    return {t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t
+            for t in re.findall(r"[a-z0-9]+", s.lower()) if len(t) >= 3 or t.isdigit()}
 
 
 def _key(url):
@@ -36,20 +38,20 @@ def retrieve(question_text, start_page_id, pages, max_extra=4, max_hops=3, max_c
                 if best is None or (-score, hop + 1) < (-best[0], best[1]):
                     frontier[t["id"]] = (score, hop + 1)
 
+    def has_spec(pid):
+        return any(SPEC_ROW.match(p["text"]) for p in by_id[pid].get("passages", []))
+
     seen = {_key(by_id[i]["url"]) for i in visited}
     if visited:
         expand(by_id[start_page_id], 0)
     while frontier and len(visited) - 1 < max_extra:  # start page is not an extra
-        pid = min(frontier, key=lambda i: (-frontier[i][0], i))
+        pid = min(frontier, key=lambda i: (-frontier[i][0], not has_spec(i), i))  # D87: on a tie, a page with spec rows first
         _, hop = frontier.pop(pid)
         visited.append(pid)
         seen.add(_key(by_id[pid]["url"]))
         expand(by_id[pid], hop)
 
     passages, used = [], 0
-    def has_spec(pid):
-        return any(SPEC_ROW.match(p["text"]) for p in by_id[pid].get("passages", []))
-
     # spec pages first so a long start page can't crowd them out of max_chars; stable sort keeps visited order
     for pid in sorted(visited, key=lambda i: not has_spec(i)):
         page = by_id[pid]

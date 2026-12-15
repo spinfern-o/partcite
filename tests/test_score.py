@@ -286,3 +286,37 @@ def test_value_inside_a_fraction_is_not_stated_by_the_claim():
     r = score(Q, {"synthetic": True, "response_type": "recommend", "sku": "SYN-1",
                   "claims": [c("tread_width", 1, None, "pg_p7")]}, CAT, pages)
     assert claim(r, "tread_width")["status"] == "insufficient"
+
+
+# D87: a part number written on a crawled page but left out of the catalog is not invented (seen on a live caster site)
+def test_sku_on_the_site_but_not_in_catalog_is_insufficient_not_contradicted():
+    pages = [{"id": "pg", "url": "https://x.test/p", "passages": [{"id": "pg_p0", "text": "6\" | 2-1/2\" | 2300 | GT | 75-GTB-0625-S | 11.5"}]}]
+    cat = {"skus": [{"sku": "85-GTB-0625-S", "product_type": "caster", "fields": {}}]}
+    q = {"id": "q", "expected_response": "recommend", "acceptable_skus": ["85-GTB-0625-S"],
+         "constraints": [{"field": "wheel_diameter", "value": 6, "unit": None}]}
+    r = score(q, {"response_type": "recommend", "sku": "75-GTB-0625-S", "claims": []}, cat, pages)
+    pn = r["claims"][0]
+    assert r["verdict"] == "incorrect"
+    assert pn["status"] == "insufficient" and pn["checked_by"] == "code" and pn["reason"] == "75-GTB-0625-S is on the site but not in the verified catalog"
+    assert pn["passage"] == {"id": "pg_p0", "text": pages[0]["passages"][0]["text"], "url": "https://x.test/p"}
+    assert "part_number: 75-GTB-0625-S is on the site but not in the verified catalog" in r["reasons"]
+    for sku in ("null", "GT", "6", "75-GTB-0625-T"):  # no digit, under 4 characters, or not written on a page
+        assert score(q, {"response_type": "recommend", "sku": sku, "claims": []}, cat, pages)["claims"][0]["status"] == "contradicted"
+
+
+# D87b: "on the site" means a whole code that passes D87's part-number filter, not a spec value or a piece of a code
+def test_written_needs_a_whole_part_number_like_code():
+    pages = [{"id": "pg", "url": "https://x.test/p", "passages": [{"id": "pg_p0", "text": "6\" | 2-1/2\" | 2300 | GT | 75-GTB-0625-S | 11.5"}]}]
+    cat = {"skus": [{"sku": "85-GTB-0625-S", "product_type": "caster", "fields": {}}]}
+    q = {"id": "q", "expected_response": "recommend", "acceptable_skus": ["85-GTB-0625-S"],
+         "constraints": [{"field": "wheel_diameter", "value": 6, "unit": None}]}
+    status = lambda sku: score(q, {"response_type": "recommend", "sku": sku, "claims": []}, cat, pages)["claims"][0]["status"]
+    assert [status(s) for s in ("2300", "GTB-0625", "0625-S", "75-GTB-0625-S")] == ["contradicted", "contradicted", "contradicted", "insufficient"]
+
+# D87c: a unit word only marks a value when the word ends there; quote marks are never units
+def test_codes_unit_word_must_end_and_quotes_are_not_units():
+    from backend.audit.score import _codes
+    short = {"A-9": 7}  # the shape and length of AB-1234
+    kept = ['"AB-1234"', "“AB-1234”", 'Part "AB-1234".', "AB-1234 cm2", "AB-1234 Kgs-tough", "AB-1234 lbsx", "AB-1234 in stock"]
+    dropped = ["AB-1234 lbs.", "AB-1234 Lbs", "AB-1234 MM", "AB-1234%", "AB-1234 psi", "AB-1234 kg/m"]
+    assert [t for t in kept if _codes(t, short) != {"AB-1234"}] == [] and [t for t in dropped if _codes(t, short)] == []

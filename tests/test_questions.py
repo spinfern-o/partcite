@@ -345,3 +345,101 @@ def test_product_type_alone_is_never_a_question():  # Hamilton: 1 SKU whose only
     assert draft_questions(cat, ask=fake_ask({"questions": []}, calls=calls)) == [] and calls == []
     for c in (SYN, T9C):
         assert all({x["field"] for x in q["constraints"]} - {"product_type"} for q in draft_questions(c, n=48, ask=FAIL))
+
+
+# D87: part numbers written on the crawled pages that the catalog left out (seen on a live caster site: the catalog held far fewer than the pages listed)
+from backend.audit.questions import unlisted_parts  # noqa: E402
+
+D87_CAT = {"skus": [
+    {"sku": "QX-CIR-0525", "product_type": "caster", "fields": {"wheel_diameter": {"value": 5, "unit": None}, "wheel_type": {"value": "Cast Iron", "unit": None}}},
+    {"sku": "QX-CIR-0625", "product_type": "caster", "fields": {"wheel_diameter": {"value": 6, "unit": None}, "wheel_type": {"value": "Cast Iron", "unit": None}}}]}
+D87_PAGES = [{"id": "page_001", "url": "https://x.test/qx", "title": "QX Series Casters", "passages": [
+    {"id": "page_001_p0", "text": "QX Series Casters"},
+    {"id": "page_001_p1", "text": "WHEEL DIAMETER | WHEEL TYPE | ROLLER BEARING | TAPERED BEARING"},
+    {"id": "page_001_p2", "text": "5\" | Cast Iron | QX-CIR-0525 | QX-CIT-0525"},
+    {"id": "page_001_p3", "text": "6\" | Cast Iron | QX-CIR-0625"},
+    {"id": "page_001_p4", "text": "8\" | Rubber | QX-RBT-0820"}]}]
+
+
+def test_unlisted_parts_are_codes_shaped_like_catalog_skus():
+    assert set(unlisted_parts(D87_CAT, D87_PAGES)) == {"QX-CIT-0525", "QX-RBT-0820"}
+    cat = {"skus": [{"sku": "AX0622808", "product_type": "wheel", "fields": {}}]}
+    page = [{"id": "p", "url": "u", "passages": [{"id": "p_p0", "text": "Threaded stem (TS22) fits AX0622808 and AX0822808, 2026-12-14"}]}]
+    assert set(unlisted_parts(cat, page)) == {"AX0822808"}  # TS22 is shorter than any catalog SKU of its shape
+
+
+def test_unlisted_part_in_a_matching_row_blocks_the_key():
+    def keys(qs):
+        return {(tuple((c["field"], c["value"]) for c in q["constraints"]), q["expected_response"], tuple(q["acceptable_skus"])) for q in qs}
+    before = keys(draft_questions(D87_CAT, ask=FAIL))
+    after = keys(draft_questions(D87_CAT, ask=FAIL, pages=D87_PAGES))
+    five = lambda ks: [k for k in ks if ("wheel_diameter", 5) in k[0] and k[1] != "clarify"]
+    assert five(before) and not five(after)  # QX-CIT-0525 shares the 5" Cast Iron row: a one-part key would leave it out
+    assert (( ("product_type", "caster"), ("wheel_diameter", 6)), "recommend", ("QX-CIR-0625",)) in after  # no left-out part's passages state 6
+    _check_keys(draft_questions(D87_CAT, ask=FAIL, pages=D87_PAGES), D87_CAT)
+
+
+def test_owner_baseline_has_no_unlisted_parts():
+    pages = json.loads((DATA / "pages.json").read_text())
+    assert unlisted_parts(CATALOG, pages) == {}
+    assert draft_questions(CATALOG, ask=FAIL, pages=pages) == draft_questions(CATALOG, ask=FAIL)
+
+
+def test_unlisted_part_under_a_heading_that_states_the_value_blocks_the_key():
+    pages = [{"id": "page_002", "url": "https://x.test/h", "title": "QX", "passages": [
+        {"id": "page_002_p0", "text": "QX 5\" Casters"}, {"id": "page_002_p1", "text": "Cast Iron | QX-CIH-0000"}]}]
+    assert not [q for q in draft_questions(D87_CAT, ask=FAIL, pages=pages) if q["expected_response"] != "clarify"
+                and ("wheel_diameter", 5) in [(c["field"], c["value"]) for c in q["constraints"]]]
+
+
+# D87b: values next to a unit are not part numbers, and site-wide text (on most pages) lends a code no page evidence
+def _d87b_site(sections, footer):
+    pages = []
+    for i, (title, rows) in enumerate(sections, 1):
+        texts = [title, "Diameter | Capacity | Wheel | Part", *rows, footer]
+        pages.append({"id": f"page_{i:03d}", "url": f"https://x.test/{i}", "title": title,
+                      "passages": [{"id": f"page_{i:03d}_p{j}", "text": t} for j, t in enumerate(texts)]})
+    return pages
+
+
+def _d87b_cat(*skus):
+    return {"skus": [{"sku": s, "product_type": "caster", "fields": {"wheel_diameter": {"value": d, "unit": None},
+                                                                    "wheel_type": {"value": w, "unit": None}}} for s, d, w in skus]}
+
+
+def test_all_digit_catalog_ignores_values_with_units_and_a_footer_zip():
+    cat = _d87b_cat(("40120", 4, "Rubber"), ("40121", 4, "Poly"), ("50120", 5, "Rubber"), ("50121", 5, "Poly"))
+    pages = _d87b_site([("4 inch Casters", ['4" | 10000 lbs | Rubber | 40120', '4" | 10000 lbs | Poly | 40121']),
+                        ("5 inch Casters", ['5" | 10000 lbs | Rubber | 50120', '5" | 10000 lbs | Poly | 50121']),
+                        ("Contact", [])], "Casters made in Grand Rapids, MI 49503")
+    assert set(unlisted_parts(cat, pages)) == {"49503"}  # 10000 is followed by lbs
+    assert draft_questions(cat, ask=FAIL, pages=pages) == draft_questions(cat, ask=FAIL)
+
+
+def test_sitewide_code_is_judged_by_its_own_passage_only():
+    cat = _d87b_cat(("RW4250", 4, "Rubber"), ("RW4260", 4, "Poly"), ("RW5250", 5, "Rubber"), ("RW5260", 5, "Poly"))
+    sections = [('Rubber Casters, 4" and 5"', ['4" | 900 | Rubber | RW4250', '5" | 900 | Rubber | RW5250']),
+                ('Poly Casters, 4" and 5"', ['4" | 900 | Poly | RW4260', '5" | 900 | Poly | RW5260']), ("About", [])]
+    iso = _d87b_site(sections, "ISO9001 certified since 1998")
+    assert set(unlisted_parts(cat, iso)) == {"ISO9001"}
+    assert draft_questions(cat, ask=FAIL, pages=iso) == draft_questions(cat, ask=FAIL)  # the page headings don't describe a footer code
+    featured = _d87b_site(sections, 'Featured: RW4270 4" Rubber caster')  # site-wide, but its own passage states the values
+    assert not [q for q in draft_questions(cat, ask=FAIL, pages=featured) if q["expected_response"] != "clarify"
+                and {("wheel_diameter", 4), ("wheel_type", "Rubber")} <= {(c["field"], c["value"]) for c in q["constraints"]}]
+
+# D87c: a quoted code is still a code, and a site-wide code is read with the other site-wide text (a featured box split in two)
+def test_quoted_code_and_split_sitewide_box_still_block_the_key():
+    cat = _d87b_cat(("RW4250", 4, "Rubber"), ("RW4260", 4, "Poly"), ("RW5250", 5, "Rubber"), ("RW5260", 5, "Poly"))
+    sections = [('Rubber Casters, 4" and 5"', ['4" | 900 | Rubber | RW4250', '5" | 900 | Rubber | RW5250']),
+                ('Poly Casters, 4" and 5"', ['4" | 900 | Poly | RW4260', '5" | 900 | Poly | RW5260']), ("About", [])]
+    keyed = lambda qs: [q for q in qs if q["expected_response"] != "clarify"
+                        and {("wheel_diameter", 4), ("wheel_type", "Rubber")} <= {(c["field"], c["value"]) for c in q["constraints"]}]
+    assert keyed(draft_questions(cat, ask=FAIL))  # without pages, "caster, 4, Rubber" has a one-part key
+    quoted = _d87b_site(sections, 'Featured: "RW4270" 4" Rubber caster')
+    assert "RW4270" in unlisted_parts(cat, quoted) and not keyed(draft_questions(cat, ask=FAIL, pages=quoted))
+    split = _d87b_site(sections, "Featured: RW4270")
+    for p in split:
+        p["passages"].append({"id": p["id"] + "_p99", "text": '4" Rubber caster, our best seller'})
+    assert not keyed(draft_questions(cat, ask=FAIL, pages=split))
+    iso = _d87b_site(sections, "ISO9001 certified since 1998")  # D87b's footer code still costs no key
+    assert draft_questions(cat, ask=FAIL, pages=iso) == draft_questions(cat, ask=FAIL)

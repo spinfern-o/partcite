@@ -124,3 +124,16 @@ def test_query_string_duplicates_visited_once():
 def test_link_to_www_twin_reaches_page():  # D69
     pages = [_mk(1, [{"to_url": "https://www.x.com/2", "anchor": "a"}]), _mk(2)]
     assert retrieve("q", "page_1", pages)["visited"] == ["page_1", "page_2"]
+
+
+
+# D87: a plural s is folded on both sides, and on a tie a page with spec rows goes first (on a live caster site this took most runs from missing to reaching a matching page)
+def test_plural_meets_singular():
+    pages = [_mk(1, [{"to_url": "https://x.com/2", "anchor": "About"}, {"to_url": "https://x.com/3", "anchor": "Casters"}]),
+             _mk(2, title="About"), _mk(3, title="Casters")]
+    assert retrieve("caster with wheel diameter 5", "page_1", pages, max_extra=1)["visited"] == ["page_1", "page_3"]
+
+
+def test_tie_goes_to_a_page_with_spec_rows():
+    pages = [_mk(1, _l(2, 3)), _mk(2), _mk(3, passages=("Wheel Diameter | 8",))]
+    assert retrieve("zzz", "page_1", pages, max_extra=1)["visited"] == ["page_1", "page_3"]
